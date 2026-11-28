@@ -62,46 +62,62 @@
 
     <!-- Tarjeta Principal: Termómetro de Transparencia -->
     <section class="bg-[#10241d]/90 backdrop-blur-md rounded-2xl p-6 sm:p-8 gold-border">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-        <div>
-          <span class="text-xs uppercase tracking-widest text-amber-400/90 font-semibold">Recaudación Verificada por el Comité</span>
-          <div class="flex items-baseline gap-3 mt-1">
-            <h2 id="totalRecaudado" class="text-3xl sm:text-5xl font-extrabold text-white">$0.00</h2>
-            <span class="text-sm text-emerald-200/70">de <strong id="metaTexto" class="text-amber-300">$15,000.00</strong> MXN</span>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <span class="px-3 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-500/30 text-emerald-300">
-            💳 Virtual (SPEI): <strong id="totalVirtual">$0</strong>
-          </span>
-          <span class="px-3 py-1.5 rounded-lg bg-amber-950/70 border border-amber-500/30 text-amber-300">
-            🎟️ Físico (Boleto): <strong id="totalFisico">$0</strong>
-          </span>
-          <span class="px-3 py-1.5 rounded-lg bg-red-950/70 border border-red-500/30 text-red-200">
-            🧾 Gastos comprobados: <strong id="totalGastos">$0</strong>
-          </span>
+      
+      <!-- Encabezado del monto total -->
+      <div class="mb-5">
+        <span class="text-xs uppercase tracking-widest text-amber-400/90 font-semibold">Recaudación Verificada por el Comité</span>
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1">
+          <h2 id="totalRecaudado" class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">$0.00</h2>
+          <span class="text-sm sm:text-base text-emerald-200/70">recaudados de una meta de <strong id="metaTexto" class="text-amber-300">$15,000.00</strong> MXN</span>
         </div>
       </div>
 
       <!-- Barra de Progreso Segmentada -->
-      <div class="relative w-full h-6 bg-black/50 rounded-full overflow-hidden border border-amber-500/30 p-0.5">
+      <div class="relative w-full h-7 bg-black/50 rounded-full overflow-hidden border border-amber-500/30 p-1">
         <div class="h-full w-full rounded-full overflow-hidden flex bg-emerald-950/40">
-          <div id="barraVirtual" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700" style="width: 0%"></div>
-          <div id="barraFisico" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-700" style="width: 0%"></div>
+          <div id="barraVirtual" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700" style="width: 0%" title="Donativos Virtuales"></div>
+          <div id="barraFisico" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-700" style="width: 0%" title="Donativos Físicos"></div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 mt-3 text-xs text-emerald-200/75">
-        <span id="porcentajeTexto">0% de la meta alcanzada</span>
-        <span>Saldo neto disponible en caja: <strong id="saldoDisponible" class="text-white text-sm">$0.00 MXN</strong></span>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-xs text-emerald-200/80">
+        <span id="porcentajeTexto" class="font-medium">0% de la meta alcanzada</span>
+        <span>Saldo libre en caja: <strong id="saldoDisponible" class="text-white text-sm">$0.00 MXN</strong></span>
       </div>
 
-      <!-- Botones de Acción -->
+      <!-- Desglose Informativo (Claramente texto de lectura, no botones) -->
+      <div class="mt-5 pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 select-none pointer-events-none">
+        <div class="flex items-start gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-emerald-200/65">Transferencias SPEI</span>
+            <span id="totalVirtual" class="text-lg font-bold text-emerald-300">$0.00</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-2.5 sm:border-l sm:border-white/10 sm:pl-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-emerald-200/65">Boletos Físicos (Efectivo)</span>
+            <span id="totalFisico" class="text-lg font-bold text-amber-300">$0.00</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-2.5 sm:border-l sm:border-white/10 sm:pl-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-400 mt-1.5 shrink-0"></span>
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-emerald-200/65">Gastos Comprobados</span>
+            <span id="totalGastos" class="text-lg font-bold text-red-300">$0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de Acción Principales -->
       <div class="mt-7 flex flex-col sm:flex-row gap-3">
-        <button onclick="abrirModalDonar()" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+        <button onclick="abrirModalDonar()" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
           <span>🎁 Quiero Donar Ahora (Transferencia SPEI)</span>
         </button>
-        <button onclick="mostrarPrograma()" class="py-3.5 px-5 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-emerald-100 font-semibold text-sm transition">
+        <button onclick="mostrarPrograma()" class="py-3.5 px-5 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-emerald-100 font-semibold text-sm transition cursor-pointer">
           📅 Ver Programa y Convocatoria
         </button>
       </div>
@@ -824,7 +840,6 @@
 
       window.open(`https://wa.me/${telAdmin}?text=${encodeURIComponent(textoAdmin)}`, '_blank');
 
-      // Mostrar paso 2 para avisar también al Testigo del Comité si está configurado
       document.getElementById('formDonar').classList.add('hidden');
       document.getElementById('pasoTestigoBox').classList.remove('hidden');
 
@@ -1012,7 +1027,6 @@
       document.getElementById('bolFecha').textContent = d.fecha;
       document.getElementById('bolTipoBadge').textContent = d.tipo === 'FISICO' ? 'Donativo Físico Foliado' : 'Transferencia SPEI Verificada';
 
-      // Botón rápido para que el Admin le avise al Testigo cuando active un boleto
       const telTestigo = limpiarTelefono(appData.config.whatsappTestigo);
       const btnAviso = document.getElementById('btnAvisarTestigoBoleto');
       if (telTestigo && telTestigo.length >= 10) {
