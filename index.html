@@ -110,11 +110,11 @@
         <button onclick="abrirModalDonar()" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
           <span>🎁 Quiero Donar Ahora (Transferencia SPEI)</span>
         </button>
-        <button onclick="abrirMisTickets()" id="btnMisTickets" class="hidden py-3.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-semibold text-sm transition cursor-pointer">
-          🎟️ Mis Fichas (<span id="countMisTickets">0</span>)
+        <button onclick="abrirRecuperarConPin()" class="py-3.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-semibold text-sm transition cursor-pointer">
+          🔑 Ya deposité / Enviar Comprobante (PIN)
         </button>
-        <button onclick="mostrarPrograma()" class="py-3.5 px-5 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-emerald-100 font-semibold text-sm transition cursor-pointer">
-          📅 Programa y Convocatoria
+        <button onclick="mostrarPrograma()" class="py-3.5 px-4 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-emerald-100 font-semibold text-sm transition cursor-pointer">
+          📅 Programa
         </button>
       </div>
     </section>
@@ -164,7 +164,7 @@
   <footer class="border-t border-amber-500/20 bg-black/30 py-8 px-4 text-center text-xs text-emerald-200/60 space-y-3">
     <p>Barrio El Dique • Xalapa, Veracruz • Comité Organizador Primer Nacimiento 2026</p>
     <p class="max-w-xl mx-auto text-[11px] text-emerald-200/45">
-      Sistema de doble verificación: El administrador valida el ingreso bancario y el vigilante del comité recibe copia automática de cada aviso.
+      Sistema de doble verificación: Ningún donativo suma a la barra hasta que el Administrador valida el comprobante de depósito enviado por WhatsApp.
     </p>
     <div class="pt-2">
       <button onclick="abrirAdmin()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-200/80 transition">
@@ -174,7 +174,7 @@
   </footer>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: DONAR + DESCARGA AUTOMÁTICA + DOBLE WHATSAPP -->
+  <!-- MODAL 1: DONAR + GENERACIÓN DE PIN SECRETO Y FICHA -->
   <!-- ========================================================= -->
   <div id="modalDonar" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-[#11261f] border border-amber-400/40 rounded-2xl max-w-md w-full p-6 shadow-2xl my-8">
@@ -205,7 +205,7 @@
       <!-- Paso 1: Formulario -->
       <form id="formDonar" onsubmit="registrarIntencionDonativo(event)" class="space-y-3.5 text-sm">
         <div>
-          <label class="block text-emerald-100 mb-1 font-medium">Monto que transferiste ($ MXN) *</label>
+          <label class="block text-emerald-100 mb-1 font-medium">Monto a donar ($ MXN) *</label>
           <input type="number" id="donMonto" min="10" step="1" required placeholder="Ej. 50, 100, 200..." class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
         </div>
 
@@ -230,16 +230,35 @@
           <input type="text" id="donMensaje" maxlength="90" placeholder="¡Que viva la tradición de nuestro barrio!" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
         </div>
 
+        <div class="bg-amber-500/10 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-200/95 leading-relaxed">
+          <strong>⚠️ Aviso importante:</strong> Este registro solo envía tu solicitud al Administrador. <strong>No aparecerás en el panel de donantes ni sumará a la barra hasta que realices tu depósito real y envíes la captura/ficha por WhatsApp.</strong>
+        </div>
+
         <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
-          <span>📲 Descargar Ficha y Enviar al Administrador</span>
+          <span>🎟️ Registrar Solicitud y Obtener mi PIN</span>
         </button>
       </form>
 
-      <!-- Paso 2: Ficha Descargada + Envío Directo al Vigilante -->
+      <!-- Paso 2: Aviso de Pendiente + PIN Secreto + Envío por WhatsApp -->
       <div id="pasoFichaGenerada" class="hidden space-y-3.5 text-xs">
-        <div class="bg-emerald-950/90 border border-emerald-400/50 rounded-xl p-3 text-emerald-100 space-y-1">
-          <p class="font-bold text-amber-300">✅ ¡Ficha descargada automáticamente a tu celular!</p>
-          <p>Se abrió directo el WhatsApp del <strong>Administrador</strong> para que adjuntes tu captura de transferencia y esta ficha.</p>
+        <div class="bg-amber-950/70 border border-amber-400/60 rounded-xl p-3.5 text-amber-100 space-y-1.5">
+          <p class="font-bold text-amber-300 text-sm">⏳ Solicitud en espera de depósito real</p>
+          <p>
+            Tu registro ya quedó anotado en el panel del Administrador, pero <strong>todavía NO se aplica ni aparece en el muro de donantes</strong> hasta que realices tu depósito y envíes tu comprobante por WhatsApp.
+          </p>
+          <div class="mt-2 pt-2 border-t border-amber-400/30 flex items-center justify-between bg-black/40 px-3 py-2 rounded-lg">
+            <div>
+              <span class="text-[10px] uppercase text-amber-300/80 block">Tu Folio Temporal:</span>
+              <strong id="displayPreFolio" class="font-mono text-sm text-white">PRE-000</strong>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] uppercase text-amber-300/80 block">Tu PIN Secreto:</span>
+              <strong id="displayPinUsuario" class="font-mono text-lg text-amber-300 tracking-widest">0000</strong>
+            </div>
+          </div>
+          <p class="text-[11px] text-emerald-200/85 pt-1">
+            💡 <strong>Guarda este PIN:</strong> Si aún no transfieres, podrás volver a entrar después con tu Pre-Folio y este PIN para descargar tu ficha y mandar la captura de tu transferencia.
+          </p>
         </div>
 
         <!-- Vista previa de la imagen PNG generada -->
@@ -247,19 +266,19 @@
           <img id="imgFichaGenerada" alt="Ficha de Donativo Barrio El Dique" class="w-full h-auto block" />
         </div>
 
-        <!-- Botón directo para mandar copia al Vigilante/Testigo -->
-        <a id="btnEnviarTestigo" href="#" target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg">
-          <span>🛡️ Paso Final: Enviar Copia de Aviso al Vigilante</span>
+        <!-- Botón directo para mandar comprobante al Administrador -->
+        <a id="btnAbrirWaTexto" href="#" target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg">
+          <span>📲 1. Enviar Captura y Ficha al Administrador por WhatsApp</span>
         </a>
 
-        <div class="grid grid-cols-2 gap-2">
-          <a id="btnAbrirWaTexto" href="#" target="_blank" class="py-2.5 px-3 rounded-xl bg-emerald-900/90 border border-emerald-400/30 text-emerald-100 font-semibold text-center">
-            💬 Reabrir Chat Admin
-          </a>
-          <a id="btnDescargarFicha" download="Ficha_Nacimiento_Dique.png" href="#" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-center">
-            💾 Volver a Descargar
-          </a>
-        </div>
+        <!-- Botón directo para mandar copia al Vigilante/Testigo -->
+        <a id="btnEnviarTestigo" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-md">
+          <span>🛡️ 2. Enviar Copia de Aviso al Vigilante del Comité</span>
+        </a>
+
+        <a id="btnDescargarFicha" download="Ficha_Nacimiento_Dique.png" href="#" class="block w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-center">
+          💾 Volver a Descargar Imagen de Ficha
+        </a>
 
         <button onclick="cerrarModal('modalDonar')" class="w-full py-1.5 text-emerald-200/60 hover:text-white underline text-center block">
           Listo, cerrar ventana
@@ -269,19 +288,49 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: MIS FICHAS GUARDADAS EN ESTE CELULAR -->
+  <!-- MODAL 2: VOLVER A ENTRAR CON PIN PARA MANDAR COMPROBANTE -->
   <!-- ========================================================= -->
-  <div id="modalMisTickets" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#11261f] border border-amber-400/40 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+  <div id="modalRecuperarPin" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#11261f] border border-amber-400/50 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex justify-between items-center border-b border-white/10 pb-3">
-        <h3 class="font-festive text-lg font-bold text-amber-300">🎟️ Mis Fichas en este Dispositivo</h3>
-        <button onclick="cerrarModal('modalMisTickets')" class="text-emerald-200/70 hover:text-white text-xl">&times;</button>
+        <h3 class="font-festive text-lg font-bold text-amber-300">🔑 Continuar mi Donativo con PIN</h3>
+        <button onclick="cerrarModal('modalRecuperarPin')" class="text-emerald-200/70 hover:text-white text-xl">&times;</button>
       </div>
-      <p class="text-xs text-emerald-200/75">
-        Aquí se guardan automáticamente tus comprobantes generados desde este celular por si necesitas volver a descargarlos:
+
+      <p class="text-xs text-emerald-200/85 leading-relaxed">
+        Si ya registraste tu solicitud pero te faltaba depositar o enviar tu comprobante, ingresa tu <strong>Pre-Folio</strong> y tu <strong>PIN secreto de 4 dígitos</strong> para recuperar tu ficha y enviarla al Administrador:
       </p>
-      <div id="listaMisTickets" class="space-y-3 max-h-96 overflow-y-auto"></div>
-      <button onclick="cerrarModal('modalMisTickets')" class="w-full py-2.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Cerrar</button>
+
+      <form onsubmit="buscarFichaConPin(event)" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-emerald-200 mb-1">Pre-Folio (ej. PRE-412) *</label>
+          <input type="text" id="recPreFolio" required placeholder="PRE-000" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white font-mono uppercase focus:border-amber-400 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-xs text-emerald-200 mb-1">PIN Secreto de 4 dígitos *</label>
+          <input type="password" id="recPin" maxlength="4" required placeholder="••••" class="w-full bg-black/40 border border-amber-500/40 rounded-xl px-3.5 py-2.5 text-amber-300 font-mono text-lg tracking-widest focus:border-amber-400 focus:outline-none">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
+          🔓 Validar PIN y Abrir mi Ficha
+        </button>
+      </form>
+
+      <!-- Resultado al validar el PIN -->
+      <div id="resultadoRecuperacion" class="hidden pt-3 border-t border-white/10 space-y-3 text-xs">
+        <div id="estadoFichaRecuperada" class="p-3 rounded-xl border"></div>
+        <div class="rounded-xl overflow-hidden border border-amber-400/50 bg-white">
+          <img id="imgFichaRecuperada" alt="Ficha Recuperada" class="w-full h-auto block" />
+        </div>
+        <a id="btnReenviarWaAdmin" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2">
+          <span>📲 Enviar Captura de Transferencia al Administrador</span>
+        </a>
+        <a id="btnReenviarWaTestigo" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 font-bold text-xs flex items-center justify-center gap-2">
+          <span>🛡️ Enviar Copia de Aviso al Vigilante</span>
+        </a>
+        <a id="btnDescargarRecuperada" download="Ficha_ElDique.png" href="#" class="block w-full py-2 rounded-xl bg-white/10 text-white font-semibold text-center">
+          💾 Descargar Imagen de Ficha
+        </a>
+      </div>
     </div>
   </div>
 
@@ -385,7 +434,7 @@
       <!-- ADMIN TAB 1: PENDIENTES POR VALIDAR -->
       <div id="avista-pendientes" class="space-y-3">
         <p class="text-xs text-emerald-200/80">
-          Aquí puedes ver el teléfono privado del donante para cualquier aclaración o ajustar el monto si depositó una cantidad distinta.
+          Aquí aparecen las solicitudes en espera. Verifica que hayas recibido el comprobante por WhatsApp (con su Pre-Folio y PIN) antes de activarlo.
         </p>
         <div id="listaPendientesAdmin" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
       </div>
@@ -556,8 +605,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'nacimiento_dique_2026_v5';
-    const MIS_TICKETS_KEY = 'mis_tickets_dique_2026';
+    const STORAGE_KEY = 'nacimiento_dique_2026_v6';
 
     const estadoInicial = {
       config: {
@@ -574,34 +622,17 @@
       bitacora: [
         {
           fecha: new Date().toLocaleDateString('es-MX') + ' ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
-          accion: 'Sistema iniciado en $0.00 con resguardo automático de tickets.'
+          accion: 'Sistema iniciado en $0.00 con verificación por PIN de donante.'
         }
       ]
     };
 
     let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || estadoInicial;
-    let misTicketsLocales = JSON.parse(localStorage.getItem(MIS_TICKETS_KEY)) || [];
     let filtroActual = 'TODOS';
 
     function guardarEstado() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       renderizarTodo();
-    }
-
-    function guardarMisTickets() {
-      localStorage.setItem(MIS_TICKETS_KEY, JSON.stringify(misTicketsLocales));
-      actualizarBotonMisTickets();
-    }
-
-    function actualizarBotonMisTickets() {
-      const btn = document.getElementById('btnMisTickets');
-      const count = document.getElementById('countMisTickets');
-      if (misTicketsLocales.length > 0) {
-        count.textContent = misTicketsLocales.length;
-        btn.classList.remove('hidden');
-      } else {
-        btn.classList.add('hidden');
-      }
     }
 
     function registrarBitacora(texto) {
@@ -645,7 +676,7 @@
     // =========================================================================
     // GENERADOR DE IMAGEN PNG DEL TICKET / BOLETO (CANVAS HD)
     // =========================================================================
-    function generarImagenTicket({ folio, nombre, monto, fecha, tipo, esPendiente }) {
+    function generarImagenTicket({ folio, pinUsuario, nombre, monto, fecha, tipo, esPendiente }) {
       const canvas = document.createElement('canvas');
       canvas.width = 900;
       canvas.height = 480;
@@ -672,16 +703,22 @@
 
       // Talón izquierdo
       ctx.fillStyle = '#dc2626';
-      ctx.font = 'bold 26px monospace';
+      ctx.font = 'bold 24px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(`FOLIO: ${folio}`, 150, 90);
+      ctx.fillText(`FOLIO: ${folio}`, 150, 85);
+
+      if (esPendiente && pinUsuario) {
+        ctx.fillStyle = '#b45309';
+        ctx.font = 'bold 16px monospace';
+        ctx.fillText(`PIN: ${pinUsuario}`, 150, 112);
+      }
 
       ctx.fillStyle = '#1b365d';
-      ctx.font = 'bold 26px Georgia, serif';
-      ctx.fillText('Barrio del Dique', 150, 150);
+      ctx.font = 'bold 25px Georgia, serif';
+      ctx.fillText('Barrio del Dique', 150, 155);
 
       ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 20px sans-serif';
+      ctx.font = 'bold 19px sans-serif';
       ctx.fillText('Cooperación:', 150, 205);
       ctx.fillStyle = '#b91c1c';
       ctx.font = 'bold 24px sans-serif';
@@ -701,17 +738,17 @@
 
       // Cuerpo derecho
       ctx.fillStyle = '#dc2626';
-      ctx.font = 'bold 28px monospace';
+      ctx.font = 'bold 26px monospace';
       ctx.textAlign = 'right';
       ctx.fillText(`FOLIO: ${folio}`, 840, 82);
 
       ctx.textAlign = 'left';
       ctx.fillStyle = esPendiente ? '#d97706' : '#15803d';
-      ctx.fillRect(300, 56, 310, 34);
+      ctx.fillRect(300, 56, 355, 34);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 14px sans-serif';
+      ctx.font = 'bold 13px sans-serif';
       ctx.fillText(
-        esPendiente ? '⏳ FICHA EN VALIDACIÓN SPEI' : (tipo === 'FISICO' ? '✅ DONATIVO FÍSICO VERIFICADO' : '✅ SPEI VERIFICADO POR COMITÉ'),
+        esPendiente ? '⏳ EN ESPERA DE COMPROBANTE SPEI' : (tipo === 'FISICO' ? '✅ DONATIVO FÍSICO VERIFICADO' : '✅ SPEI VERIFICADO POR COMITÉ'),
         312,
         78
       );
@@ -740,8 +777,14 @@
       ctx.fillText(`Cooperación: ${formatoMoneda(monto)} pesos`, 570, 268);
 
       ctx.fillStyle = '#475569';
-      ctx.font = 'italic 17px Georgia, serif';
-      ctx.fillText('"Que esta navidad esté llena de felicidad, fraternidad y amor"', 570, 305);
+      ctx.font = 'italic 16px Georgia, serif';
+      ctx.fillText(
+        esPendiente
+          ? '*Este registro no suma hasta enviar tu comprobante por WhatsApp*'
+          : '"Que esta navidad esté llena de felicidad, fraternidad y amor"',
+        570,
+        305
+      );
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0f172a';
@@ -755,8 +798,14 @@
       ctx.stroke();
 
       ctx.fillStyle = '#1b365d';
-      ctx.font = 'bold 16px sans-serif';
-      ctx.fillText(`Sello Digital: COMITÉ CONJUNTO EL DIQUE • ${fecha}`, 310, 415);
+      ctx.font = 'bold 15px sans-serif';
+      ctx.fillText(
+        esPendiente && pinUsuario
+          ? `PIN DE SEGUIMIENTO: ${pinUsuario} • COMITÉ EL DIQUE`
+          : `Sello Digital: COMITÉ CONJUNTO EL DIQUE • ${fecha}`,
+        310,
+        415
+      );
 
       return canvas.toDataURL('image/png');
     }
@@ -866,7 +915,6 @@
       `).join('');
 
       renderizarPanelAdmin(pendientes, verificados);
-      actualizarBotonMisTickets();
     }
 
     function renderizarPanelAdmin(pendientes, verificados) {
@@ -880,7 +928,8 @@
             <div class="bg-black/40 border border-amber-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300">FICHA #${escaparHTML(p.preFolio || 'PEND')}</span>
+                  <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300">${escaparHTML(p.preFolio || 'PEND')}</span>
+                  <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-white/10 text-white">PIN: ${escaparHTML(p.pinUsuario || '----')}</span>
                   <span class="text-xs text-emerald-200/60">${escaparHTML(p.fecha)}</span>
                   ${p.telefono ? `<a href="https://api.whatsapp.com/send?phone=${telLimpio}" target="_blank" class="text-[11px] text-emerald-300 underline">📞 WhatsApp: ${escaparHTML(p.telefono)}</a>` : ''}
                 </div>
@@ -932,7 +981,7 @@
     }
 
     // =========================================================================
-    // ACCIONES DEL USUARIO (DESCARGA AUTO + DIRECTO ADMIN + COPIA VIGILANTE)
+    // ACCIONES DEL USUARIO (SOLICITUD + PIN SECRETO + REINGRESO CON PIN)
     // =========================================================================
     function abrirModalDonar() {
       document.getElementById('bloqueDatosBancarios').classList.remove('hidden');
@@ -948,6 +997,36 @@
       setTimeout(() => btn.textContent = 'Copiar', 2000);
     }
 
+    function construirUrlsWhatsApp(item) {
+      const telAdmin = limpiarTelefono(appData.config.whatsapp);
+      const telVigilante = limpiarTelefono(appData.config.whatsappTestigo);
+
+      const textoAdmin = `¡Hola Administrador! Envío mi comprobante para activar mi donativo del *Primer Nacimiento del Barrio El Dique* 🎄✨\n\n` +
+        `🎟️ *Pre-Folio:* ${item.preFolio}\n` +
+        `🔑 *PIN de validación:* ${item.pinUsuario}\n` +
+        `👤 *Nombre:* ${item.nombre}${item.anonimo ? ' (Mostrar como Anónimo en el muro)' : ''}\n` +
+        `📱 *Mi WhatsApp:* ${item.telefono}\n` +
+        `💰 *Monto depositado:* $${Number(item.monto).toFixed(2)} MXN\n` +
+        `🏦 *Cuenta destino:* ${appData.config.banco} (${appData.config.titular})\n\n` +
+        `Adjunto la captura de mi transferencia y mi ficha para que por favor lo activen en el panel de donantes. 👇`;
+
+      const urlAdmin = `https://api.whatsapp.com/send?phone=${telAdmin}&text=${encodeURIComponent(textoAdmin)}`;
+
+      let urlVigilante = '';
+      if (telVigilante && telVigilante.length >= 10) {
+        const textoVigilante = `🛡️ *COPIA DE NOTIFICACIÓN (VIGILANTE) - COMITÉ EL DIQUE*\n\n` +
+          `Aviso de comprobante enviado al Administrador:\n` +
+          `• *Pre-Folio:* ${item.preFolio}\n` +
+          `• *Donante:* ${item.nombre}\n` +
+          `• *Monto:* $${Number(item.monto).toFixed(2)} MXN\n` +
+          `• *Fecha:* ${item.fecha}\n\n` +
+          `Se envía con copia para respaldo del comité.`;
+        urlVigilante = `https://api.whatsapp.com/send?phone=${telVigilante}&text=${encodeURIComponent(textoVigilante)}`;
+      }
+
+      return { urlAdmin, urlVigilante };
+    }
+
     function registrarIntencionDonativo(e) {
       e.preventDefault();
       const monto = parseFloat(document.getElementById('donMonto').value);
@@ -957,11 +1036,13 @@
       const mensaje = document.getElementById('donMensaje').value.trim();
       const hoy = new Date().toLocaleDateString('es-MX');
       const preFolio = 'PRE-' + String(Math.floor(100 + Math.random() * 900));
+      const pinUsuario = String(Math.floor(1000 + Math.random() * 9000));
 
       const nuevo = {
         id: 'don-' + Date.now(),
         folio: '',
         preFolio,
+        pinUsuario,
         nombre,
         telefono,
         monto,
@@ -975,9 +1056,9 @@
       appData.donativos.unshift(nuevo);
       guardarEstado();
 
-      // 1. Generar imagen PNG de la ficha y descargarla automáticamente al celular
       const dataUrl = generarImagenTicket({
         folio: preFolio,
+        pinUsuario,
         nombre: anonimo ? `${nombre} (Muro: Anónimo)` : nombre,
         monto,
         fecha: hoy,
@@ -988,75 +1069,85 @@
       const nombreArchivo = `Ficha_${preFolio}_ElDique.png`;
       descargarImagenAutomaticamente(dataUrl, nombreArchivo);
 
-      // Guardar en historial local del dispositivo del usuario para que nunca la pierda
-      misTicketsLocales.unshift({
-        preFolio,
-        nombre,
-        monto,
-        fecha: hoy,
-        dataUrl
-      });
-      guardarMisTickets();
-
+      document.getElementById('displayPreFolio').textContent = preFolio;
+      document.getElementById('displayPinUsuario').textContent = pinUsuario;
       document.getElementById('imgFichaGenerada').src = dataUrl;
       document.getElementById('btnDescargarFicha').href = dataUrl;
       document.getElementById('btnDescargarFicha').download = nombreArchivo;
 
-      // 2. Preparar mensajes directos para Administrador y Vigilante
-      const telAdmin = limpiarTelefono(appData.config.whatsapp);
-      const telVigilante = limpiarTelefono(appData.config.whatsappTestigo);
-
-      const textoAdmin = `¡Hola Administrador! Acabo de realizar mi donativo para el *Primer Nacimiento del Barrio El Dique* 🎄✨\n\n` +
-        `🎟️ *Ficha:* ${preFolio}\n` +
-        `👤 *Nombre:* ${nombre}${anonimo ? ' (Mostrar como Anónimo en el muro)' : ''}\n` +
-        `📱 *Mi WhatsApp:* ${telefono}\n` +
-        `💰 *Monto:* $${monto.toFixed(2)} MXN\n` +
-        `🏦 *Cuenta destino:* ${appData.config.banco} (${appData.config.titular})\n` +
-        `💬 *Mensaje:* ${mensaje || '¡Felices fiestas!'}\n\n` +
-        `Adjunto mi comprobante de transferencia y la ficha descargada para que por favor la activen. 👇`;
-
-      const urlWaAdmin = `https://api.whatsapp.com/send?phone=${telAdmin}&text=${encodeURIComponent(textoAdmin)}`;
-      document.getElementById('btnAbrirWaTexto').href = urlWaAdmin;
+      const { urlAdmin, urlVigilante } = construirUrlsWhatsApp(nuevo);
+      document.getElementById('btnAbrirWaTexto').href = urlAdmin;
 
       const btnTestigo = document.getElementById('btnEnviarTestigo');
-      if (telVigilante && telVigilante.length >= 10) {
-        const textoVigilante = `🛡️ *COPIA DE NOTIFICACIÓN (VIGILANTE) - COMITÉ EL DIQUE*\n\n` +
-          `Aviso automático de nuevo donativo enviado al Administrador:\n` +
-          `• *Ficha:* ${preFolio}\n` +
-          `• *Donante:* ${nombre}\n` +
-          `• *Monto:* $${monto.toFixed(2)} MXN\n` +
-          `• *Fecha:* ${hoy}\n\n` +
-          `Se envía con copia para respaldo y transparencia del comité.`;
-        btnTestigo.href = `https://api.whatsapp.com/send?phone=${telVigilante}&text=${encodeURIComponent(textoVigilante)}`;
+      if (urlVigilante) {
+        btnTestigo.href = urlVigilante;
         btnTestigo.classList.remove('hidden');
       } else {
         btnTestigo.classList.add('hidden');
       }
 
-      // Mostrar paso 2 en pantalla y abrir DIRECTO el WhatsApp del Administrador
       document.getElementById('bloqueDatosBancarios').classList.add('hidden');
       document.getElementById('formDonar').classList.add('hidden');
       document.getElementById('pasoFichaGenerada').classList.remove('hidden');
       e.target.reset();
-
-      window.open(urlWaAdmin, '_blank');
     }
 
-    function abrirMisTickets() {
-      const cont = document.getElementById('listaMisTickets');
-      cont.innerHTML = misTicketsLocales.map((t, idx) => `
-        <div class="bg-black/40 border border-amber-500/30 rounded-xl p-3 space-y-2">
-          <div class="flex justify-between items-center text-xs">
-            <span class="font-mono font-bold text-amber-300">${escaparHTML(t.preFolio)}</span>
-            <span class="text-emerald-300 font-bold">${formatoMoneda(t.monto)}</span>
-          </div>
-          <img src="${t.dataUrl}" alt="Ficha ${escaparHTML(t.preFolio)}" class="w-full rounded-lg border border-white/10" />
-          <a href="${t.dataUrl}" download="Ficha_${escaparHTML(t.preFolio)}_ElDique.png" class="block w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs text-center">
-            💾 Descargar Imagen Nuevamente
-          </a>
-        </div>
-      `).join('');
-      document.getElementById('modalMisTickets').classList.remove('hidden');
+    function abrirRecuperarConPin() {
+      document.getElementById('recPreFolio').value = '';
+      document.getElementById('recPin').value = '';
+      document.getElementById('resultadoRecuperacion').classList.add('hidden');
+      document.getElementById('modalRecuperarPin').classList.remove('hidden');
+    }
+
+    function buscarFichaConPin(e) {
+      e.preventDefault();
+      const folioBuscado = document.getElementById('recPreFolio').value.trim().toUpperCase();
+      const pinBuscado = document.getElementById('recPin').value.trim();
+
+      const encontrado = appData.donativos.find(
+        d => (d.preFolio || '').toUpperCase() === folioBuscado && d.pinUsuario === pinBuscado
+      );
+
+      if (!encontrado) {
+        alert('Pre-Folio o PIN incorrecto. Verifica los datos de tu ficha.');
+        return;
+      }
+
+      const esVerificado = encontrado.estado === 'VERIFICADO';
+      const estadoBox = document.getElementById('estadoFichaRecuperada');
+      if (esVerificado) {
+        estadoBox.className = 'p-3 rounded-xl border bg-emerald-950/80 border-emerald-400 text-emerald-100';
+        estadoBox.innerHTML = `<strong>✅ ¡Tu donativo ya está ACTIVO y VERIFICADO!</strong><br>Folio Oficial asignado: <strong class="text-amber-300">#${escaparHTML(encontrado.folio)}</strong>. Ya apareces en el muro público.`;
+      } else {
+        estadoBox.className = 'p-3 rounded-xl border bg-amber-950/70 border-amber-400 text-amber-100';
+        estadoBox.innerHTML = `<strong>⏳ Estado: En espera de comprobante</strong><br>Tu solicitud por <strong>${formatoMoneda(encontrado.monto)}</strong> aún no suma a la barra. Envía tu captura por WhatsApp abajo para que el Administrador la active:`;
+      }
+
+      const dataUrl = generarImagenTicket({
+        folio: esVerificado ? encontrado.folio : encontrado.preFolio,
+        pinUsuario: encontrado.pinUsuario,
+        nombre: encontrado.anonimo ? `${encontrado.nombre} (Muro: Anónimo)` : encontrado.nombre,
+        monto: encontrado.monto,
+        fecha: encontrado.fecha,
+        tipo: encontrado.tipo,
+        esPendiente: !esVerificado
+      });
+
+      document.getElementById('imgFichaRecuperada').src = dataUrl;
+      document.getElementById('btnDescargarRecuperada').href = dataUrl;
+      document.getElementById('btnDescargarRecuperada').download = `Ficha_${esVerificado ? encontrado.folio : encontrado.preFolio}_ElDique.png`;
+
+      const { urlAdmin, urlVigilante } = construirUrlsWhatsApp(encontrado);
+      document.getElementById('btnReenviarWaAdmin').href = urlAdmin;
+      const btnT = document.getElementById('btnReenviarWaTestigo');
+      if (urlVigilante) {
+        btnT.href = urlVigilante;
+        btnT.classList.remove('hidden');
+      } else {
+        btnT.classList.add('hidden');
+      }
+
+      document.getElementById('resultadoRecuperacion').classList.remove('hidden');
     }
 
     // =========================================================================
