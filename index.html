@@ -63,7 +63,6 @@
     <!-- Tarjeta Principal: Termómetro de Transparencia -->
     <section class="bg-[#10241d]/90 backdrop-blur-md rounded-2xl p-6 sm:p-8 gold-border">
       
-      <!-- Encabezado del monto total -->
       <div class="mb-5">
         <span class="text-xs uppercase tracking-widest text-amber-400/90 font-semibold">Recaudación Verificada por el Comité</span>
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1">
@@ -75,8 +74,8 @@
       <!-- Barra de Progreso Segmentada -->
       <div class="relative w-full h-7 bg-black/50 rounded-full overflow-hidden border border-amber-500/30 p-1">
         <div class="h-full w-full rounded-full overflow-hidden flex bg-emerald-950/40">
-          <div id="barraVirtual" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700" style="width: 0%" title="Donativos Virtuales"></div>
-          <div id="barraFisico" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-700" style="width: 0%" title="Donativos Físicos"></div>
+          <div id="barraVirtual" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700" style="width: 0%"></div>
+          <div id="barraFisico" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-700" style="width: 0%"></div>
         </div>
       </div>
 
@@ -85,7 +84,7 @@
         <span>Saldo libre en caja: <strong id="saldoDisponible" class="text-white text-sm">$0.00 MXN</strong></span>
       </div>
 
-      <!-- Desglose Informativo (Claramente texto de lectura, no botones) -->
+      <!-- Desglose Informativo -->
       <div class="mt-5 pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 select-none pointer-events-none">
         <div class="flex items-start gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
@@ -157,7 +156,7 @@
 
       <div class="bg-[#10241d]/90 rounded-2xl p-5 gold-border">
         <h3 class="font-festive text-lg text-amber-300 font-bold mb-1">🛡️ Bitácora Pública de Movimientos</h3>
-        <p class="text-xs text-emerald-200/70 mb-4">Historial de aprobaciones y ediciones auditadas por el comité.</p>
+        <p class="text-xs text-emerald-200/70 mb-4">Historial de aprobaciones, ediciones y eliminaciones auditadas por el comité.</p>
         <div id="listaBitacoraPublica" class="space-y-2 text-xs max-h-80 overflow-y-auto pr-1"></div>
       </div>
     </section>
@@ -168,7 +167,7 @@
   <footer class="border-t border-amber-500/20 bg-black/30 py-8 px-4 text-center text-xs text-emerald-200/60 space-y-3">
     <p>Barrio El Dique • Xalapa, Veracruz • Comité Organizador Primer Nacimiento 2026</p>
     <p class="max-w-xl mx-auto text-[11px] text-emerald-200/45">
-      Sistema de doble verificación: El administrador valida el ingreso bancario y un segundo integrante del comité recibe notificación simultánea para respaldo vecinal.
+      Sistema de doble verificación: El administrador valida el ingreso bancario y cualquier modificación o ajuste notifica a ambos integrantes del comité.
     </p>
     <div class="pt-2">
       <button onclick="abrirAdmin()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-200/80 transition">
@@ -237,7 +236,7 @@
       <div id="pasoTestigoBox" class="hidden mt-4 pt-4 border-t border-amber-400/30 space-y-3 text-xs">
         <div class="bg-emerald-950/80 border border-emerald-400/40 rounded-xl p-3 text-emerald-100">
           <strong>✅ Paso 1 listo:</strong> Se abrió WhatsApp para enviar tu comprobante al Administrador.
-          <span id="textoInstruccionTestigo" class="block mt-1 text-amber-200">Para mayor transparencia del comité, envía también una copia de aviso al segundo integrante (Testigo):</span>
+          <span class="block mt-1 text-amber-200">Para mayor transparencia del comité, envía también una copia de aviso al segundo integrante (Testigo):</span>
         </div>
         <a id="btnEnviarTestigo" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-md">
           <span>🛡️ 2. Notificar también al Testigo del Comité</span>
@@ -383,7 +382,7 @@
           🎟️ Registrar Boleto Físico
         </button>
         <button onclick="cambiarAdminTab('gestionar')" id="atab-gestionar" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
-          ✏️ Editar / Corregir Donativos
+          ✏️ Editar / Eliminar Donativos (<span id="countActivosAdmin">0</span>)
         </button>
         <button onclick="cambiarAdminTab('gastos')" id="atab-gastos" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
           🧾 Registrar Gasto
@@ -396,7 +395,7 @@
       <!-- ADMIN TAB 1: PENDIENTES POR VALIDAR -->
       <div id="avista-pendientes" class="space-y-3">
         <p class="text-xs text-emerald-200/80">
-          Aquí llegan las solicitudes web. <strong>No suman a la barra</strong> hasta que confirmes el SPEI y pulses <strong>"Verificar y Activar"</strong>.
+          Si el vecino dijo que donaría $1,000 pero depositó $500, pulsa <strong>"✏️ Corregir / Aprobar"</strong> para ajustar el monto real antes de activarlo.
         </p>
         <div id="listaPendientesAdmin" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
       </div>
@@ -431,10 +430,10 @@
         </form>
       </div>
 
-      <!-- ADMIN TAB 3: EDITAR O CORREGIR DONATIVOS YA ACTIVOS -->
+      <!-- ADMIN TAB 3: EDITAR O ELIMINAR DONATIVOS YA ACTIVOS -->
       <div id="avista-gestionar" class="hidden space-y-3">
         <p class="text-xs text-emerald-200/80">
-          Corrige errores de nombre, monto o folio. Todo ajuste queda anotado en la <strong>Bitácora Pública de Transparencia</strong>.
+          Cualquier modificación o eliminación de un donativo activo queda registrada en la bitácora y te abrirá el aviso para notificar a <strong>ambos WhatsApp del comité</strong>.
         </p>
         <div id="listaGestionarAdmin" class="space-y-2 max-h-96 overflow-y-auto"></div>
       </div>
@@ -467,8 +466,8 @@
             <input type="text" id="cfgWhatsapp" required placeholder="5212281234567" class="w-full bg-black/50 border border-amber-500/40 rounded-lg px-3 py-2 text-white">
           </div>
           <div>
-            <label class="block text-xs text-emerald-300 font-semibold mb-1">🛡️ WhatsApp 2: Testigo / Ayudante del Comité (Solo recibe aviso)</label>
-            <input type="text" id="cfgWhatsappTestigo" placeholder="5212287654321 (Opcional)" class="w-full bg-black/50 border border-emerald-500/40 rounded-lg px-3 py-2 text-white">
+            <label class="block text-xs text-emerald-300 font-semibold mb-1">🛡️ WhatsApp 2: Testigo / Ayudante del Comité (Recibe avisos) *</label>
+            <input type="text" id="cfgWhatsappTestigo" placeholder="5212287654321" class="w-full bg-black/50 border border-emerald-500/40 rounded-lg px-3 py-2 text-white">
           </div>
           <div>
             <label class="block text-xs text-emerald-200 mb-1">Banco Receptor *</label>
@@ -507,42 +506,72 @@
     </div>
   </div>
 
-  <!-- MODAL EDITAR DONATIVO INDIVIDUAL -->
+  <!-- ========================================================= -->
+  <!-- MODAL 5: EDITAR DONATIVO (PENDIENTE O ACTIVO) -->
+  <!-- ========================================================= -->
   <div id="modalEditarItem" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4">
     <div class="bg-[#11261f] border border-amber-400/50 rounded-2xl max-w-md w-full p-5 space-y-3 text-sm">
-      <h4 class="font-bold text-amber-300 text-base">✏️ Corregir Registro de Donativo</h4>
+      <h4 id="tituloModalEditar" class="font-bold text-amber-300 text-base">✏️ Corregir Registro de Donativo</h4>
       <form onsubmit="guardarEdicionItem(event)" class="space-y-3">
         <input type="hidden" id="editId">
-        <div>
+        <div id="grupoEditFolio">
           <label class="block text-xs text-emerald-200 mb-1">Folio</label>
-          <input type="text" id="editFolio" required class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-amber-300 font-mono">
+          <input type="text" id="editFolio" class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-amber-300 font-mono">
         </div>
         <div>
           <label class="block text-xs text-emerald-200 mb-1">Nombre del Donante</label>
           <input type="text" id="editNombre" required class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
         </div>
         <div>
-          <label class="block text-xs text-emerald-200 mb-1">Monto ($ MXN)</label>
-          <input type="number" id="editMonto" required class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
+          <label class="block text-xs text-emerald-200 mb-1">Monto Real Depositado ($ MXN)</label>
+          <input type="number" id="editMonto" min="1" step="1" required class="w-full bg-black/40 border border-amber-400/50 rounded-lg px-3 py-2 text-white font-bold">
         </div>
         <div>
-          <label class="block text-xs text-emerald-200 mb-1">Mensaje / Observación</label>
-          <input type="text" id="editMensaje" class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
+          <label class="block text-xs text-emerald-200 mb-1">Motivo del ajuste / Mensaje</label>
+          <input type="text" id="editMensaje" placeholder="Ej. Se ajustó de $1,000 a $500 según comprobante" class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
         </div>
         <label class="flex items-center gap-2 text-xs text-emerald-200">
           <input type="checkbox" id="editAnonimo" class="accent-amber-500"> Ocultar nombre públicamente (Anónimo)
         </label>
         <div class="flex gap-2 pt-2">
           <button type="button" onclick="cerrarModal('modalEditarItem')" class="flex-1 py-2 rounded-lg bg-white/10 text-white">Cancelar</button>
-          <button type="submit" class="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">Guardar Cambios</button>
+          <button type="submit" id="btnGuardarEdicion" class="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">Guardar Cambios</button>
         </div>
       </form>
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = 'nacimiento_dique_2026_v2';
+  <!-- ========================================================= -->
+  <!-- MODAL 6: ALERTA DE MODIFICACIÓN A AMBOS WHATSAPP -->
+  <!-- ========================================================= -->
+  <div id="modalAlertaCambio" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#11261f] border-2 border-amber-400 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-sm">
+      <div class="flex items-center gap-2.5 text-amber-300">
+        <span class="text-2xl">🔔</span>
+        <h4 class="font-bold text-base">Notificar Cambio al Comité (Doble WhatsApp)</h4>
+      </div>
+      <p id="resumenAlertaCambio" class="text-xs text-emerald-100/90 bg-black/40 p-3.5 rounded-xl border border-white/10 leading-relaxed whitespace-pre-line"></p>
+      <p class="text-xs text-amber-200/90">
+        Por regla de transparencia, envía este aviso de modificación a ambos teléfonos del comité:
+      </p>
+      <div class="space-y-2.5">
+        <a id="btnAlertaWa1" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2">
+          <span>📱 1. Enviar aviso al WhatsApp del Administrador</span>
+        </a>
+        <a id="btnAlertaWa2" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2">
+          <span>🛡️ 2. Enviar aviso al WhatsApp del Testigo</span>
+        </a>
+      </div>
+      <button onclick="cerrarModal('modalAlertaCambio')" class="w-full py-2 text-xs text-emerald-200/70 hover:text-white underline">
+        Listo, cerrar aviso
+      </button>
+    </div>
+  </div>
 
+  <script>
+    const STORAGE_KEY = 'nacimiento_dique_2026_v3';
+
+    // Inicia completamente limpio en $0.00 sin donativos ni gastos ficticios
     const estadoInicial = {
       config: {
         whatsapp: '5212281000000',
@@ -553,42 +582,12 @@
         cuenta: '0128 4001 5892 3410 92',
         pin: '2026'
       },
-      donativos: [
-        {
-          id: 'demo-1',
-          folio: '0001',
-          nombre: 'Familia González Pérez',
-          monto: 200,
-          tipo: 'FISICO',
-          estado: 'VERIFICADO',
-          anonimo: false,
-          mensaje: 'Donativo físico entregado con boleto foliado #0001',
-          fecha: '28/11/2026'
-        },
-        {
-          id: 'demo-2',
-          folio: '0002',
-          nombre: 'Carlos Hernández',
-          monto: 150,
-          tipo: 'VIRTUAL',
-          estado: 'VERIFICADO',
-          anonimo: false,
-          mensaje: 'Transferencia SPEI validada vía WhatsApp. ¡Arriba El Dique!',
-          fecha: '28/11/2026'
-        }
-      ],
-      gastos: [
-        {
-          id: 'gasto-1',
-          concepto: 'Anticipo estructura metálica y madera del pesebre',
-          monto: 350,
-          fecha: '28/11/2026'
-        }
-      ],
+      donativos: [],
+      gastos: [],
       bitacora: [
         {
-          fecha: '28/11/2026 10:15',
-          accion: 'Sistema iniciado con doble notificación de transparencia del Comité El Dique.'
+          fecha: new Date().toLocaleDateString('es-MX') + ' ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
+          accion: 'Sistema iniciado en $0.00 con control de auditoría del Comité El Dique.'
         }
       ]
     };
@@ -605,7 +604,7 @@
       const ahora = new Date();
       const fechaStr = ahora.toLocaleDateString('es-MX') + ' ' + ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
       appData.bitacora.unshift({ fecha: fechaStr, accion: texto });
-      if (appData.bitacora.length > 60) appData.bitacora.pop();
+      if (appData.bitacora.length > 80) appData.bitacora.pop();
     }
 
     function formatoMoneda(num) {
@@ -626,6 +625,32 @@
       const soloNumeros = String(tel || '').replace(/\D/g, '');
       if (soloNumeros.length === 10) return '521' + soloNumeros;
       return soloNumeros;
+    }
+
+    function dispararAlertaDobleWhatsApp(mensajeDetalle) {
+      const tel1 = limpiarTelefono(appData.config.whatsapp);
+      const tel2 = limpiarTelefono(appData.config.whatsappTestigo);
+      const textoCompleto = `🔔 *ALERTA DE MODIFICACIÓN - COMITÉ EL DIQUE*\n\n${mensajeDetalle}`;
+
+      document.getElementById('resumenAlertaCambio').textContent = mensajeDetalle;
+
+      const btn1 = document.getElementById('btnAlertaWa1');
+      if (tel1 && tel1.length >= 10) {
+        btn1.href = `https://wa.me/${tel1}?text=${encodeURIComponent(textoCompleto)}`;
+        btn1.classList.remove('hidden');
+      } else {
+        btn1.classList.add('hidden');
+      }
+
+      const btn2 = document.getElementById('btnAlertaWa2');
+      if (tel2 && tel2.length >= 10) {
+        btn2.href = `https://wa.me/${tel2}?text=${encodeURIComponent(textoCompleto)}`;
+        btn2.classList.remove('hidden');
+      } else {
+        btn2.classList.add('hidden');
+      }
+
+      document.getElementById('modalAlertaCambio').classList.remove('hidden');
     }
 
     // =========================================================================
@@ -658,12 +683,10 @@
       document.getElementById('porcentajeTexto').textContent = `${pctTotal}% de la meta alcanzada (${verificados.length} donativos verificados)`;
       document.getElementById('countVerificados').textContent = verificados.length;
 
-      // Info Bancaria en Modal
       document.getElementById('infoBanco').textContent = appData.config.banco;
       document.getElementById('infoTitular').textContent = appData.config.titular;
       document.getElementById('infoCuenta').textContent = appData.config.cuenta;
 
-      // Badge pendientes
       const badgeFooter = document.getElementById('badgePendientesFooter');
       if (pendientes.length > 0) {
         badgeFooter.textContent = pendientes.length;
@@ -672,8 +695,9 @@
         badgeFooter.classList.add('hidden');
       }
       document.getElementById('countPendientesAdmin').textContent = pendientes.length;
+      document.getElementById('countActivosAdmin').textContent = verificados.length;
 
-      // Renderizar Muro Público
+      // Muro Público
       const query = (document.getElementById('buscadorDonantes').value || '').toLowerCase();
       const filtrados = verificados.filter(d => {
         const pasaTipo = filtroActual === 'TODOS' || d.tipo === filtroActual;
@@ -684,7 +708,7 @@
 
       const contPublico = document.getElementById('listaDonantesPublica');
       if (filtrados.length === 0) {
-        contPublico.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-emerald-200/50 bg-black/20 rounded-xl border border-white/5">No hay donativos verificados con ese filtro todavía.</div>`;
+        contPublico.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-emerald-200/50 bg-black/20 rounded-xl border border-white/5">Aún no hay donativos verificados registrados. ¡Sé el primero en apoyar!</div>`;
       } else {
         contPublico.innerHTML = filtrados.map(d => {
           const nombrePublico = d.anonimo ? 'Vecino Anónimo del Dique' : escaparHTML(d.nombre);
@@ -713,7 +737,7 @@
         }).join('');
       }
 
-      // Renderizar Gastos y Bitácora Pública
+      // Gastos y Bitácora Pública
       document.getElementById('listaGastosPublica').innerHTML = appData.gastos.length === 0
         ? '<p class="text-xs text-emerald-200/50">Aún no se registran gastos.</p>'
         : appData.gastos.map(g => `
@@ -737,6 +761,7 @@
     }
 
     function renderizarPanelAdmin(pendientes, verificados) {
+      // 1. Pendientes
       const contPend = document.getElementById('listaPendientesAdmin');
       if (pendientes.length === 0) {
         contPend.innerHTML = `<div class="text-center py-6 text-xs text-emerald-200/60 bg-black/25 rounded-xl">No hay transferencias pendientes por verificar.</div>`;
@@ -751,32 +776,42 @@
               <p class="text-sm font-bold text-white">${escaparHTML(p.nombre)} — <span class="text-amber-300">${formatoMoneda(p.monto)}</span></p>
               <p class="text-xs text-emerald-200/75">Mensaje: "${escaparHTML(p.mensaje || 'Sin mensaje')}" ${p.anonimo ? '(Pidió ser anónimo)' : ''}</p>
             </div>
-            <div class="flex gap-2 shrink-0">
-              <button onclick="aprobarPendiente('${p.id}')" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
-                ✅ Verificar y Activar
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button onclick="aprobarPendiente('${p.id}')" class="px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+                ✅ Activar así
+              </button>
+              <button onclick="abrirEditarItem('${p.id}')" class="px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 hover:bg-amber-500/30 font-semibold text-xs">
+                ✏️ Corregir / Aprobar
               </button>
               <button onclick="eliminarDonativo('${p.id}', true)" class="px-3 py-2 rounded-lg bg-red-900/70 hover:bg-red-800 text-red-200 text-xs">
-                Rechazar
+                🗑️ Eliminar
               </button>
             </div>
           </div>
         `).join('');
       }
 
-      document.getElementById('listaGestionarAdmin').innerHTML = verificados.map(v => `
-        <div class="bg-black/35 border border-white/10 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div>
-            <span class="font-mono font-bold text-amber-300">#${escaparHTML(v.folio)}</span> •
-            <strong class="text-white">${escaparHTML(v.nombre)}</strong> (${v.tipo}) —
-            <span class="text-emerald-300 font-bold">${formatoMoneda(v.monto)}</span>
+      // 2. Activos (Editar o Eliminar)
+      const contGest = document.getElementById('listaGestionarAdmin');
+      if (verificados.length === 0) {
+        contGest.innerHTML = `<div class="text-center py-6 text-xs text-emerald-200/60 bg-black/25 rounded-xl">Aún no hay donativos activos registrados.</div>`;
+      } else {
+        contGest.innerHTML = verificados.map(v => `
+          <div class="bg-black/35 border border-white/10 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="font-mono font-bold text-amber-300">#${escaparHTML(v.folio)}</span> •
+              <strong class="text-white">${escaparHTML(v.nombre)}</strong> (${v.tipo}) —
+              <span class="text-emerald-300 font-bold">${formatoMoneda(v.monto)}</span>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="abrirEditarItem('${v.id}')" class="px-2.5 py-1.5 rounded bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-semibold">✏️ Editar</button>
+              <button onclick="eliminarDonativo('${v.id}', false)" class="px-2.5 py-1.5 rounded bg-red-500/20 text-red-300 hover:bg-red-500/30 font-semibold">🗑️ Eliminar</button>
+            </div>
           </div>
-          <div class="flex gap-2">
-            <button onclick="abrirEditarItem('${v.id}')" class="px-2.5 py-1.5 rounded bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-semibold">✏️ Editar</button>
-            <button onclick="eliminarDonativo('${v.id}', false)" class="px-2.5 py-1.5 rounded bg-red-500/20 text-red-300 hover:bg-red-500/30">🗑️ Borrar</button>
-          </div>
-        </div>
-      `).join('');
+        `).join('');
+      }
 
+      // 3. Gastos Admin
       document.getElementById('listaGastosAdmin').innerHTML = appData.gastos.map(g => `
         <div class="bg-black/35 border border-white/10 rounded-lg p-2.5 flex justify-between items-center text-xs">
           <span>${escaparHTML(g.concepto)} — <strong class="text-red-300">${formatoMoneda(g.monto)}</strong></span>
@@ -861,7 +896,7 @@
     }
 
     // =========================================================================
-    // ACCIONES DEL ADMINISTRADOR
+    // ACCIONES DEL ADMINISTRADOR (ACTIVAR, EDITAR, ELIMINAR + DOBLE ALERTA)
     // =========================================================================
     function abrirAdmin() {
       const pinIngresado = prompt('Ingresa el PIN de Administrador del Comité:');
@@ -925,12 +960,22 @@
     function abrirEditarItem(id) {
       const item = appData.donativos.find(d => d.id === id);
       if (!item) return;
+      const esPendiente = item.estado === 'PENDIENTE';
+
       document.getElementById('editId').value = item.id;
-      document.getElementById('editFolio').value = item.folio;
+      document.getElementById('editFolio').value = esPendiente ? obtenerSiguienteFolio() : item.folio;
       document.getElementById('editNombre').value = item.nombre;
       document.getElementById('editMonto').value = item.monto;
       document.getElementById('editMensaje').value = item.mensaje;
       document.getElementById('editAnonimo').checked = item.anonimo;
+
+      document.getElementById('tituloModalEditar').textContent = esPendiente
+        ? '✏️ Ajustar Monto y Activar Donativo'
+        : '✏️ Editar Donativo Verificado';
+      document.getElementById('btnGuardarEdicion').textContent = esPendiente
+        ? 'Guardar Ajuste y Activar'
+        : 'Guardar Cambios';
+
       document.getElementById('modalEditarItem').classList.remove('hidden');
     }
 
@@ -940,28 +985,53 @@
       const item = appData.donativos.find(d => d.id === id);
       if (!item) return;
 
-      const montoAnterior = item.monto;
-      item.folio = document.getElementById('editFolio').value.trim();
+      const eraPendiente = item.estado === 'PENDIENTE';
+      const montoAnterior = Number(item.monto);
+      const nombreAnterior = item.nombre;
+
+      item.folio = document.getElementById('editFolio').value.trim() || obtenerSiguienteFolio();
       item.nombre = document.getElementById('editNombre').value.trim();
       item.monto = parseFloat(document.getElementById('editMonto').value);
       item.mensaje = document.getElementById('editMensaje').value.trim();
       item.anonimo = document.getElementById('editAnonimo').checked;
+      item.estado = 'VERIFICADO';
+      item.fecha = new Date().toLocaleDateString('es-MX');
 
-      registrarBitacora(`Admin corrigió Folio #${item.folio} (antes ${formatoMoneda(montoAnterior)}, ahora ${formatoMoneda(item.monto)}).`);
+      let detalleCambio = '';
+      if (eraPendiente) {
+        detalleCambio = `Se ajustó y activó una solicitud pendiente:\n• Folio asignado: #${item.folio}\n• Donante: ${item.nombre}\n• Monto prometido: ${formatoMoneda(montoAnterior)}\n• Monto real depositado: ${formatoMoneda(item.monto)}`;
+        registrarBitacora(`Admin ajustó solicitud de ${item.nombre} (${formatoMoneda(montoAnterior)} → ${formatoMoneda(item.monto)}) y activó Folio #${item.folio}.`);
+      } else {
+        detalleCambio = `Se modificó un donativo ya registrado:\n• Folio: #${item.folio}\n• Donante: ${nombreAnterior} → ${item.nombre}\n• Monto anterior: ${formatoMoneda(montoAnterior)}\n• Monto nuevo: ${formatoMoneda(item.monto)}\n• Motivo/Nota: ${item.mensaje}`;
+        registrarBitacora(`Admin editó Folio #${item.folio} (${item.nombre}): monto pasó de ${formatoMoneda(montoAnterior)} a ${formatoMoneda(item.monto)}.`);
+      }
+
       guardarEstado();
       cerrarModal('modalEditarItem');
+      dispararAlertaDobleWhatsApp(detalleCambio);
     }
 
     function eliminarDonativo(id, esPendiente) {
       const item = appData.donativos.find(d => d.id === id);
       if (!item) return;
-      if (!confirm(`¿Seguro que deseas ${esPendiente ? 'rechazar esta solicitud' : 'eliminar este registro'}?`)) return;
+      const confirmacion = confirm(
+        esPendiente
+          ? `¿Eliminar la solicitud pendiente de ${item.nombre} (${formatoMoneda(item.monto)}) porque no se concretó el depósito?`
+          : `¿Seguro que deseas ELIMINAR el Folio #${item.folio} de ${item.nombre} (${formatoMoneda(item.monto)})? Esto restará el monto de la barra y avisará a los dos WhatsApp del comité.`
+      );
+      if (!confirmacion) return;
 
       appData.donativos = appData.donativos.filter(d => d.id !== id);
-      if (!esPendiente) {
-        registrarBitacora(`Admin eliminó registro #${item.folio} (${formatoMoneda(item.monto)}).`);
+
+      if (esPendiente) {
+        registrarBitacora(`Admin descartó solicitud no concretada de ${item.nombre} (${formatoMoneda(item.monto)}).`);
+        guardarEstado();
+      } else {
+        const detalleEliminacion = `Se ELIMINÓ un donativo del sistema:\n• Folio eliminado: #${item.folio}\n• Donante: ${item.nombre}\n• Monto descontado: ${formatoMoneda(item.monto)}\n• Fecha: ${new Date().toLocaleDateString('es-MX')}`;
+        registrarBitacora(`Admin ELIMINÓ Folio #${item.folio} de ${item.nombre} (${formatoMoneda(item.monto)}).`);
+        guardarEstado();
+        dispararAlertaDobleWhatsApp(detalleEliminacion);
       }
-      guardarEstado();
     }
 
     function agregarGasto(e) {
