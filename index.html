@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primer Nacimiento del Barrio El Dique | Xalapa 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b1914;
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(185, 28, 28, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+    }
+    .font-festive {
+      font-family: 'Cinzel', serif;
+    }
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fde68a 0%, #d4af37 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .ticket-paper {
+      background-color: #fdfcf8;
+      background-image: radial-gradient(#e5e0d3 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Banner Superior -->
+  <div class="bg-gradient-to-r from-red-950 via-red-900 to-red-950 border-b border-amber-500/30 text-amber-100 text-xs sm:text-sm py-2.5 px-4 text-center">
+    <span class="font-semibold text-amber-300">🎄 Gran Donación Masiva:</span> 5 y 6 de diciembre (10:00 a.m. – 6:00 p.m.) junto a la estatua de Venustiano Carranza, El Dique, Xalapa.
+  </div>
+
+  <!-- Encabezado Principal -->
+  <header class="max-w-5xl mx-auto px-4 pt-10 pb-8 text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-4">
+      <span>✨ Comité Conjunto del Barrio El Dique</span>
+    </div>
+    <h1 class="font-festive text-3xl sm:text-5xl font-extrabold gold-gradient-text tracking-tight leading-tight">
+      Despierta tu Espíritu Navideño
+    </h1>
+    <p class="mt-3 text-base sm:text-lg text-emerald-100/85 max-w-2xl mx-auto">
+      Primer Nacimiento Iluminado del Dique • <span class="text-amber-300 font-medium">19 de diciembre 2026 al 9 de enero 2027</span>
+    </p>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pb-20 space-y-8">
+
+    <!-- Tarjeta Principal: Termómetro de Transparencia -->
+    <section class="bg-[#10241d]/90 backdrop-blur-md rounded-2xl p-6 sm:p-8 gold-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-amber-400/90 font-semibold">Recaudación Verificada por el Comité</span>
+          <div class="flex items-baseline gap-3 mt-1">
+            <h2 id="totalRecaudado" class="text-3xl sm:text-5xl font-extrabold text-white">$0.00</h2>
+            <span class="text-sm text-emerald-200/70">de <strong id="metaTexto" class="text-amber-300">$15,000.00</strong> MXN</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-500/30 text-emerald-300">
+            💳 Virtual (SPEI): <strong id="totalVirtual">$0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-950/70 border border-amber-500/30 text-amber-300">
+            🎟️ Físico (Boleto): <strong id="totalFisico">$0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-red-950/70 border border-red-500/30 text-red-200">
+            🧾 Gastos comprobados: <strong id="totalGastos">$0</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Barra de Progreso Segmentada -->
+      <div class="relative w-full h-6 bg-black/50 rounded-full overflow-hidden border border-amber-500/30 p-0.5">
+        <div class="h-full w-full rounded-full overflow-hidden flex bg-emerald-950/40">
+          <div id="barraVirtual" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700" style="width: 0%"></div>
+          <div id="barraFisico" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-700" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-3 text-xs text-emerald-200/75">
+        <span id="porcentajeTexto">0% de la meta alcanzada</span>
+        <span>Saldo neto disponible en caja: <strong id="saldoDisponible" class="text-white text-sm">$0.00 MXN</strong></span>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="mt-7 flex flex-col sm:flex-row gap-3">
+        <button onclick="abrirModalDonar()" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+          <span>🎁 Quiero Donar Ahora (Transferencia SPEI)</span>
+        </button>
+        <button onclick="mostrarPrograma()" class="py-3.5 px-5 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-emerald-100 font-semibold text-sm transition">
+          📅 Ver Programa y Convocatoria
+        </button>
+      </div>
+    </section>
+
+    <!-- Navegación de Pestañas Públicas -->
+    <div class="flex border-b border-amber-500/20 gap-2 overflow-x-auto">
+      <button onclick="cambiarTab('muro')" id="tab-muro" class="px-4 py-2.5 text-sm font-semibold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap">
+        🌟 Muro de Donantes Verificados (<span id="countVerificados">0</span>)
+      </button>
+      <button onclick="cambiarTab('auditoria')" id="tab-auditoria" class="px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-emerald-200/70 hover:text-white whitespace-nowrap">
+        🔍 Gastos y Bitácora de Transparencia
+      </button>
+    </div>
+
+    <!-- Vista 1: Muro Público de Donantes -->
+    <section id="vista-muro" class="space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3 justify-between">
+        <input type="text" id="buscadorDonantes" oninput="renderizarTodo()" placeholder="Buscar por nombre o folio (ej. 0001)..." class="bg-[#10241d] border border-amber-500/25 rounded-xl px-4 py-2.5 text-sm text-white placeholder-emerald-200/40 focus:outline-none focus:border-amber-400 sm:w-80">
+        <div class="flex gap-2 text-xs">
+          <button onclick="setFiltro('TODOS')" id="flt-TODOS" class="px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-200 font-semibold">Todos</button>
+          <button onclick="setFiltro('VIRTUAL')" id="flt-VIRTUAL" class="px-3 py-2 rounded-lg bg-[#10241d] border border-emerald-500/20 text-emerald-200/70">💳 Virtuales</button>
+          <button onclick="setFiltro('FISICO')" id="flt-FISICO" class="px-3 py-2 rounded-lg bg-[#10241d] border border-emerald-500/20 text-emerald-200/70">🎟️ Físicos</button>
+        </div>
+      </div>
+
+      <div id="listaDonantesPublica" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- Vista 2: Gastos y Bitácora Pública de Auditoría -->
+    <section id="vista-auditoria" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-[#10241d]/90 rounded-2xl p-5 gold-border">
+        <h3 class="font-festive text-lg text-amber-300 font-bold mb-1">🧾 Desglose de Gastos del Nacimiento</h3>
+        <p class="text-xs text-emerald-200/70 mb-4">En qué se invierte cada peso recaudado por el comité.</p>
+        <div id="listaGastosPublica" class="space-y-2.5 text-sm"></div>
+      </div>
+
+      <div class="bg-[#10241d]/90 rounded-2xl p-5 gold-border">
+        <h3 class="font-festive text-lg text-amber-300 font-bold mb-1">🛡️ Bitácora Pública de Movimientos</h3>
+        <p class="text-xs text-emerald-200/70 mb-4">Historial de aprobaciones y ediciones auditadas por el comité.</p>
+        <div id="listaBitacoraPublica" class="space-y-2 text-xs max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-amber-500/20 bg-black/30 py-8 px-4 text-center text-xs text-emerald-200/60 space-y-3">
+    <p>Barrio El Dique • Xalapa, Veracruz • Comité Organizador Primer Nacimiento 2026</p>
+    <p class="max-w-xl mx-auto text-[11px] text-emerald-200/45">
+      Sistema de doble verificación: El administrador valida el ingreso bancario y un segundo integrante del comité recibe notificación simultánea para respaldo vecinal.
+    </p>
+    <div class="pt-2">
+      <button onclick="abrirAdmin()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-200/80 transition">
+        🔐 Acceso Administrador <span id="badgePendientesFooter" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-red-600 text-white rounded-full">0</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: DONAR VÍA TRANSFERENCIA + DOBLE WHATSAPP -->
+  <!-- ========================================================= -->
+  <div id="modalDonar" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#11261f] border border-amber-400/40 rounded-2xl max-w-md w-full p-6 shadow-2xl my-8">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-festive text-xl font-bold text-amber-300">Cooperación Digital</h3>
+        <button onclick="cerrarModal('modalDonar')" class="text-emerald-200/70 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <!-- Datos Bancarios -->
+      <div class="bg-black/40 border border-amber-500/30 rounded-xl p-4 mb-4 space-y-2 text-sm">
+        <div class="flex justify-between">
+          <span class="text-emerald-200/70">Banco:</span>
+          <span id="infoBanco" class="font-semibold text-white">BBVA México</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-emerald-200/70">Beneficiario:</span>
+          <span id="infoTitular" class="font-semibold text-white">Comité Barrio El Dique</span>
+        </div>
+        <div class="pt-1 border-t border-white/10">
+          <span class="text-xs text-emerald-200/70 block">CLABE Interbancaria / Tarjeta:</span>
+          <div class="flex items-center justify-between gap-2 mt-1 bg-emerald-950/80 px-3 py-2 rounded-lg border border-emerald-500/30">
+            <code id="infoCuenta" class="text-amber-300 font-mono font-bold text-sm">0128 4001 5892 3410 92</code>
+            <button onclick="copiarCuenta()" id="btnCopiar" class="text-xs bg-amber-500 text-slate-950 font-bold px-2.5 py-1 rounded hover:bg-amber-400">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 1: Formulario -->
+      <form id="formDonar" onsubmit="registrarIntencionDonativo(event)" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block text-emerald-100 mb-1 font-medium">Monto que transferiste ($ MXN) *</label>
+          <input type="number" id="donMonto" min="10" step="1" required placeholder="Ej. 50, 100, 200..." class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-emerald-100 mb-1 font-medium">Tu Nombre o Familia *</label>
+          <input type="text" id="donNombre" required placeholder="Ej. Familia Hernández López" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <label class="flex items-center gap-2.5 text-xs text-emerald-200/85 cursor-pointer bg-black/25 p-2.5 rounded-lg border border-white/5">
+          <input type="checkbox" id="donAnonimo" class="rounded accent-amber-500 w-4 h-4">
+          <span>Prefiero aparecer como <strong>"Vecino Anónimo del Dique"</strong> en el muro público.</span>
+        </label>
+
+        <div>
+          <label class="block text-emerald-100 mb-1 font-medium">Mensaje navideño (opcional)</label>
+          <input type="text" id="donMensaje" maxlength="90" placeholder="¡Que viva la tradición de nuestro barrio!" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <span>📲 1. Enviar Comprobante al Administrador</span>
+        </button>
+      </form>
+
+      <!-- Paso 2: Confirmación y copia al Testigo del Comité -->
+      <div id="pasoTestigoBox" class="hidden mt-4 pt-4 border-t border-amber-400/30 space-y-3 text-xs">
+        <div class="bg-emerald-950/80 border border-emerald-400/40 rounded-xl p-3 text-emerald-100">
+          <strong>✅ Paso 1 listo:</strong> Se abrió WhatsApp para enviar tu comprobante al Administrador.
+          <span id="textoInstruccionTestigo" class="block mt-1 text-amber-200">Para mayor transparencia del comité, envía también una copia de aviso al segundo integrante (Testigo):</span>
+        </div>
+        <a id="btnEnviarTestigo" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-md">
+          <span>🛡️ 2. Notificar también al Testigo del Comité</span>
+        </a>
+        <button onclick="reiniciarModalDonar()" class="w-full py-2 text-emerald-200/70 hover:text-white underline">
+          Cerrar ventana
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: BOLETO DIGITAL FOLIADO -->
+  <!-- ========================================================= -->
+  <div id="modalBoleto" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-lg w-full space-y-4">
+      <div id="boletoImprimible" class="ticket-paper rounded-xl p-3 shadow-2xl border-4 border-[#1b365d]">
+        <div class="border-2 border-[#1b365d] rounded-lg p-4 sm:p-5 relative">
+          <div class="flex justify-between items-start border-b border-dashed border-[#1b365d]/40 pb-3 mb-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-[#1b365d] font-bold block">Comprobante Oficial</span>
+              <h4 class="font-festive text-xl font-extrabold text-[#1b365d]">Barrio del Dique</h4>
+              <span id="bolTipoBadge" class="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-[#1b365d] text-white">Donativo Verificado</span>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-bold text-[#1b365d] block">FOLIO:</span>
+              <span id="bolFolio" class="text-2xl font-extrabold text-red-600 font-mono">0001</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-4 my-3">
+            <svg class="w-28 h-24 shrink-0 text-[#1b365d]" viewBox="0 0 140 110" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M70 6 L72 16 L82 18 L72 20 L70 30 L68 20 L58 18 L68 16 Z" fill="#d4af37" stroke="#1b365d"/>
+              <path d="M25 52 L70 28 L115 52" stroke-width="2.5"/>
+              <path d="M35 47 V95 H105 V47"/>
+              <circle cx="52" cy="63" r="5"/>
+              <path d="M45 95 V73 C45 69 59 69 59 73 V95"/>
+              <circle cx="88" cy="65" r="5"/>
+              <path d="M81 95 V75 C81 71 95 71 95 75 V95"/>
+              <path d="M62 84 H78 L75 94 H65 Z"/>
+              <circle cx="70" cy="80" r="3.5"/>
+              <path d="M16 95 Q18 65 14 45" stroke-width="2"/>
+              <path d="M14 45 Q4 40 2 48 M14 45 Q6 33 14 30 M14 45 Q24 35 26 44"/>
+            </svg>
+            <div class="text-center sm:text-left space-y-1.5">
+              <p class="text-xs sm:text-sm leading-snug text-slate-800 font-medium">
+                Gracias por tu cooperación, con tu apoyo nuestro barrio del Dique tendrá su primer nacimiento iluminado.
+              </p>
+              <p class="text-base font-extrabold text-[#1b365d]">
+                Cooperación: <span id="bolMonto" class="text-red-700">$50.00 pesos</span>
+              </p>
+              <p class="text-[11px] italic text-slate-600">
+                "Que esta navidad esté llena de felicidad, fraternidad y amor"
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-dashed border-[#1b365d]/40 pt-3 mt-3 grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <span class="text-slate-500 block text-[10px] uppercase">Donante:</span>
+              <strong id="bolNombre" class="text-slate-900 text-sm">Vecino del Dique</strong>
+            </div>
+            <div class="text-right">
+              <span class="text-slate-500 block text-[10px] uppercase">Fecha de validación:</span>
+              <strong id="bolFecha" class="text-slate-900">28/11/2026</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <a id="btnAvisarTestigoBoleto" href="#" target="_blank" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center">
+          🛡️ Avisar al Testigo que ya se activó este Folio
+        </a>
+        <button onclick="cerrarModal('modalBoleto')" class="py-2.5 px-5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs">
+          Cerrar Boleto
+        </button>
+      </div>
+      <p class="text-center text-xs text-amber-200/80">💡 Toma captura de pantalla para enviársela al vecino por WhatsApp.</p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: PROGRAMA Y CONVOCATORIA -->
+  <!-- ========================================================= -->
+  <div id="modalPrograma" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#11261f] border border-amber-400/40 rounded-2xl max-w-2xl w-full p-6 shadow-2xl my-8 space-y-5 text-sm">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <h3 class="font-festive text-xl font-bold text-amber-300">Eventos Clave y Convocatoria</h3>
+        <button onclick="cerrarModal('modalPrograma')" class="text-emerald-200/70 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-black/30 p-4 rounded-xl border border-amber-500/20 space-y-2">
+          <h4 class="font-bold text-amber-300">📅 Fechas Clave</h4>
+          <ul class="space-y-1.5 text-xs text-emerald-100/90">
+            <li>• <strong>5 y 6 Dic 2026:</strong> Donación masiva junto a la estatua de Venustiano Carranza (10:00 a.m. - 6:00 p.m.).</li>
+            <li>• <strong>19 Dic 2026:</strong> Inauguración del nacimiento y encendido del pino.</li>
+            <li>• <strong>22 Dic 2026:</strong> Posada Todos Unidos.</li>
+            <li>• <strong>24 Dic 2026:</strong> Acostamiento del Niño Dios.</li>
+            <li>• <strong>1 Ene 2027:</strong> Celebración de Año Nuevo.</li>
+            <li>• <strong>9 Ene 2027:</strong> Día de Reyes Magos y clausura.</li>
+          </ul>
+        </div>
+
+        <div class="bg-black/30 p-4 rounded-xl border border-amber-500/20 space-y-2">
+          <h4 class="font-bold text-amber-300">👶 Convocatoria Cuidado del Niño Dios</h4>
+          <p class="text-xs text-emerald-100/85 leading-relaxed">
+            Se buscan <strong>10 familias voluntarias</strong> del barrio:
+          </p>
+          <ul class="space-y-1.5 text-xs text-emerald-100/90">
+            <li>1. Cada anfitrión cuidará 24 horas a nuestro Niño Dios.</li>
+            <li>2. Acompañamiento tradicional en peregrinación entre las 10 casas seleccionadas (en dos equipos para pedir posada).</li>
+            <li>3. En la medida de lo posible, ofrecer café con pan o ponche con buñuelos a los acompañantes.</li>
+            <li>4. La décima familia será la encargada de acostar al Niño Dios en el nacimiento del Dique.</li>
+          </ul>
+        </div>
+      </div>
+
+      <button onclick="cerrarModal('modalPrograma')" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Entendido</button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: PANEL DE ADMINISTRADOR COMPLETO -->
+  <!-- ========================================================= -->
+  <div id="modalAdmin" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0e1f19] border border-amber-400/50 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl my-6 space-y-5">
+      <div class="flex flex-wrap justify-between items-center gap-3 border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Panel de Control del Comité</span>
+          <h3 class="font-festive text-xl font-bold text-white">Administración y Transparencia</h3>
+        </div>
+        <button onclick="cerrarModal('modalAdmin')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white">Salir del Panel ✕</button>
+      </div>
+
+      <!-- Sub-navegación Admin -->
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button onclick="cambiarAdminTab('pendientes')" id="atab-pendientes" class="px-3.5 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">
+          ⏳ Pendientes WhatsApp (<span id="countPendientesAdmin">0</span>)
+        </button>
+        <button onclick="cambiarAdminTab('fisico')" id="atab-fisico" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
+          🎟️ Registrar Boleto Físico
+        </button>
+        <button onclick="cambiarAdminTab('gestionar')" id="atab-gestionar" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
+          ✏️ Editar / Corregir Donativos
+        </button>
+        <button onclick="cambiarAdminTab('gastos')" id="atab-gastos" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
+          🧾 Registrar Gasto
+        </button>
+        <button onclick="cambiarAdminTab('config')" id="atab-config" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
+          ⚙️ Cuenta / 2 WhatsApps / Meta
+        </button>
+      </div>
+
+      <!-- ADMIN TAB 1: PENDIENTES POR VALIDAR -->
+      <div id="avista-pendientes" class="space-y-3">
+        <p class="text-xs text-emerald-200/80">
+          Aquí llegan las solicitudes web. <strong>No suman a la barra</strong> hasta que confirmes el SPEI y pulses <strong>"Verificar y Activar"</strong>.
+        </p>
+        <div id="listaPendientesAdmin" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
+      </div>
+
+      <!-- ADMIN TAB 2: REGISTRAR DONATIVO FÍSICO (EN MANO) -->
+      <div id="avista-fisico" class="hidden">
+        <form onsubmit="agregarDonativoFisico(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Folio del Boleto Físico *</label>
+            <input type="text" id="fisFolio" required class="w-full bg-black/50 border border-amber-500/30 rounded-lg px-3 py-2 text-amber-300 font-mono font-bold">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Monto Recibido en Efectivo ($ MXN) *</label>
+            <input type="number" id="fisMonto" value="50" min="1" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Nombre del Vecino / Donante *</label>
+            <input type="text" id="fisNombre" required placeholder="Ej. Sra. Rosa María Méndez" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Nota o Lugar de entrega</label>
+            <input type="text" id="fisMensaje" value="Donativo físico con recibo foliado" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div class="sm:col-span-2 flex items-center justify-between pt-2">
+            <label class="flex items-center gap-2 text-xs text-emerald-200">
+              <input type="checkbox" id="fisAnonimo" class="accent-amber-500"> Mostrar como Anónimo en el muro público
+            </label>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
+              + Activar Donativo Físico y Ver Boleto
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ADMIN TAB 3: EDITAR O CORREGIR DONATIVOS YA ACTIVOS -->
+      <div id="avista-gestionar" class="hidden space-y-3">
+        <p class="text-xs text-emerald-200/80">
+          Corrige errores de nombre, monto o folio. Todo ajuste queda anotado en la <strong>Bitácora Pública de Transparencia</strong>.
+        </p>
+        <div id="listaGestionarAdmin" class="space-y-2 max-h-96 overflow-y-auto"></div>
+      </div>
+
+      <!-- ADMIN TAB 4: REGISTRAR GASTOS -->
+      <div id="avista-gastos" class="hidden space-y-4">
+        <form onsubmit="agregarGasto(event)" class="grid sm:grid-cols-3 gap-3 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-emerald-200 mb-1">Concepto del Gasto (ej. 20 series LED cálidas) *</label>
+            <input type="text" id="gasConcepto" required placeholder="Descripción clara para los vecinos" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Monto Gastado ($ MXN) *</label>
+            <input type="number" id="gasMonto" min="1" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div class="sm:col-span-3 flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs">
+              Registrar Gasto en Transparencia
+            </button>
+          </div>
+        </form>
+        <div id="listaGastosAdmin" class="space-y-2 max-h-60 overflow-y-auto"></div>
+      </div>
+
+      <!-- ADMIN TAB 5: CONFIGURACIÓN (BANCO + 2 WHATSAPPS + META) -->
+      <div id="avista-config" class="hidden space-y-4">
+        <form onsubmit="guardarConfig(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
+          <div>
+            <label class="block text-xs text-amber-300 font-semibold mb-1">📱 WhatsApp 1: Administrador (Quien activa pagos) *</label>
+            <input type="text" id="cfgWhatsapp" required placeholder="5212281234567" class="w-full bg-black/50 border border-amber-500/40 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-300 font-semibold mb-1">🛡️ WhatsApp 2: Testigo / Ayudante del Comité (Solo recibe aviso)</label>
+            <input type="text" id="cfgWhatsappTestigo" placeholder="5212287654321 (Opcional)" class="w-full bg-black/50 border border-emerald-500/40 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Banco Receptor *</label>
+            <input type="text" id="cfgBanco" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Nombre de la Persona / Titular que recibe *</label>
+            <input type="text" id="cfgTitular" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-emerald-200 mb-1">CLABE Interbancaria o Número de Tarjeta *</label>
+            <input type="text" id="cfgCuenta" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-amber-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Meta de Recaudación ($ MXN) *</label>
+            <input type="number" id="cfgMeta" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">PIN de Administrador (Solo tú lo sabes) *</label>
+            <input type="text" id="cfgPin" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white font-mono">
+          </div>
+          <div class="sm:col-span-2 flex justify-end pt-1">
+            <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+              💾 Guardar Datos Bancarios y Teléfonos
+            </button>
+          </div>
+        </form>
+
+        <div class="flex flex-wrap gap-2 justify-between items-center bg-black/30 p-3 rounded-xl border border-white/10 text-xs">
+          <span class="text-emerald-200/80">Exportar corte de caja para grupos de WhatsApp / Facebook:</span>
+          <button onclick="copiarCorteRedes()" class="px-3.5 py-2 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 font-semibold hover:bg-amber-500/30">
+            📋 Copiar Reporte para Redes Sociales
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR DONATIVO INDIVIDUAL -->
+  <div id="modalEditarItem" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4">
+    <div class="bg-[#11261f] border border-amber-400/50 rounded-2xl max-w-md w-full p-5 space-y-3 text-sm">
+      <h4 class="font-bold text-amber-300 text-base">✏️ Corregir Registro de Donativo</h4>
+      <form onsubmit="guardarEdicionItem(event)" class="space-y-3">
+        <input type="hidden" id="editId">
+        <div>
+          <label class="block text-xs text-emerald-200 mb-1">Folio</label>
+          <input type="text" id="editFolio" required class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-amber-300 font-mono">
+        </div>
+        <div>
+          <label class="block text-xs text-emerald-200 mb-1">Nombre del Donante</label>
+          <input type="text" id="editNombre" required class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-emerald-200 mb-1">Monto ($ MXN)</label>
+          <input type="number" id="editMonto" required class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-emerald-200 mb-1">Mensaje / Observación</label>
+          <input type="text" id="editMensaje" class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
+        </div>
+        <label class="flex items-center gap-2 text-xs text-emerald-200">
+          <input type="checkbox" id="editAnonimo" class="accent-amber-500"> Ocultar nombre públicamente (Anónimo)
+        </label>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="cerrarModal('modalEditarItem')" class="flex-1 py-2 rounded-lg bg-white/10 text-white">Cancelar</button>
+          <button type="submit" class="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'nacimiento_dique_2026_v2';
+
+    const estadoInicial = {
+      config: {
+        whatsapp: '5212281000000',
+        whatsappTestigo: '5212282000000',
+        meta: 15000,
+        banco: 'BBVA México',
+        titular: 'Comité Conjunto Barrio El Dique',
+        cuenta: '0128 4001 5892 3410 92',
+        pin: '2026'
+      },
+      donativos: [
+        {
+          id: 'demo-1',
+          folio: '0001',
+          nombre: 'Familia González Pérez',
+          monto: 200,
+          tipo: 'FISICO',
+          estado: 'VERIFICADO',
+          anonimo: false,
+          mensaje: 'Donativo físico entregado con boleto foliado #0001',
+          fecha: '28/11/2026'
+        },
+        {
+          id: 'demo-2',
+          folio: '0002',
+          nombre: 'Carlos Hernández',
+          monto: 150,
+          tipo: 'VIRTUAL',
+          estado: 'VERIFICADO',
+          anonimo: false,
+          mensaje: 'Transferencia SPEI validada vía WhatsApp. ¡Arriba El Dique!',
+          fecha: '28/11/2026'
+        }
+      ],
+      gastos: [
+        {
+          id: 'gasto-1',
+          concepto: 'Anticipo estructura metálica y madera del pesebre',
+          monto: 350,
+          fecha: '28/11/2026'
+        }
+      ],
+      bitacora: [
+        {
+          fecha: '28/11/2026 10:15',
+          accion: 'Sistema iniciado con doble notificación de transparencia del Comité El Dique.'
+        }
+      ]
+    };
+
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || estadoInicial;
+    let filtroActual = 'TODOS';
+
+    function guardarEstado() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderizarTodo();
+    }
+
+    function registrarBitacora(texto) {
+      const ahora = new Date();
+      const fechaStr = ahora.toLocaleDateString('es-MX') + ' ' + ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+      appData.bitacora.unshift({ fecha: fechaStr, accion: texto });
+      if (appData.bitacora.length > 60) appData.bitacora.pop();
+    }
+
+    function formatoMoneda(num) {
+      return '$' + Number(num || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function obtenerSiguienteFolio() {
+      const verificados = appData.donativos.filter(d => d.estado === 'VERIFICADO' && d.folio);
+      let maxNum = 0;
+      verificados.forEach(d => {
+        const n = parseInt(d.folio, 10);
+        if (!isNaN(n) && n > maxNum) maxNum = n;
+      });
+      return String(maxNum + 1).padStart(4, '0');
+    }
+
+    function limpiarTelefono(tel) {
+      const soloNumeros = String(tel || '').replace(/\D/g, '');
+      if (soloNumeros.length === 10) return '521' + soloNumeros;
+      return soloNumeros;
+    }
+
+    // =========================================================================
+    // RENDERIZADO PÚBLICO Y ADMINISTRATIVO
+    // =========================================================================
+    function renderizarTodo() {
+      const verificados = appData.donativos.filter(d => d.estado === 'VERIFICADO');
+      const pendientes = appData.donativos.filter(d => d.estado === 'PENDIENTE');
+
+      const sumaVirtual = verificados.filter(d => d.tipo === 'VIRTUAL').reduce((acc, d) => acc + Number(d.monto), 0);
+      const sumaFisico = verificados.filter(d => d.tipo === 'FISICO').reduce((acc, d) => acc + Number(d.monto), 0);
+      const totalRecaudado = sumaVirtual + sumaFisico;
+      const totalGastos = appData.gastos.reduce((acc, g) => acc + Number(g.monto), 0);
+      const saldoDisponible = totalRecaudado - totalGastos;
+
+      const meta = Number(appData.config.meta) || 15000;
+      const pctVirtual = Math.min(100, (sumaVirtual / meta) * 100);
+      const pctFisico = Math.min(100 - pctVirtual, (sumaFisico / meta) * 100);
+      const pctTotal = Math.min(100, ((totalRecaudado / meta) * 100)).toFixed(1);
+
+      document.getElementById('totalRecaudado').textContent = formatoMoneda(totalRecaudado);
+      document.getElementById('metaTexto').textContent = formatoMoneda(meta);
+      document.getElementById('totalVirtual').textContent = formatoMoneda(sumaVirtual);
+      document.getElementById('totalFisico').textContent = formatoMoneda(sumaFisico);
+      document.getElementById('totalGastos').textContent = formatoMoneda(totalGastos);
+      document.getElementById('saldoDisponible').textContent = formatoMoneda(saldoDisponible) + ' MXN';
+
+      document.getElementById('barraVirtual').style.width = pctVirtual + '%';
+      document.getElementById('barraFisico').style.width = pctFisico + '%';
+      document.getElementById('porcentajeTexto').textContent = `${pctTotal}% de la meta alcanzada (${verificados.length} donativos verificados)`;
+      document.getElementById('countVerificados').textContent = verificados.length;
+
+      // Info Bancaria en Modal
+      document.getElementById('infoBanco').textContent = appData.config.banco;
+      document.getElementById('infoTitular').textContent = appData.config.titular;
+      document.getElementById('infoCuenta').textContent = appData.config.cuenta;
+
+      // Badge pendientes
+      const badgeFooter = document.getElementById('badgePendientesFooter');
+      if (pendientes.length > 0) {
+        badgeFooter.textContent = pendientes.length;
+        badgeFooter.classList.remove('hidden');
+      } else {
+        badgeFooter.classList.add('hidden');
+      }
+      document.getElementById('countPendientesAdmin').textContent = pendientes.length;
+
+      // Renderizar Muro Público
+      const query = (document.getElementById('buscadorDonantes').value || '').toLowerCase();
+      const filtrados = verificados.filter(d => {
+        const pasaTipo = filtroActual === 'TODOS' || d.tipo === filtroActual;
+        const nombreMostrar = d.anonimo ? 'vecino anónimo del dique' : d.nombre.toLowerCase();
+        const pasaTexto = nombreMostrar.includes(query) || (d.folio || '').includes(query);
+        return pasaTipo && pasaTexto;
+      });
+
+      const contPublico = document.getElementById('listaDonantesPublica');
+      if (filtrados.length === 0) {
+        contPublico.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-emerald-200/50 bg-black/20 rounded-xl border border-white/5">No hay donativos verificados con ese filtro todavía.</div>`;
+      } else {
+        contPublico.innerHTML = filtrados.map(d => {
+          const nombrePublico = d.anonimo ? 'Vecino Anónimo del Dique' : escaparHTML(d.nombre);
+          const esFisico = d.tipo === 'FISICO';
+          return `
+            <div class="bg-[#10241d]/90 border ${esFisico ? 'border-amber-500/30' : 'border-emerald-500/30'} rounded-xl p-4 flex flex-col justify-between gap-3">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-black/40 text-amber-300 border border-amber-500/30">Folio #${escaparHTML(d.folio)}</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold ${esFisico ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                      ${esFisico ? '🎟️ Donativo Físico' : '💳 Transferencia SPEI'}
+                    </span>
+                  </div>
+                  <h4 class="font-bold text-white text-base mt-1.5">${nombrePublico}</h4>
+                </div>
+                <span class="text-lg font-extrabold text-amber-300">${formatoMoneda(d.monto)}</span>
+              </div>
+              <p class="text-xs text-emerald-100/75 italic">"${escaparHTML(d.mensaje || 'Apoyo para el Primer Nacimiento del Dique')}"</p>
+              <div class="flex justify-between items-center pt-2 border-t border-white/10 text-[11px] text-emerald-200/60">
+                <span>Validado: ${escaparHTML(d.fecha)}</span>
+                <button onclick="verBoleto('${d.id}')" class="text-amber-300 hover:underline font-semibold">Ver Boleto Digital →</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Renderizar Gastos y Bitácora Pública
+      document.getElementById('listaGastosPublica').innerHTML = appData.gastos.length === 0
+        ? '<p class="text-xs text-emerald-200/50">Aún no se registran gastos.</p>'
+        : appData.gastos.map(g => `
+          <div class="flex justify-between items-center bg-black/30 px-3.5 py-2.5 rounded-lg border border-white/5">
+            <div>
+              <p class="text-white font-medium text-xs sm:text-sm">${escaparHTML(g.concepto)}</p>
+              <span class="text-[11px] text-emerald-200/50">${escaparHTML(g.fecha)}</span>
+            </div>
+            <span class="font-bold text-red-300 text-sm">-${formatoMoneda(g.monto)}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('listaBitacoraPublica').innerHTML = appData.bitacora.map(b => `
+        <div class="bg-black/25 px-3 py-2 rounded-lg border-l-2 border-amber-400">
+          <span class="text-[10px] text-amber-300/80 font-mono block">${escaparHTML(b.fecha)}</span>
+          <span class="text-emerald-100/90">${escaparHTML(b.accion)}</span>
+        </div>
+      `).join('');
+
+      renderizarPanelAdmin(pendientes, verificados);
+    }
+
+    function renderizarPanelAdmin(pendientes, verificados) {
+      const contPend = document.getElementById('listaPendientesAdmin');
+      if (pendientes.length === 0) {
+        contPend.innerHTML = `<div class="text-center py-6 text-xs text-emerald-200/60 bg-black/25 rounded-xl">No hay transferencias pendientes por verificar.</div>`;
+      } else {
+        contPend.innerHTML = pendientes.map(p => `
+          <div class="bg-black/40 border border-amber-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300">EN ESPERA DE COMPROBANTE</span>
+                <span class="text-xs text-emerald-200/60">${escaparHTML(p.fecha)}</span>
+              </div>
+              <p class="text-sm font-bold text-white">${escaparHTML(p.nombre)} — <span class="text-amber-300">${formatoMoneda(p.monto)}</span></p>
+              <p class="text-xs text-emerald-200/75">Mensaje: "${escaparHTML(p.mensaje || 'Sin mensaje')}" ${p.anonimo ? '(Pidió ser anónimo)' : ''}</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button onclick="aprobarPendiente('${p.id}')" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+                ✅ Verificar y Activar
+              </button>
+              <button onclick="eliminarDonativo('${p.id}', true)" class="px-3 py-2 rounded-lg bg-red-900/70 hover:bg-red-800 text-red-200 text-xs">
+                Rechazar
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('listaGestionarAdmin').innerHTML = verificados.map(v => `
+        <div class="bg-black/35 border border-white/10 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-mono font-bold text-amber-300">#${escaparHTML(v.folio)}</span> •
+            <strong class="text-white">${escaparHTML(v.nombre)}</strong> (${v.tipo}) —
+            <span class="text-emerald-300 font-bold">${formatoMoneda(v.monto)}</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="abrirEditarItem('${v.id}')" class="px-2.5 py-1.5 rounded bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-semibold">✏️ Editar</button>
+            <button onclick="eliminarDonativo('${v.id}', false)" class="px-2.5 py-1.5 rounded bg-red-500/20 text-red-300 hover:bg-red-500/30">🗑️ Borrar</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('listaGastosAdmin').innerHTML = appData.gastos.map(g => `
+        <div class="bg-black/35 border border-white/10 rounded-lg p-2.5 flex justify-between items-center text-xs">
+          <span>${escaparHTML(g.concepto)} — <strong class="text-red-300">${formatoMoneda(g.monto)}</strong></span>
+          <button onclick="eliminarGasto('${g.id}')" class="text-red-400 hover:underline">Eliminar</button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // ACCIONES DEL USUARIO (DONAR + DOBLE WHATSAPP)
+    // =========================================================================
+    function abrirModalDonar() {
+      reiniciarModalDonar();
+      document.getElementById('modalDonar').classList.remove('hidden');
+    }
+
+    function reiniciarModalDonar() {
+      document.getElementById('formDonar').classList.remove('hidden');
+      document.getElementById('pasoTestigoBox').classList.add('hidden');
+    }
+
+    function copiarCuenta() {
+      navigator.clipboard.writeText(appData.config.cuenta);
+      const btn = document.getElementById('btnCopiar');
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar', 2000);
+    }
+
+    function registrarIntencionDonativo(e) {
+      e.preventDefault();
+      const monto = parseFloat(document.getElementById('donMonto').value);
+      const nombre = document.getElementById('donNombre').value.trim();
+      const anonimo = document.getElementById('donAnonimo').checked;
+      const mensaje = document.getElementById('donMensaje').value.trim();
+      const hoy = new Date().toLocaleDateString('es-MX');
+
+      const nuevo = {
+        id: 'don-' + Date.now(),
+        folio: '',
+        nombre,
+        monto,
+        tipo: 'VIRTUAL',
+        estado: 'PENDIENTE',
+        anonimo,
+        mensaje: mensaje || 'Transferencia SPEI para el Nacimiento del Dique',
+        fecha: hoy
+      };
+
+      appData.donativos.unshift(nuevo);
+      guardarEstado();
+
+      const telAdmin = limpiarTelefono(appData.config.whatsapp);
+      const telTestigo = limpiarTelefono(appData.config.whatsappTestigo);
+
+      const textoAdmin = `¡Hola Administrador! Acabo de realizar mi cooperación para el *Primer Nacimiento del Barrio El Dique* 🎄✨\n\n` +
+        `👤 *Nombre:* ${nombre}${anonimo ? ' (Mostrar como Anónimo en el muro)' : ''}\n` +
+        `💰 *Monto:* $${monto.toFixed(2)} MXN\n` +
+        `🏦 *Cuenta destino:* ${appData.config.banco} (${appData.config.titular})\n` +
+        `💬 *Mensaje:* ${mensaje || '¡Felices fiestas!'}\n\n` +
+        `Adjunto mi comprobante de transferencia para que por favor activen mi folio. 👇`;
+
+      window.open(`https://wa.me/${telAdmin}?text=${encodeURIComponent(textoAdmin)}`, '_blank');
+
+      // Mostrar paso 2 para avisar también al Testigo del Comité si está configurado
+      document.getElementById('formDonar').classList.add('hidden');
+      document.getElementById('pasoTestigoBox').classList.remove('hidden');
+
+      const btnTestigo = document.getElementById('btnEnviarTestigo');
+      if (telTestigo && telTestigo.length >= 10) {
+        const textoTestigo = `🛡️ *AVISO DE TRANSPARENCIA - COMITÉ EL DIQUE*\n\n` +
+          `Hola, como segundo integrante del comité te informo que acabo de enviar al Administrador mi comprobante de depósito:\n` +
+          `• *Donante:* ${nombre}\n` +
+          `• *Monto:* $${monto.toFixed(2)} MXN\n` +
+          `• *Fecha:* ${hoy}\n\n` +
+          `Queda registrado para doble respaldo del barrio.`;
+        btnTestigo.href = `https://wa.me/${telTestigo}?text=${encodeURIComponent(textoTestigo)}`;
+        btnTestigo.classList.remove('hidden');
+      } else {
+        btnTestigo.classList.add('hidden');
+      }
+
+      e.target.reset();
+    }
+
+    // =========================================================================
+    // ACCIONES DEL ADMINISTRADOR
+    // =========================================================================
+    function abrirAdmin() {
+      const pinIngresado = prompt('Ingresa el PIN de Administrador del Comité:');
+      if (pinIngresado === null) return;
+      if (pinIngresado === appData.config.pin) {
+        document.getElementById('fisFolio').value = obtenerSiguienteFolio();
+        document.getElementById('cfgWhatsapp').value = appData.config.whatsapp;
+        document.getElementById('cfgWhatsappTestigo').value = appData.config.whatsappTestigo || '';
+        document.getElementById('cfgMeta').value = appData.config.meta;
+        document.getElementById('cfgBanco').value = appData.config.banco;
+        document.getElementById('cfgTitular').value = appData.config.titular;
+        document.getElementById('cfgCuenta').value = appData.config.cuenta;
+        document.getElementById('cfgPin').value = appData.config.pin;
+        document.getElementById('modalAdmin').classList.remove('hidden');
+      } else {
+        alert('PIN incorrecto.');
+      }
+    }
+
+    function aprobarPendiente(id) {
+      const item = appData.donativos.find(d => d.id === id);
+      if (!item) return;
+      const folioAsignado = obtenerSiguienteFolio();
+      item.estado = 'VERIFICADO';
+      item.folio = folioAsignado;
+      item.fecha = new Date().toLocaleDateString('es-MX');
+      registrarBitacora(`Admin verificó comprobante SPEI y activó Folio #${folioAsignado} por ${formatoMoneda(item.monto)}.`);
+      guardarEstado();
+      verBoleto(item.id);
+    }
+
+    function agregarDonativoFisico(e) {
+      e.preventDefault();
+      const folio = document.getElementById('fisFolio').value.trim();
+      const monto = parseFloat(document.getElementById('fisMonto').value);
+      const nombre = document.getElementById('fisNombre').value.trim();
+      const mensaje = document.getElementById('fisMensaje').value.trim();
+      const anonimo = document.getElementById('fisAnonimo').checked;
+
+      const nuevoFisico = {
+        id: 'fis-' + Date.now(),
+        folio,
+        nombre,
+        monto,
+        tipo: 'FISICO',
+        estado: 'VERIFICADO',
+        anonimo,
+        mensaje: mensaje || 'Donativo físico con boleto foliado',
+        fecha: new Date().toLocaleDateString('es-MX')
+      };
+
+      appData.donativos.unshift(nuevoFisico);
+      registrarBitacora(`Admin registró donativo FÍSICO Folio #${folio} por ${formatoMoneda(monto)}.`);
+      guardarEstado();
+      e.target.reset();
+      document.getElementById('fisFolio').value = obtenerSiguienteFolio();
+      document.getElementById('fisMonto').value = 50;
+      verBoleto(nuevoFisico.id);
+    }
+
+    function abrirEditarItem(id) {
+      const item = appData.donativos.find(d => d.id === id);
+      if (!item) return;
+      document.getElementById('editId').value = item.id;
+      document.getElementById('editFolio').value = item.folio;
+      document.getElementById('editNombre').value = item.nombre;
+      document.getElementById('editMonto').value = item.monto;
+      document.getElementById('editMensaje').value = item.mensaje;
+      document.getElementById('editAnonimo').checked = item.anonimo;
+      document.getElementById('modalEditarItem').classList.remove('hidden');
+    }
+
+    function guardarEdicionItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const item = appData.donativos.find(d => d.id === id);
+      if (!item) return;
+
+      const montoAnterior = item.monto;
+      item.folio = document.getElementById('editFolio').value.trim();
+      item.nombre = document.getElementById('editNombre').value.trim();
+      item.monto = parseFloat(document.getElementById('editMonto').value);
+      item.mensaje = document.getElementById('editMensaje').value.trim();
+      item.anonimo = document.getElementById('editAnonimo').checked;
+
+      registrarBitacora(`Admin corrigió Folio #${item.folio} (antes ${formatoMoneda(montoAnterior)}, ahora ${formatoMoneda(item.monto)}).`);
+      guardarEstado();
+      cerrarModal('modalEditarItem');
+    }
+
+    function eliminarDonativo(id, esPendiente) {
+      const item = appData.donativos.find(d => d.id === id);
+      if (!item) return;
+      if (!confirm(`¿Seguro que deseas ${esPendiente ? 'rechazar esta solicitud' : 'eliminar este registro'}?`)) return;
+
+      appData.donativos = appData.donativos.filter(d => d.id !== id);
+      if (!esPendiente) {
+        registrarBitacora(`Admin eliminó registro #${item.folio} (${formatoMoneda(item.monto)}).`);
+      }
+      guardarEstado();
+    }
+
+    function agregarGasto(e) {
+      e.preventDefault();
+      const concepto = document.getElementById('gasConcepto').value.trim();
+      const monto = parseFloat(document.getElementById('gasMonto').value);
+      appData.gastos.unshift({
+        id: 'gas-' + Date.now(),
+        concepto,
+        monto,
+        fecha: new Date().toLocaleDateString('es-MX')
+      });
+      registrarBitacora(`Admin registró gasto comprobado: "${concepto}" por ${formatoMoneda(monto)}.`);
+      guardarEstado();
+      e.target.reset();
+    }
+
+    function eliminarGasto(id) {
+      const g = appData.gastos.find(x => x.id === id);
+      if (!g || !confirm('¿Eliminar este gasto?')) return;
+      appData.gastos = appData.gastos.filter(x => x.id !== id);
+      registrarBitacora(`Admin eliminó gasto: "${g.concepto}".`);
+      guardarEstado();
+    }
+
+    function guardarConfig(e) {
+      e.preventDefault();
+      appData.config.whatsapp = document.getElementById('cfgWhatsapp').value.trim();
+      appData.config.whatsappTestigo = document.getElementById('cfgWhatsappTestigo').value.trim();
+      appData.config.meta = parseFloat(document.getElementById('cfgMeta').value);
+      appData.config.banco = document.getElementById('cfgBanco').value.trim();
+      appData.config.titular = document.getElementById('cfgTitular').value.trim();
+      appData.config.cuenta = document.getElementById('cfgCuenta').value.trim();
+      appData.config.pin = document.getElementById('cfgPin').value.trim();
+      registrarBitacora('Admin actualizó cuenta bancaria y teléfonos de notificación del comité.');
+      guardarEstado();
+      alert('Datos bancarios y números de WhatsApp guardados correctamente.');
+    }
+
+    function copiarCorteRedes() {
+      const verificados = appData.donativos.filter(d => d.estado === 'VERIFICADO');
+      const total = verificados.reduce((a, b) => a + Number(b.monto), 0);
+      const gastos = appData.gastos.reduce((a, b) => a + Number(b.monto), 0);
+      const texto = `🎄 *REPORTE DE TRANSPARENCIA - NACIMIENTO BARRIO EL DIQUE* 🎄\n\n` +
+        `✅ *Total Recaudado:* ${formatoMoneda(total)} MXN\n` +
+        `🧾 *Gastos Comprobados:* ${formatoMoneda(gastos)} MXN\n` +
+        `💰 *Saldo en Caja:* ${formatoMoneda(total - gastos)} MXN\n` +
+        `🎟️ *Donativos Verificados:* ${verificados.length} vecinos\n\n` +
+        `¡Gracias por iluminar juntos nuestra tradición en Xalapa!`;
+      navigator.clipboard.writeText(texto);
+      alert('Reporte copiado al portapapeles.');
+    }
+
+    // =========================================================================
+    // BOLETO DIGITAL Y UTILIDADES UI
+    // =========================================================================
+    function verBoleto(id) {
+      const d = appData.donativos.find(x => x.id === id);
+      if (!d) return;
+      document.getElementById('bolFolio').textContent = d.folio || 'PEND';
+      document.getElementById('bolMonto').textContent = formatoMoneda(d.monto) + ' pesos';
+      document.getElementById('bolNombre').textContent = d.anonimo ? 'Vecino Anónimo del Dique' : d.nombre;
+      document.getElementById('bolFecha').textContent = d.fecha;
+      document.getElementById('bolTipoBadge').textContent = d.tipo === 'FISICO' ? 'Donativo Físico Foliado' : 'Transferencia SPEI Verificada';
+
+      // Botón rápido para que el Admin le avise al Testigo cuando active un boleto
+      const telTestigo = limpiarTelefono(appData.config.whatsappTestigo);
+      const btnAviso = document.getElementById('btnAvisarTestigoBoleto');
+      if (telTestigo && telTestigo.length >= 10) {
+        const msg = `🛡️ *COMITÉ EL DIQUE - FOLIO ACTIVADO #${d.folio}*\n` +
+          `Se acaba de verificar y activar el siguiente donativo:\n` +
+          `• *Donante:* ${d.nombre}\n` +
+          `• *Monto:* ${formatoMoneda(d.monto)} (${d.tipo})\n` +
+          `• *Fecha:* ${d.fecha}`;
+        btnAviso.href = `https://wa.me/${telTestigo}?text=${encodeURIComponent(msg)}`;
+        btnAviso.classList.remove('hidden');
+      } else {
+        btnAviso.classList.add('hidden');
+      }
+
+      document.getElementById('modalBoleto').classList.remove('hidden');
+    }
+
+    function mostrarPrograma() {
+      document.getElementById('modalPrograma').classList.remove('hidden');
+    }
+
+    function cerrarModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function cambiarTab(tab) {
+      document.getElementById('vista-muro').classList.toggle('hidden', tab !== 'muro');
+      document.getElementById('vista-auditoria').classList.toggle('hidden', tab !== 'auditoria');
+      document.getElementById('tab-muro').className = tab === 'muro'
+        ? 'px-4 py-2.5 text-sm font-semibold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap'
+        : 'px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-emerald-200/70 hover:text-white whitespace-nowrap';
+      document.getElementById('tab-auditoria').className = tab === 'auditoria'
+        ? 'px-4 py-2.5 text-sm font-semibold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap'
+        : 'px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-emerald-200/70 hover:text-white whitespace-nowrap';
+    }
+
+    function cambiarAdminTab(tab) {
+      ['pendientes', 'fisico', 'gestionar', 'gastos', 'config'].forEach(t => {
+        document.getElementById('avista-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('atab-' + t).className = t === tab
+          ? 'px-3.5 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold'
+          : 'px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold';
+      });
+    }
+
+    function setFiltro(f) {
+      filtroActual = f;
+      ['TODOS', 'VIRTUAL', 'FISICO'].forEach(x => {
+        document.getElementById('flt-' + x).className = x === f
+          ? 'px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-200 font-semibold'
+          : 'px-3 py-2 rounded-lg bg-[#10241d] border border-emerald-500/20 text-emerald-200/70';
+      });
+      renderizarTodo();
+    }
+
+    function escaparHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    renderizarTodo();
+  </script>
+</body>
+</html>
