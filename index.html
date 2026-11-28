@@ -46,6 +46,15 @@
         color: #000000 !important;
         padding: 20px;
       }
+      #areaImpresionAuditoria .print-card {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+      #areaImpresionAuditoria .print-dark-text {
+        color: #0f172a !important;
+      }
     }
   </style>
 </head>
@@ -170,7 +179,7 @@
 
       <div class="bg-[#10241d]/90 rounded-2xl p-5 gold-border">
         <h3 class="font-festive text-lg text-amber-300 font-bold mb-1">🛡️ Bitácora Pública Inborrable</h3>
-        <p class="text-xs text-emerald-200/70 mb-4">Registro permanente de aprobaciones, ediciones y eliminaciones del comité.</p>
+        <p class="text-xs text-emerald-200/70 mb-4">Registro permanente de donadores admitidos, ediciones y eliminaciones con hora exacta.</p>
         <div id="listaBitacoraPublica" class="space-y-2 text-xs max-h-80 overflow-y-auto pr-1"></div>
       </div>
     </section>
@@ -201,7 +210,6 @@
           <button onclick="cerrarModalConHistorial('modalDonar')" class="w-8 h-8 rounded-lg bg-white/10 text-emerald-100 hover:text-white flex items-center justify-center text-lg">&times;</button>
         </div>
 
-        <!-- Datos Bancarios con botón Copiar en Beneficiario y Cuenta -->
         <div id="bloqueDatosBancarios" class="bg-black/50 border border-amber-400/40 rounded-xl p-3.5 mb-4 space-y-2.5 text-xs sm:text-sm">
           <div class="flex justify-between items-center">
             <span class="text-emerald-200/70">Banco:</span>
@@ -253,7 +261,6 @@
             <input type="text" id="donMensaje" maxlength="90" placeholder="¡Que viva la tradición de nuestro barrio!" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
           </div>
 
-          <!-- AVISO CLARO Y GRANDE -->
           <div class="bg-amber-500/15 border-2 border-amber-400/70 rounded-xl p-3 space-y-1.5">
             <p class="text-xs sm:text-sm font-extrabold text-amber-300">
               💡 ¿Aún no haces tu transferencia? ¡No te preocupes!
@@ -271,7 +278,7 @@
           </button>
         </form>
 
-        <!-- Paso 2: Aviso de Pendiente + PIN Secreto + Envío por WhatsApp -->
+        <!-- Paso 2 -->
         <div id="pasoFichaGenerada" class="hidden space-y-3 text-xs">
           <div class="bg-amber-950/75 border-2 border-amber-400 rounded-xl p-3.5 text-amber-100 space-y-1.5">
             <p class="font-extrabold text-amber-300 text-sm">✅ ¡Listo! Tu ficha quedó apartada en espera</p>
@@ -348,7 +355,6 @@
           </button>
         </form>
 
-        <!-- Resultado al validar el PIN -->
         <div id="resultadoRecuperacion" class="hidden pt-3 border-t border-white/10 space-y-3 text-xs">
           <div id="estadoFichaRecuperada" class="p-3 rounded-xl border"></div>
           <div class="rounded-xl overflow-hidden border border-amber-400/50 bg-white">
@@ -522,7 +528,7 @@
         <!-- ADMIN TAB 3: EDITAR O ELIMINAR DONATIVOS YA ACTIVOS -->
         <div id="avista-gestionar" class="hidden space-y-3">
           <p class="text-xs text-emerald-200/80">
-            Cualquier modificación o eliminación de un donativo activo queda guardada permanentemente en el <strong>Historial Inborrable</strong>.
+            Cualquier modificación o eliminación de un donativo activo queda guardada permanentemente en el <strong>Historial Inborrable</strong> con el nombre del donador, hora en que se admitió y hora en que fue borrado.
           </p>
           <div id="listaGestionarAdmin" class="space-y-2 max-h-96 overflow-y-auto"></div>
         </div>
@@ -532,19 +538,19 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-500/10 border border-amber-400/40 p-3.5 rounded-xl">
             <div class="text-xs text-amber-100">
               <strong class="text-amber-300 block text-sm">🔒 Registro Permanente de Transparencia (Solo Lectura)</strong>
-              Ni el Administrador ni el Vigilante pueden borrar estos registros. Incluye donativos aprobados, editados y eliminados para revisión del comité o aclaración a vecinos.
+              Muestra detalladamente <strong>quién donó, cuándo se admitió y a qué hora fue editado o borrado</strong>. Ni el Administrador ni el Vigilante pueden borrar este historial.
             </div>
             <button type="button" onclick="imprimirHistorialAuditoria()" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow">
               <span>🖨️ Imprimir / Guardar PDF</span>
             </button>
           </div>
 
-          <div id="areaImpresionAuditoria" class="bg-black/35 border border-white/10 rounded-xl p-4 space-y-3 max-h-[28rem] overflow-y-auto">
+          <div id="areaImpresionAuditoria" class="bg-black/35 border border-white/10 rounded-xl p-4 space-y-3 max-h-[30rem] overflow-y-auto">
             <div class="border-b border-white/15 pb-2">
-              <h4 class="font-bold text-amber-300 text-sm">AUDITORÍA OFICIAL DE MOVIMIENTOS — PRIMER NACIMIENTO BARRIO EL DIQUE (2026)</h4>
-              <p id="resumenImpresionCabecera" class="text-[11px] text-emerald-200/75 mt-0.5"></p>
+              <h4 class="font-bold text-amber-300 print-dark-text text-sm">AUDITORÍA OFICIAL DE MOVIMIENTOS — PRIMER NACIMIENTO BARRIO EL DIQUE (2026)</h4>
+              <p id="resumenImpresionCabecera" class="text-[11px] text-emerald-200/75 print-dark-text mt-0.5"></p>
             </div>
-            <div id="listaHistorialInborrableAdmin" class="space-y-2 text-xs"></div>
+            <div id="listaHistorialInborrableAdmin" class="space-y-2.5 text-xs"></div>
           </div>
         </div>
 
@@ -677,7 +683,14 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'nacimiento_dique_2026_v10';
+    const STORAGE_KEY = 'nacimiento_dique_2026_v11';
+
+    function obtenerFechaHoraExacta() {
+      const ahora = new Date();
+      return ahora.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+        ' ' +
+        ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
 
     const estadoInicial = {
       config: {
@@ -691,13 +704,17 @@
       },
       donativos: [],
       gastos: [],
-      // Historial permanente e inborrable desde la interfaz (incluye copias completas de donativos eliminados)
       historialInborrable: [
         {
-          fecha: new Date().toLocaleDateString('es-MX') + ' ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
+          fechaHoraEvento: obtenerFechaHoraExacta(),
           tipoEvento: 'INICIO',
-          accion: 'Sistema iniciado en $0.00 con historial inborrable de auditoría del Comité El Dique.',
-          detalleExtra: ''
+          donanteNombre: 'Sistema Comité El Dique',
+          folioRef: 'N/A',
+          montoRef: 0,
+          fechaHoraAdmitido: obtenerFechaHoraExacta(),
+          fechaHoraBorrado: '',
+          motivo: 'Inicio del libro de auditoría inborrable en $0.00.',
+          telefonoRef: ''
         }
       ]
     };
@@ -770,21 +787,33 @@
     });
 
     // =========================================================================
-    // PERSISTENCIA Y AUDITORÍA INBORRABLE
+    // PERSISTENCIA Y AUDITORÍA INBORRABLE DETALLADA
     // =========================================================================
     function guardarEstado() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       renderizarTodo();
     }
 
-    function registrarHistorialInborrable(tipoEvento, texto, detalleExtra = '') {
-      const ahora = new Date();
-      const fechaStr = ahora.toLocaleDateString('es-MX') + ' ' + ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    function registrarHistorialInborrable({
+      tipoEvento,
+      donanteNombre,
+      folioRef,
+      montoRef,
+      fechaHoraAdmitido = '',
+      fechaHoraBorrado = '',
+      motivo = '',
+      telefonoRef = ''
+    }) {
       appData.historialInborrable.unshift({
-        fecha: fechaStr,
-        tipoEvento, // 'ACTIVADO' | 'EDITADO' | 'ELIMINADO' | 'GASTO' | 'CONFIG'
-        accion: texto,
-        detalleExtra
+        fechaHoraEvento: obtenerFechaHoraExacta(),
+        tipoEvento, // 'ADMITIDO' | 'EDITADO' | 'ELIMINADO' | 'GASTO' | 'CONFIG'
+        donanteNombre,
+        folioRef,
+        montoRef: Number(montoRef || 0),
+        fechaHoraAdmitido,
+        fechaHoraBorrado,
+        motivo,
+        telefonoRef
       });
     }
 
@@ -1037,7 +1066,7 @@
               </div>
               <p class="text-xs text-emerald-100/75 italic">"${escaparHTML(d.mensaje || 'Apoyo para el Primer Nacimiento del Dique')}"</p>
               <div class="flex justify-between items-center pt-2 border-t border-white/10 text-[11px] text-emerald-200/60">
-                <span>Validado: ${escaparHTML(d.fecha)}</span>
+                <span>Admitido: ${escaparHTML(d.fechaHoraAdmitido || d.fecha)}</span>
                 <button onclick="verBoleto('${d.id}')" class="text-amber-300 hover:underline font-semibold">Ver / Descargar Boleto →</button>
               </div>
             </div>
@@ -1058,12 +1087,21 @@
           </div>
         `).join('');
 
-      document.getElementById('listaBitacoraPublica').innerHTML = appData.historialInborrable.map(b => `
-        <div class="bg-black/25 px-3 py-2 rounded-lg border-l-2 ${b.tipoEvento === 'ELIMINADO' ? 'border-red-500' : 'border-amber-400'}">
-          <span class="text-[10px] text-amber-300/80 font-mono block">${escaparHTML(b.fecha)}</span>
-          <span class="text-emerald-100/90">${escaparHTML(b.accion)}</span>
-        </div>
-      `).join('');
+      document.getElementById('listaBitacoraPublica').innerHTML = appData.historialInborrable.map(h => {
+        const esEliminado = h.tipoEvento === 'ELIMINADO';
+        return `
+          <div class="bg-black/25 px-3 py-2.5 rounded-lg border-l-2 ${esEliminado ? 'border-red-500' : 'border-amber-400'} space-y-1">
+            <div class="flex justify-between text-[10px] font-mono">
+              <span class="${esEliminado ? 'text-red-300 font-bold' : 'text-amber-300'}">[${escaparHTML(h.tipoEvento)}]</span>
+              <span class="text-emerald-200/60">${escaparHTML(h.fechaHoraEvento)}</span>
+            </div>
+            <p class="text-white font-semibold">Donador: ${escaparHTML(h.donanteNombre)} (${escaparHTML(h.folioRef)}) — ${formatoMoneda(h.montoRef)}</p>
+            ${h.fechaHoraAdmitido ? `<p class="text-[11px] text-emerald-300/85">✅ Admitido: ${escaparHTML(h.fechaHoraAdmitido)}</p>` : ''}
+            ${h.fechaHoraBorrado ? `<p class="text-[11px] text-red-300 font-semibold">🗑️ Borrado: ${escaparHTML(h.fechaHoraBorrado)}</p>` : ''}
+            ${h.motivo ? `<p class="text-[11px] text-emerald-100/75 italic">${escaparHTML(h.motivo)}</p>` : ''}
+          </div>
+        `;
+      }).join('');
 
       renderizarPanelAdmin(pendientes, verificados, totalRecaudado, totalGastos, saldoDisponible);
     }
@@ -1081,7 +1119,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300">${escaparHTML(p.preFolio || 'PEND')}</span>
                   <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-white/10 text-white">PIN: ${escaparHTML(p.pinUsuario || '----')}</span>
-                  <span class="text-xs text-emerald-200/60">${escaparHTML(p.fecha)}</span>
+                  <span class="text-xs text-emerald-200/60">Solicitado: ${escaparHTML(p.fechaHoraSolicitud || p.fecha)}</span>
                   ${p.telefono ? `<a href="https://api.whatsapp.com/send?phone=${telLimpio}" target="_blank" class="text-[11px] text-emerald-300 underline">📞 WhatsApp: ${escaparHTML(p.telefono)}</a>` : ''}
                 </div>
                 <p class="text-sm font-bold text-white">${escaparHTML(p.nombre)} — <span class="text-amber-300">${formatoMoneda(p.monto)}</span></p>
@@ -1089,13 +1127,13 @@
               </div>
               <div class="flex flex-wrap gap-2 shrink-0">
                 <button onclick="aprobarPendiente('${p.id}')" class="px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
-                  ✅ Activar así
+                  ✅ Admitir y Activar
                 </button>
                 <button onclick="abrirEditarItem('${p.id}')" class="px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 hover:bg-amber-500/30 font-semibold text-xs">
-                  ✏️ Corregir / Aprobar
+                  ✏️ Corregir / Admitir
                 </button>
                 <button onclick="eliminarDonativo('${p.id}', true)" class="px-3 py-2 rounded-lg bg-red-900/70 hover:bg-red-800 text-red-200 text-xs">
-                  🗑️ Eliminar
+                  🗑️ Borrar
                 </button>
               </div>
             </div>
@@ -1113,31 +1151,52 @@
               <span class="font-mono font-bold text-amber-300">#${escaparHTML(v.folio)}</span> •
               <strong class="text-white">${escaparHTML(v.nombre)}</strong> (${v.tipo}) —
               <span class="text-emerald-300 font-bold">${formatoMoneda(v.monto)}</span>
-              ${v.telefono ? `<span class="text-emerald-200/60 ml-1">[Tel: ${escaparHTML(v.telefono)}]</span>` : ''}
+              <span class="block text-[11px] text-emerald-200/60 mt-0.5">Admitido: ${escaparHTML(v.fechaHoraAdmitido || v.fecha)}</span>
             </div>
             <div class="flex gap-2">
               <button onclick="abrirEditarItem('${v.id}')" class="px-2.5 py-1.5 rounded bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-semibold">✏️ Editar</button>
-              <button onclick="eliminarDonativo('${v.id}', false)" class="px-2.5 py-1.5 rounded bg-red-500/20 text-red-300 hover:bg-red-500/30 font-semibold">🗑️ Eliminar</button>
+              <button onclick="eliminarDonativo('${v.id}', false)" class="px-2.5 py-1.5 rounded bg-red-500/20 text-red-300 hover:bg-red-500/30 font-semibold">🗑️ Borrar</button>
             </div>
           </div>
         `).join('');
       }
 
-      // Renderizar Historial Inborrable Admin + Resumen para impresión
+      // Renderizar Historial Inborrable Admin con todos los campos detallados
       document.getElementById('resumenImpresionCabecera').textContent =
-        `Corte al ${new Date().toLocaleDateString('es-MX')} • Recaudado Activo: ${formatoMoneda(totalRecaudado)} | Gastos: ${formatoMoneda(totalGastos)} | Saldo en Caja: ${formatoMoneda(saldoDisponible)}`;
+        `Impreso el ${obtenerFechaHoraExacta()} • Recaudado Activo: ${formatoMoneda(totalRecaudado)} | Gastos: ${formatoMoneda(totalGastos)} | Saldo en Caja: ${formatoMoneda(saldoDisponible)}`;
 
       document.getElementById('listaHistorialInborrableAdmin').innerHTML = appData.historialInborrable.map(h => {
         const esEliminado = h.tipoEvento === 'ELIMINADO';
         const esEditado = h.tipoEvento === 'EDITADO';
         return `
-          <div class="p-3 rounded-lg border ${esEliminado ? 'bg-red-950/35 border-red-500/40' : (esEditado ? 'bg-amber-950/30 border-amber-500/30' : 'bg-white/5 border-white/10')}">
-            <div class="flex justify-between items-center gap-2 mb-1">
-              <span class="font-mono text-[11px] font-bold ${esEliminado ? 'text-red-300' : 'text-amber-300'}">[${escaparHTML(h.tipoEvento)}] ${escaparHTML(h.fecha)}</span>
-              <span class="text-[10px] uppercase tracking-wider opacity-60">Registro protegido</span>
+          <div class="print-card p-3.5 rounded-xl border ${esEliminado ? 'bg-red-950/40 border-red-500/50' : (esEditado ? 'bg-amber-950/30 border-amber-500/40' : 'bg-white/5 border-white/15')}">
+            <div class="flex flex-wrap justify-between items-center gap-2 pb-1.5 mb-2 border-b border-white/10">
+              <span class="font-mono text-xs font-extrabold ${esEliminado ? 'text-red-300' : 'text-amber-300'} print-dark-text">
+                [${escaparHTML(h.tipoEvento)}] • Folio/Ref: ${escaparHTML(h.folioRef)}
+              </span>
+              <span class="font-mono text-[11px] text-emerald-200/70 print-dark-text">
+                Registro del evento: ${escaparHTML(h.fechaHoraEvento)}
+              </span>
             </div>
-            <p class="font-semibold text-white">${escaparHTML(h.accion)}</p>
-            ${h.detalleExtra ? `<p class="text-[11px] text-emerald-200/75 mt-1 font-mono bg-black/30 p-2 rounded">${escaparHTML(h.detalleExtra)}</p>` : ''}
+
+            <div class="grid sm:grid-cols-2 gap-1.5 text-xs print-dark-text">
+              <p><span class="opacity-70">👤 Donador:</span> <strong>${escaparHTML(h.donanteNombre)}</strong></p>
+              <p><span class="opacity-70">💰 Monto:</span> <strong>${formatoMoneda(h.montoRef)}</strong></p>
+              <p class="text-emerald-300 print-dark-text">
+                <span class="opacity-75">✅ Hora en que se admitió:</span> <strong>${escaparHTML(h.fechaHoraAdmitido || 'No admitido (era solicitud pendiente)')}</strong>
+              </p>
+              ${h.fechaHoraBorrado ? `
+                <p class="text-red-300 print-dark-text">
+                  <span class="opacity-85">🗑️ Hora en que fue borrado:</span> <strong>${escaparHTML(h.fechaHoraBorrado)}</strong>
+                </p>
+              ` : ''}
+            </div>
+
+            ${h.motivo ? `
+              <p class="mt-2 pt-1.5 border-t border-white/10 text-[11px] text-emerald-100/85 print-dark-text">
+                <strong>Detalle / Motivo:</strong> ${escaparHTML(h.motivo)} ${h.telefonoRef ? `| Tel. Donante: ${escaparHTML(h.telefonoRef)}` : ''}
+              </p>
+            ` : ''}
           </div>
         `;
       }).join('');
@@ -1228,6 +1287,7 @@
       const anonimo = document.getElementById('donAnonimo').checked;
       const mensaje = document.getElementById('donMensaje').value.trim();
       const hoy = new Date().toLocaleDateString('es-MX');
+      const fechaHoraSolicitud = obtenerFechaHoraExacta();
       const preFolio = 'PRE-' + String(Math.floor(100 + Math.random() * 900));
       const pinUsuario = String(Math.floor(1000 + Math.random() * 9000));
 
@@ -1243,7 +1303,9 @@
         estado: 'PENDIENTE',
         anonimo,
         mensaje: mensaje || 'Transferencia SPEI para el Nacimiento del Dique',
-        fecha: hoy
+        fecha: hoy,
+        fechaHoraSolicitud,
+        fechaHoraAdmitido: ''
       };
 
       appData.donativos.unshift(nuevo);
@@ -1295,7 +1357,6 @@
 
     function buscarFichaConPin(e) {
       e.preventDefault();
-      // Toma solo los números escritos y arma automáticamente "PRE-XXX"
       const soloNumerosFolio = document.getElementById('recPreFolioNum').value.replace(/\D/g, '');
       const folioBuscado = 'PRE-' + soloNumerosFolio;
       const pinBuscado = document.getElementById('recPin').value.trim();
@@ -1313,7 +1374,7 @@
       const estadoBox = document.getElementById('estadoFichaRecuperada');
       if (esVerificado) {
         estadoBox.className = 'p-3 rounded-xl border bg-emerald-950/80 border-emerald-400 text-emerald-100';
-        estadoBox.innerHTML = `<strong>✅ ¡Tu donativo ya está ACTIVO y VERIFICADO!</strong><br>Folio Oficial asignado: <strong class="text-amber-300">#${escaparHTML(encontrado.folio)}</strong>. Ya apareces en el muro público.`;
+        estadoBox.innerHTML = `<strong>✅ ¡Tu donativo ya está ACTIVO y VERIFICADO!</strong><br>Folio Oficial asignado: <strong class="text-amber-300">#${escaparHTML(encontrado.folio)}</strong> (Admitido: ${escaparHTML(encontrado.fechaHoraAdmitido || encontrado.fecha)}).`;
       } else {
         estadoBox.className = 'p-3 rounded-xl border bg-amber-950/70 border-amber-400 text-amber-100';
         estadoBox.innerHTML = `<strong>⏳ En espera de tu captura de depósito:</strong><br>Toca el botón verde de abajo para abrir WhatsApp y <strong>adjuntar la imagen o foto de tu transferencia</strong> por <strong>${formatoMoneda(encontrado.monto)}</strong>:`;
@@ -1347,7 +1408,7 @@
     }
 
     // =========================================================================
-    // ACCIONES DEL ADMINISTRADOR + AUDITORÍA INBORRABLE
+    // ACCIONES DEL ADMINISTRADOR + AUDITORÍA INBORRABLE CON HORAS EXACTAS
     // =========================================================================
     function abrirAdmin() {
       const pinIngresado = prompt('Ingresa el PIN de Acceso (Administrador / Vigilante):');
@@ -1371,14 +1432,23 @@
       const item = appData.donativos.find(d => d.id === id);
       if (!item) return;
       const folioAsignado = obtenerSiguienteFolio();
+      const momentoAdmision = obtenerFechaHoraExacta();
+
       item.estado = 'VERIFICADO';
       item.folio = folioAsignado;
       item.fecha = new Date().toLocaleDateString('es-MX');
-      registrarHistorialInborrable(
-        'ACTIVADO',
-        `Admin verificó comprobante SPEI y activó Folio #${folioAsignado} (${item.nombre}) por ${formatoMoneda(item.monto)}.`,
-        `Origen: ${item.preFolio} | Teléfono donante: ${item.telefono || 'N/A'}`
-      );
+      item.fechaHoraAdmitido = momentoAdmision;
+
+      registrarHistorialInborrable({
+        tipoEvento: 'ADMITIDO',
+        donanteNombre: item.nombre,
+        folioRef: `#${folioAsignado} (Origen ${item.preFolio})`,
+        montoRef: item.monto,
+        fechaHoraAdmitido: momentoAdmision,
+        motivo: 'Transferencia SPEI comprobada y admitida por el Administrador.',
+        telefonoRef: item.telefono
+      });
+
       guardarEstado();
       verBoleto(item.id);
     }
@@ -1391,6 +1461,7 @@
       const telefono = document.getElementById('fisTelefono').value.trim();
       const mensaje = document.getElementById('fisMensaje').value.trim();
       const anonimo = document.getElementById('fisAnonimo').checked;
+      const momentoAdmision = obtenerFechaHoraExacta();
 
       const nuevoFisico = {
         id: 'fis-' + Date.now(),
@@ -1401,16 +1472,23 @@
         tipo: 'FISICO',
         estado: 'VERIFICADO',
         anonimo,
-        mensaje: mensaje || 'Donativo físico con boleto foliado',
-        fecha: new Date().toLocaleDateString('es-MX')
+        mensaje: mensaje || 'Donativo físico con recibo foliado',
+        fecha: new Date().toLocaleDateString('es-MX'),
+        fechaHoraAdmitido: momentoAdmision
       };
 
       appData.donativos.unshift(nuevoFisico);
-      registrarHistorialInborrable(
-        'ACTIVADO',
-        `Admin registró donativo FÍSICO Folio #${folio} (${nombre}) por ${formatoMoneda(monto)}.`,
-        `Nota: ${nuevoFisico.mensaje}`
-      );
+
+      registrarHistorialInborrable({
+        tipoEvento: 'ADMITIDO',
+        donanteNombre: nombre,
+        folioRef: `#${folio} (Físico en efectivo)`,
+        montoRef: monto,
+        fechaHoraAdmitido: momentoAdmision,
+        motivo: nuevoFisico.mensaje,
+        telefonoRef: telefono
+      });
+
       guardarEstado();
       e.target.reset();
       document.getElementById('fisFolio').value = obtenerSiguienteFolio();
@@ -1431,10 +1509,10 @@
       document.getElementById('editAnonimo').checked = item.anonimo;
 
       document.getElementById('tituloModalEditar').textContent = esPendiente
-        ? '✏️ Ajustar Monto y Activar Donativo'
+        ? '✏️ Ajustar Monto y Admitir Donativo'
         : '✏️ Editar Donativo Verificado';
       document.getElementById('btnGuardarEdicion').textContent = esPendiente
-        ? 'Guardar Ajuste y Activar'
+        ? 'Guardar Ajuste y Admitir'
         : 'Guardar Cambios';
 
       abrirModalConHistorial('modalEditarItem');
@@ -1449,6 +1527,7 @@
       const eraPendiente = item.estado === 'PENDIENTE';
       const montoAnterior = Number(item.monto);
       const nombreAnterior = item.nombre;
+      const momentoActual = obtenerFechaHoraExacta();
 
       item.folio = document.getElementById('editFolio').value.trim() || obtenerSiguienteFolio();
       item.nombre = document.getElementById('editNombre').value.trim();
@@ -1457,22 +1536,33 @@
       item.anonimo = document.getElementById('editAnonimo').checked;
       item.estado = 'VERIFICADO';
       item.fecha = new Date().toLocaleDateString('es-MX');
+      if (eraPendiente || !item.fechaHoraAdmitido) {
+        item.fechaHoraAdmitido = momentoActual;
+      }
 
       let detalleCambio = '';
       if (eraPendiente) {
-        detalleCambio = `Se ajustó y activó una solicitud pendiente:\n• Folio asignado: #${item.folio}\n• Donante: ${item.nombre}\n• Monto prometido: ${formatoMoneda(montoAnterior)}\n• Monto real depositado: ${formatoMoneda(item.monto)}`;
-        registrarHistorialInborrable(
-          'EDITADO',
-          `Admin ajustó solicitud de ${item.nombre} (${formatoMoneda(montoAnterior)} → ${formatoMoneda(item.monto)}) y activó Folio #${item.folio}.`,
-          `Motivo/Nota: ${item.mensaje}`
-        );
+        detalleCambio = `Se ajustó y admitió una solicitud pendiente:\n• Folio asignado: #${item.folio}\n• Donador: ${item.nombre}\n• Monto prometido: ${formatoMoneda(montoAnterior)}\n• Monto real depositado: ${formatoMoneda(item.monto)}\n• Hora de admisión: ${item.fechaHoraAdmitido}`;
+        registrarHistorialInborrable({
+          tipoEvento: 'ADMITIDO',
+          donanteNombre: item.nombre,
+          folioRef: `#${item.folio} (Ajustado desde ${item.preFolio})`,
+          montoRef: item.monto,
+          fechaHoraAdmitido: item.fechaHoraAdmitido,
+          motivo: `Monto ajustado de ${formatoMoneda(montoAnterior)} a ${formatoMoneda(item.monto)}. Nota: ${item.mensaje}`,
+          telefonoRef: item.telefono
+        });
       } else {
-        detalleCambio = `Se modificó un donativo ya registrado:\n• Folio: #${item.folio}\n• Donante: ${nombreAnterior} → ${item.nombre}\n• Monto anterior: ${formatoMoneda(montoAnterior)}\n• Monto nuevo: ${formatoMoneda(item.monto)}\n• Motivo/Nota: ${item.mensaje}`;
-        registrarHistorialInborrable(
-          'EDITADO',
-          `Admin editó Folio #${item.folio} (${nombreAnterior} → ${item.nombre}): monto pasó de ${formatoMoneda(montoAnterior)} a ${formatoMoneda(item.monto)}.`,
-          `Motivo/Nota: ${item.mensaje}`
-        );
+        detalleCambio = `Se modificó un donativo ya admitido:\n• Folio: #${item.folio}\n• Donador: ${nombreAnterior} → ${item.nombre}\n• Monto anterior: ${formatoMoneda(montoAnterior)}\n• Monto nuevo: ${formatoMoneda(item.monto)}\n• Hora original de admisión: ${item.fechaHoraAdmitido}\n• Hora de modificación: ${momentoActual}`;
+        registrarHistorialInborrable({
+          tipoEvento: 'EDITADO',
+          donanteNombre: nombreAnterior === item.nombre ? item.nombre : `${nombreAnterior} → ${item.nombre}`,
+          folioRef: `#${item.folio}`,
+          montoRef: item.monto,
+          fechaHoraAdmitido: item.fechaHoraAdmitido,
+          motivo: `Editado el ${momentoActual}. Monto anterior: ${formatoMoneda(montoAnterior)} → Nuevo: ${formatoMoneda(item.monto)}. Nota: ${item.mensaje}`,
+          telefonoRef: item.telefono
+        });
       }
 
       guardarEstado();
@@ -1485,28 +1575,41 @@
       if (!item) return;
       const motivo = prompt(
         esPendiente
-          ? `¿Por qué se descarta la solicitud pendiente de ${item.nombre} (${formatoMoneda(item.monto)})? (Ej. No realizó el depósito)`
-          : `Escribe el motivo por el cual se ELIMINA el Folio #${item.folio} de ${item.nombre} (${formatoMoneda(item.monto)}). Quedará guardado en el Historial Inborrable:`
+          ? `¿Por qué se borra la solicitud pendiente de ${item.nombre} (${formatoMoneda(item.monto)})? (Ej. No realizó el depósito)`
+          : `Escribe el motivo por el cual se BORRA el Folio #${item.folio} de ${item.nombre} (${formatoMoneda(item.monto)}). Quedará registrado con nombre, hora de admisión y hora de borrado:`
       );
       if (motivo === null) return;
       const motivoLimpio = motivo.trim() || 'Sin motivo especificado';
+      const momentoBorrado = obtenerFechaHoraExacta();
 
       appData.donativos = appData.donativos.filter(d => d.id !== id);
 
       if (esPendiente) {
-        registrarHistorialInborrable(
-          'ELIMINADO',
-          `Admin descartó solicitud pendiente ${item.preFolio || ''} de ${item.nombre} (${formatoMoneda(item.monto)}).`,
-          `Motivo: ${motivoLimpio} | Tel: ${item.telefono || 'N/A'}`
-        );
+        registrarHistorialInborrable({
+          tipoEvento: 'ELIMINADO',
+          donanteNombre: item.nombre,
+          folioRef: `${item.preFolio || 'Solicitud pendiente'}`,
+          montoRef: item.monto,
+          fechaHoraAdmitido: 'No admitido (borrado estando pendiente)',
+          fechaHoraBorrado: momentoBorrado,
+          motivo: motivoLimpio,
+          telefonoRef: item.telefono
+        });
         guardarEstado();
       } else {
-        const detalleEliminacion = `Se ELIMINÓ un donativo del sistema:\n• Folio eliminado: #${item.folio}\n• Donante: ${item.nombre}\n• Monto descontado: ${formatoMoneda(item.monto)}\n• Motivo: ${motivoLimpio}\n• Fecha: ${new Date().toLocaleDateString('es-MX')}`;
-        registrarHistorialInborrable(
-          'ELIMINADO',
-          `Admin ELIMINÓ Folio #${item.folio} de ${item.nombre} (${formatoMoneda(item.monto)}).`,
-          `Respaldo de datos borrados -> Tipo: ${item.tipo} | Tel: ${item.telefono || 'N/A'} | Motivo: ${motivoLimpio}`
-        );
+        const horaAdmisionOriginal = item.fechaHoraAdmitido || item.fecha || 'No registrada';
+        const detalleEliminacion = `Se BORRÓ un donativo del sistema:\n• Donador: ${item.nombre}\n• Folio borrado: #${item.folio} (${item.tipo})\n• Monto descontado: ${formatoMoneda(item.monto)}\n• Hora en que se admitió: ${horaAdmisionOriginal}\n• Hora en que fue borrado: ${momentoBorrado}\n• Motivo: ${motivoLimpio}`;
+        
+        registrarHistorialInborrable({
+          tipoEvento: 'ELIMINADO',
+          donanteNombre: item.nombre,
+          folioRef: `#${item.folio} (${item.tipo})`,
+          montoRef: item.monto,
+          fechaHoraAdmitido: horaAdmisionOriginal,
+          fechaHoraBorrado: momentoBorrado,
+          motivo: motivoLimpio,
+          telefonoRef: item.telefono
+        });
         guardarEstado();
         dispararAlertaDobleWhatsApp(detalleEliminacion);
       }
@@ -1542,16 +1645,21 @@
       e.preventDefault();
       const concepto = document.getElementById('gasConcepto').value.trim();
       const monto = parseFloat(document.getElementById('gasMonto').value);
+      const momento = obtenerFechaHoraExacta();
       appData.gastos.unshift({
         id: 'gas-' + Date.now(),
         concepto,
         monto,
         fecha: new Date().toLocaleDateString('es-MX')
       });
-      registrarHistorialInborrable(
-        'GASTO',
-        `Admin registró gasto comprobado: "${concepto}" por ${formatoMoneda(monto)}.`
-      );
+      registrarHistorialInborrable({
+        tipoEvento: 'GASTO',
+        donanteNombre: 'Egreso Comité El Dique',
+        folioRef: 'GASTO',
+        montoRef: monto,
+        fechaHoraAdmitido: momento,
+        motivo: `Concepto de gasto: ${concepto}`
+      });
       guardarEstado();
       e.target.reset();
     }
@@ -1559,11 +1667,17 @@
     function eliminarGasto(id) {
       const g = appData.gastos.find(x => x.id === id);
       if (!g || !confirm('¿Eliminar este gasto? Quedará registrado en el Historial Inborrable.')) return;
+      const momentoBorrado = obtenerFechaHoraExacta();
       appData.gastos = appData.gastos.filter(x => x.id !== id);
-      registrarHistorialInborrable(
-        'ELIMINADO',
-        `Admin eliminó gasto: "${g.concepto}" (${formatoMoneda(g.monto)}).`
-      );
+      registrarHistorialInborrable({
+        tipoEvento: 'ELIMINADO',
+        donanteNombre: 'Egreso Comité El Dique',
+        folioRef: 'GASTO BORRADO',
+        montoRef: g.monto,
+        fechaHoraAdmitido: g.fecha,
+        fechaHoraBorrado: momentoBorrado,
+        motivo: `Se borró el gasto "${g.concepto}"`
+      });
       guardarEstado();
     }
 
@@ -1576,7 +1690,14 @@
       appData.config.titular = document.getElementById('cfgTitular').value.trim();
       appData.config.cuenta = document.getElementById('cfgCuenta').value.trim();
       appData.config.pin = document.getElementById('cfgPin').value.trim();
-      registrarHistorialInborrable('CONFIG', 'Admin actualizó cuenta bancaria y teléfonos de notificación del comité.');
+      registrarHistorialInborrable({
+        tipoEvento: 'CONFIG',
+        donanteNombre: 'Administrador Comité',
+        folioRef: 'AJUSTE CUENTA',
+        montoRef: 0,
+        fechaHoraAdmitido: obtenerFechaHoraExacta(),
+        motivo: 'Actualización de cuenta bancaria, meta o teléfonos de WhatsApp.'
+      });
       guardarEstado();
       alert('Datos bancarios y números de WhatsApp guardados correctamente.');
     }
@@ -1620,9 +1741,9 @@
       if (telTestigo && telTestigo.length >= 10) {
         const msg = `🛡️ *COMITÉ EL DIQUE - FOLIO ACTIVADO #${d.folio}*\n` +
           `Se acaba de verificar y activar el siguiente donativo:\n` +
-          `• *Donante:* ${d.nombre}\n` +
+          `• *Donador:* ${d.nombre}\n` +
           `• *Monto:* ${formatoMoneda(d.monto)} (${d.tipo})\n` +
-          `• *Fecha:* ${d.fecha}`;
+          `• *Hora de admisión:* ${d.fechaHoraAdmitido || d.fecha}`;
         btnAviso.href = `https://api.whatsapp.com/send?phone=${telTestigo}&text=${encodeURIComponent(msg)}`;
         btnAviso.classList.remove('hidden');
       } else {
