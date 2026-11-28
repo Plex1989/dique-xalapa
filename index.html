@@ -492,7 +492,8 @@
         </div>
 
         <!-- ADMIN TAB 2: REGISTRAR DONATIVO FÍSICO (EN MANO) -->
-        <div id="avista-fisico" class="hidden">
+        <div id="avista-fisico" class="hidden space-y-3">
+          <div id="avisoPruebaDia1Fisico" class="p-3 rounded-xl border text-xs"></div>
           <form onsubmit="agregarDonativoFisico(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
             <div>
               <label class="block text-xs text-emerald-200 mb-1">Folio del Boleto Físico *</label>
@@ -538,7 +539,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-500/10 border border-amber-400/40 p-3.5 rounded-xl">
             <div class="text-xs text-amber-100">
               <strong class="text-amber-300 block text-sm">🔒 Registro Permanente de Transparencia (Solo Lectura)</strong>
-              Muestra detalladamente <strong>quién donó, cuándo se admitió y a qué hora fue editado o borrado</strong>. Ni el Administrador ni el Vigilante pueden borrar este historial.
+              Muestra detalladamente <strong>quién donó, cuándo se admitió y a qué hora fue editado o borrado</strong>. Las pruebas solo tienen validez el <strong>Primer Día de Arranque (<span id="fechaArranqueTexto"></span>)</strong>.
             </div>
             <button type="button" onclick="imprimirHistorialAuditoria()" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow">
               <span>🖨️ Imprimir / Guardar PDF</span>
@@ -683,16 +684,23 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'nacimiento_dique_2026_v11';
+    const STORAGE_KEY = 'nacimiento_dique_2026_v12';
+
+    function obtenerFechaSoloDia() {
+      return new Date().toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
 
     function obtenerFechaHoraExacta() {
       const ahora = new Date();
-      return ahora.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+      return obtenerFechaSoloDia() +
         ' ' +
         ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
 
+    const hoyArranque = obtenerFechaSoloDia();
+
     const estadoInicial = {
+      fechaPrimerDiaUso: hoyArranque, // Candado: solo este día se permiten marcas de prueba
       config: {
         whatsapp: '2281000000',
         whatsappTestigo: '2282000000',
@@ -708,22 +716,41 @@
         {
           fechaHoraEvento: obtenerFechaHoraExacta(),
           tipoEvento: 'INICIO',
+          esPruebaValida: false,
+          intentoPruebaFueraDeTiempo: false,
           donanteNombre: 'Sistema Comité El Dique',
           folioRef: 'N/A',
           montoRef: 0,
           fechaHoraAdmitido: obtenerFechaHoraExacta(),
           fechaHoraBorrado: '',
-          motivo: 'Inicio del libro de auditoría inborrable en $0.00.',
+          motivo: `Inicio oficial del libro inborrable. Pruebas permitidas únicamente hoy (${hoyArranque}).`,
           telefonoRef: ''
         }
       ]
     };
 
     let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || estadoInicial;
+    if (!appData.fechaPrimerDiaUso) {
+      appData.fechaPrimerDiaUso = hoyArranque;
+    }
     if (!appData.historialInborrable) {
       appData.historialInborrable = estadoInicial.historialInborrable;
     }
     let filtroActual = 'TODOS';
+
+    // Evalúa si hoy sigue siendo el primer día de uso y si el texto contiene "PRUEBA"
+    function evaluarReglaPrueba(nombre, textoExtra = '') {
+      const esPrimerDia = obtenerFechaSoloDia() === appData.fechaPrimerDiaUso;
+      const combinado = `${nombre || ''} ${textoExtra || ''}`.toLowerCase();
+      const mencionaPrueba = /\bprueba(s)?\b/i.test(combinado);
+
+      return {
+        esPrimerDia,
+        mencionaPrueba,
+        esPruebaValida: esPrimerDia && mencionaPrueba,
+        intentoPruebaFueraDeTiempo: !esPrimerDia && mencionaPrueba
+      };
+    }
 
     // =========================================================================
     // CONTROL DE NAVEGACIÓN (BOTÓN ATRÁS REGRESA A HOME Y CONFIRMA SALIDA)
@@ -802,11 +829,15 @@
       fechaHoraAdmitido = '',
       fechaHoraBorrado = '',
       motivo = '',
-      telefonoRef = ''
+      telefonoRef = '',
+      esPruebaValida = false,
+      intentoPruebaFueraDeTiempo = false
     }) {
       appData.historialInborrable.unshift({
         fechaHoraEvento: obtenerFechaHoraExacta(),
         tipoEvento, // 'ADMITIDO' | 'EDITADO' | 'ELIMINADO' | 'GASTO' | 'CONFIG'
+        esPruebaValida,
+        intentoPruebaFueraDeTiempo,
         donanteNombre,
         folioRef,
         montoRef: Number(montoRef || 0),
@@ -880,7 +911,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Talón izquierdo
       ctx.fillStyle = '#dc2626';
       ctx.font = 'bold 24px monospace';
       ctx.textAlign = 'center';
@@ -915,7 +945,6 @@
       ctx.fillText(`Fecha: ${fecha}`, 150, 375);
       ctx.fillText('Xalapa, Ver. 2026', 150, 405);
 
-      // Cuerpo derecho
       ctx.fillStyle = '#dc2626';
       ctx.font = 'bold 26px monospace';
       ctx.textAlign = 'right';
@@ -1033,6 +1062,18 @@
       document.getElementById('countPendientesAdmin').textContent = pendientes.length;
       document.getElementById('countActivosAdmin').textContent = verificados.length;
       document.getElementById('countHistorialAdmin').textContent = appData.historialInborrable.length;
+      document.getElementById('fechaArranqueTexto').textContent = appData.fechaPrimerDiaUso;
+
+      // Aviso dinámico en pestaña Boleto Físico sobre día de prueba
+      const esHoyPrimerDia = obtenerFechaSoloDia() === appData.fechaPrimerDiaUso;
+      const avisoFisico = document.getElementById('avisoPruebaDia1Fisico');
+      if (esHoyPrimerDia) {
+        avisoFisico.className = 'p-3 rounded-xl border bg-red-950/50 border-red-500/60 text-red-100 text-xs';
+        avisoFisico.innerHTML = `<strong class="text-red-300">🚨 MODO ARRANQUE (SOLO HOY ${appData.fechaPrimerDiaUso}):</strong> Si vas a registrar un donativo físico de prueba, escribe la palabra <strong>"PRUEBA"</strong> en el nombre o nota para que quede encabezado en el Historial Inborrable. A partir de mañana esta opción se bloquea automáticamente.`;
+      } else {
+        avisoFisico.className = 'p-3 rounded-xl border bg-black/40 border-white/15 text-emerald-200/75 text-xs';
+        avisoFisico.innerHTML = `🔒 <strong>Periodo de pruebas cerrado:</strong> El día de arranque fue el ${appData.fechaPrimerDiaUso}. Todo donativo físico registrado o borrado a partir de ahora cuenta como movimiento real en auditoría.`;
+      }
 
       // Muro Público
       const query = (document.getElementById('buscadorDonantes').value || '').toLowerCase();
@@ -1090,7 +1131,9 @@
       document.getElementById('listaBitacoraPublica').innerHTML = appData.historialInborrable.map(h => {
         const esEliminado = h.tipoEvento === 'ELIMINADO';
         return `
-          <div class="bg-black/25 px-3 py-2.5 rounded-lg border-l-2 ${esEliminado ? 'border-red-500' : 'border-amber-400'} space-y-1">
+          <div class="bg-black/25 px-3 py-2.5 rounded-lg border-l-2 ${h.esPruebaValida ? 'border-purple-400' : (esEliminado ? 'border-red-500' : 'border-amber-400')} space-y-1">
+            ${h.esPruebaValida ? `<div class="text-[10px] font-extrabold uppercase tracking-wider text-red-300 bg-red-950/70 px-2 py-0.5 rounded inline-block">🧪 PRUEBA DEL PRIMER DÍA (ANTES DE ARRANCAR)</div>` : ''}
+            ${h.intentoPruebaFueraDeTiempo ? `<div class="text-[10px] font-extrabold uppercase tracking-wider text-red-200 bg-red-800 px-2 py-0.5 rounded inline-block">⚠️ NO ES PRUEBA VÁLIDA (FUERA DEL PRIMER DÍA)</div>` : ''}
             <div class="flex justify-between text-[10px] font-mono">
               <span class="${esEliminado ? 'text-red-300 font-bold' : 'text-amber-300'}">[${escaparHTML(h.tipoEvento)}]</span>
               <span class="text-emerald-200/60">${escaparHTML(h.fechaHoraEvento)}</span>
@@ -1161,15 +1204,28 @@
         `).join('');
       }
 
-      // Renderizar Historial Inborrable Admin con todos los campos detallados
+      // Renderizar Historial Inborrable Admin con encabezado de Prueba del Primer Día o Advertencia
       document.getElementById('resumenImpresionCabecera').textContent =
-        `Impreso el ${obtenerFechaHoraExacta()} • Recaudado Activo: ${formatoMoneda(totalRecaudado)} | Gastos: ${formatoMoneda(totalGastos)} | Saldo en Caja: ${formatoMoneda(saldoDisponible)}`;
+        `Impreso el ${obtenerFechaHoraExacta()} • Primer Día de Arranque: ${appData.fechaPrimerDiaUso} • Recaudado Activo: ${formatoMoneda(totalRecaudado)} | Gastos: ${formatoMoneda(totalGastos)} | Saldo: ${formatoMoneda(saldoDisponible)}`;
 
       document.getElementById('listaHistorialInborrableAdmin').innerHTML = appData.historialInborrable.map(h => {
         const esEliminado = h.tipoEvento === 'ELIMINADO';
         const esEditado = h.tipoEvento === 'EDITADO';
         return `
-          <div class="print-card p-3.5 rounded-xl border ${esEliminado ? 'bg-red-950/40 border-red-500/50' : (esEditado ? 'bg-amber-950/30 border-amber-500/40' : 'bg-white/5 border-white/15')}">
+          <div class="print-card p-3.5 rounded-xl border ${h.esPruebaValida ? 'bg-red-950/30 border-red-400' : (esEliminado ? 'bg-red-950/45 border-red-500/60' : (esEditado ? 'bg-amber-950/30 border-amber-500/40' : 'bg-white/5 border-white/15'))}">
+            
+            ${h.esPruebaValida ? `
+              <div class="mb-2 px-2.5 py-1 rounded bg-red-600 text-white print-dark-text font-extrabold text-[11px] uppercase tracking-wider">
+                🧪 REGISTRO DE PRUEBA (PRIMER DÍA DE ARRANQUE: ${escaparHTML(appData.fechaPrimerDiaUso)}) — NO ES DONATIVO REAL
+              </div>
+            ` : ''}
+
+            ${h.intentoPruebaFueraDeTiempo ? `
+              <div class="mb-2 px-2.5 py-1 rounded bg-red-700 text-white print-dark-text font-extrabold text-[11px] uppercase tracking-wider">
+                ⚠️ ADVERTENCIA DE AUDITORÍA: SE ESCRIBIÓ "PRUEBA", PERO YA PASÓ EL PRIMER DÍA (${escaparHTML(appData.fechaPrimerDiaUso)}). CUENTA COMO MOVIMIENTO REAL.
+              </div>
+            ` : ''}
+
             <div class="flex flex-wrap justify-between items-center gap-2 pb-1.5 mb-2 border-b border-white/10">
               <span class="font-mono text-xs font-extrabold ${esEliminado ? 'text-red-300' : 'text-amber-300'} print-dark-text">
                 [${escaparHTML(h.tipoEvento)}] • Folio/Ref: ${escaparHTML(h.folioRef)}
@@ -1408,7 +1464,7 @@
     }
 
     // =========================================================================
-    // ACCIONES DEL ADMINISTRADOR + AUDITORÍA INBORRABLE CON HORAS EXACTAS
+    // ACCIONES DEL ADMINISTRADOR + AUDITORÍA INBORRABLE + CANDADO PRUEBA DÍA 1
     // =========================================================================
     function abrirAdmin() {
       const pinIngresado = prompt('Ingresa el PIN de Acceso (Administrador / Vigilante):');
@@ -1433,6 +1489,7 @@
       if (!item) return;
       const folioAsignado = obtenerSiguienteFolio();
       const momentoAdmision = obtenerFechaHoraExacta();
+      const evalPrueba = evaluarReglaPrueba(item.nombre, item.mensaje);
 
       item.estado = 'VERIFICADO';
       item.folio = folioAsignado;
@@ -1445,8 +1502,12 @@
         folioRef: `#${folioAsignado} (Origen ${item.preFolio})`,
         montoRef: item.monto,
         fechaHoraAdmitido: momentoAdmision,
-        motivo: 'Transferencia SPEI comprobada y admitida por el Administrador.',
-        telefonoRef: item.telefono
+        motivo: evalPrueba.esPruebaValida
+          ? `PRUEBA DEL PRIMER DÍA admitida antes de iniciar campaña real. Nota: ${item.mensaje}`
+          : `Transferencia SPEI comprobada y admitida por el Administrador. Nota: ${item.mensaje}`,
+        telefonoRef: item.telefono,
+        esPruebaValida: evalPrueba.esPruebaValida,
+        intentoPruebaFueraDeTiempo: evalPrueba.intentoPruebaFueraDeTiempo
       });
 
       guardarEstado();
@@ -1462,6 +1523,15 @@
       const mensaje = document.getElementById('fisMensaje').value.trim();
       const anonimo = document.getElementById('fisAnonimo').checked;
       const momentoAdmision = obtenerFechaHoraExacta();
+
+      const evalPrueba = evaluarReglaPrueba(nombre, mensaje);
+      if (evalPrueba.intentoPruebaFueraDeTiempo) {
+        const continuar = confirm(
+          `⚠️ ADVERTENCIA: Ya pasó el primer día de arranque (${appData.fechaPrimerDiaUso}).\n\n` +
+          `Aunque escribas "PRUEBA", el sistema NO lo marcará como prueba válida y quedará registrado como donativo real en auditoría.\n\n¿Deseas continuar de todos modos?`
+        );
+        if (!continuar) return;
+      }
 
       const nuevoFisico = {
         id: 'fis-' + Date.now(),
@@ -1485,8 +1555,12 @@
         folioRef: `#${folio} (Físico en efectivo)`,
         montoRef: monto,
         fechaHoraAdmitido: momentoAdmision,
-        motivo: nuevoFisico.mensaje,
-        telefonoRef: telefono
+        motivo: evalPrueba.esPruebaValida
+          ? `PRUEBA DEL PRIMER DÍA (Físico) registrada antes de iniciar campaña. Nota: ${nuevoFisico.mensaje}`
+          : nuevoFisico.mensaje,
+        telefonoRef: telefono,
+        esPruebaValida: evalPrueba.esPruebaValida,
+        intentoPruebaFueraDeTiempo: evalPrueba.intentoPruebaFueraDeTiempo
       });
 
       guardarEstado();
@@ -1540,6 +1614,8 @@
         item.fechaHoraAdmitido = momentoActual;
       }
 
+      const evalPrueba = evaluarReglaPrueba(item.nombre, item.mensaje);
+
       let detalleCambio = '';
       if (eraPendiente) {
         detalleCambio = `Se ajustó y admitió una solicitud pendiente:\n• Folio asignado: #${item.folio}\n• Donador: ${item.nombre}\n• Monto prometido: ${formatoMoneda(montoAnterior)}\n• Monto real depositado: ${formatoMoneda(item.monto)}\n• Hora de admisión: ${item.fechaHoraAdmitido}`;
@@ -1550,7 +1626,9 @@
           montoRef: item.monto,
           fechaHoraAdmitido: item.fechaHoraAdmitido,
           motivo: `Monto ajustado de ${formatoMoneda(montoAnterior)} a ${formatoMoneda(item.monto)}. Nota: ${item.mensaje}`,
-          telefonoRef: item.telefono
+          telefonoRef: item.telefono,
+          esPruebaValida: evalPrueba.esPruebaValida,
+          intentoPruebaFueraDeTiempo: evalPrueba.intentoPruebaFueraDeTiempo
         });
       } else {
         detalleCambio = `Se modificó un donativo ya admitido:\n• Folio: #${item.folio}\n• Donador: ${nombreAnterior} → ${item.nombre}\n• Monto anterior: ${formatoMoneda(montoAnterior)}\n• Monto nuevo: ${formatoMoneda(item.monto)}\n• Hora original de admisión: ${item.fechaHoraAdmitido}\n• Hora de modificación: ${momentoActual}`;
@@ -1561,7 +1639,9 @@
           montoRef: item.monto,
           fechaHoraAdmitido: item.fechaHoraAdmitido,
           motivo: `Editado el ${momentoActual}. Monto anterior: ${formatoMoneda(montoAnterior)} → Nuevo: ${formatoMoneda(item.monto)}. Nota: ${item.mensaje}`,
-          telefonoRef: item.telefono
+          telefonoRef: item.telefono,
+          esPruebaValida: evalPrueba.esPruebaValida,
+          intentoPruebaFueraDeTiempo: evalPrueba.intentoPruebaFueraDeTiempo
         });
       }
 
@@ -1575,12 +1655,15 @@
       if (!item) return;
       const motivo = prompt(
         esPendiente
-          ? `¿Por qué se borra la solicitud pendiente de ${item.nombre} (${formatoMoneda(item.monto)})? (Ej. No realizó el depósito)`
+          ? `¿Por qué se borra la solicitud pendiente de ${item.nombre} (${formatoMoneda(item.monto)})? (Ej. Prueba del primer día / No depositó)`
           : `Escribe el motivo por el cual se BORRA el Folio #${item.folio} de ${item.nombre} (${formatoMoneda(item.monto)}). Quedará registrado con nombre, hora de admisión y hora de borrado:`
       );
       if (motivo === null) return;
       const motivoLimpio = motivo.trim() || 'Sin motivo especificado';
       const momentoBorrado = obtenerFechaHoraExacta();
+
+      // Evalúa si es prueba válida SOLO hoy primer día de uso
+      const evalPrueba = evaluarReglaPrueba(`${item.nombre} ${item.mensaje}`, motivoLimpio);
 
       appData.donativos = appData.donativos.filter(d => d.id !== id);
 
@@ -1593,12 +1676,18 @@
           fechaHoraAdmitido: 'No admitido (borrado estando pendiente)',
           fechaHoraBorrado: momentoBorrado,
           motivo: motivoLimpio,
-          telefonoRef: item.telefono
+          telefonoRef: item.telefono,
+          esPruebaValida: evalPrueba.esPruebaValida,
+          intentoPruebaFueraDeTiempo: evalPrueba.intentoPruebaFueraDeTiempo
         });
         guardarEstado();
       } else {
         const horaAdmisionOriginal = item.fechaHoraAdmitido || item.fecha || 'No registrada';
-        const detalleEliminacion = `Se BORRÓ un donativo del sistema:\n• Donador: ${item.nombre}\n• Folio borrado: #${item.folio} (${item.tipo})\n• Monto descontado: ${formatoMoneda(item.monto)}\n• Hora en que se admitió: ${horaAdmisionOriginal}\n• Hora en que fue borrado: ${momentoBorrado}\n• Motivo: ${motivoLimpio}`;
+        const etiquetaPrueba = evalPrueba.esPruebaValida
+          ? '\n🧪 [PRUEBA DEL PRIMER DÍA DE ARRANQUE]'
+          : (evalPrueba.intentoPruebaFueraDeTiempo ? '\n⚠️ [ADVERTENCIA: SE ALEGÓ PRUEBA FUERA DEL PRIMER DÍA]' : '');
+
+        const detalleEliminacion = `Se BORRÓ un donativo del sistema:${etiquetaPrueba}\n• Donador: ${item.nombre}\n• Folio borrado: #${item.folio} (${item.tipo})\n• Monto descontado: ${formatoMoneda(item.monto)}\n• Hora en que se admitió: ${horaAdmisionOriginal}\n• Hora en que fue borrado: ${momentoBorrado}\n• Motivo: ${motivoLimpio}`;
         
         registrarHistorialInborrable({
           tipoEvento: 'ELIMINADO',
@@ -1608,7 +1697,9 @@
           fechaHoraAdmitido: horaAdmisionOriginal,
           fechaHoraBorrado: momentoBorrado,
           motivo: motivoLimpio,
-          telefonoRef: item.telefono
+          telefonoRef: item.telefono,
+          esPruebaValida: evalPrueba.esPruebaValida,
+          intentoPruebaFueraDeTiempo: evalPrueba.intentoPruebaFueraDeTiempo
         });
         guardarEstado();
         dispararAlertaDobleWhatsApp(detalleEliminacion);
