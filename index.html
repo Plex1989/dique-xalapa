@@ -174,121 +174,123 @@
   </footer>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: DONAR + GENERACIÓN DE PIN SECRETO Y FICHA -->
+  <!-- MODAL 1: DONAR + GENERACIÓN DE PIN SECRETO Y FICHA (CORREGIDO SCROLL MÓVIL) -->
   <!-- ========================================================= -->
-  <div id="modalDonar" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#11261f] border border-amber-400/40 rounded-2xl max-w-md w-full p-6 shadow-2xl my-8">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="font-festive text-xl font-bold text-amber-300">Cooperación Digital</h3>
-        <button onclick="cerrarModal('modalDonar')" class="text-emerald-200/70 hover:text-white text-xl">&times;</button>
-      </div>
+  <div id="modalDonar" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-4 py-6">
+      <div class="bg-[#11261f] border border-amber-400/40 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+        <div class="flex justify-between items-center mb-3 pb-2 border-b border-white/10">
+          <h3 class="font-festive text-lg sm:text-xl font-bold text-amber-300">Cooperación Digital</h3>
+          <button onclick="cerrarModal('modalDonar')" class="w-8 h-8 rounded-lg bg-white/10 text-emerald-100 hover:text-white flex items-center justify-center text-lg">&times;</button>
+        </div>
 
-      <!-- Datos Bancarios -->
-      <div id="bloqueDatosBancarios" class="bg-black/40 border border-amber-500/30 rounded-xl p-4 mb-4 space-y-2 text-sm">
-        <div class="flex justify-between">
-          <span class="text-emerald-200/70">Banco:</span>
-          <span id="infoBanco" class="font-semibold text-white">BBVA México</span>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-emerald-200/70">Beneficiario:</span>
-          <span id="infoTitular" class="font-semibold text-white">Comité Barrio El Dique</span>
-        </div>
-        <div class="pt-1 border-t border-white/10">
-          <span class="text-xs text-emerald-200/70 block">CLABE Interbancaria / Tarjeta:</span>
-          <div class="flex items-center justify-between gap-2 mt-1 bg-emerald-950/80 px-3 py-2 rounded-lg border border-emerald-500/30">
-            <code id="infoCuenta" class="text-amber-300 font-mono font-bold text-sm">0128 4001 5892 3410 92</code>
-            <button onclick="copiarCuenta()" id="btnCopiar" class="text-xs bg-amber-500 text-slate-950 font-bold px-2.5 py-1 rounded hover:bg-amber-400">Copiar</button>
+        <!-- Datos Bancarios (Siempre visibles arriba al abrir) -->
+        <div id="bloqueDatosBancarios" class="bg-black/50 border border-amber-400/40 rounded-xl p-3.5 mb-4 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between">
+            <span class="text-emerald-200/70">Banco:</span>
+            <span id="infoBanco" class="font-bold text-white">BBVA México</span>
           </div>
-        </div>
-      </div>
-
-      <!-- Paso 1: Formulario -->
-      <form id="formDonar" onsubmit="registrarIntencionDonativo(event)" class="space-y-3.5 text-sm">
-        <div>
-          <label class="block text-emerald-100 mb-1 font-medium">Monto que deseas donar ($ MXN) *</label>
-          <input type="number" id="donMonto" min="10" step="1" required placeholder="Ej. 50, 100, 200..." class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
-        </div>
-
-        <div>
-          <label class="block text-emerald-100 mb-1 font-medium">Tu Nombre o Familia *</label>
-          <input type="text" id="donNombre" required placeholder="Ej. Familia Hernández López" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
-        </div>
-
-        <div>
-          <label class="block text-emerald-100 mb-1 font-medium">Tu WhatsApp (Privado, solo para aclaraciones) *</label>
-          <input type="tel" id="donTelefono" required placeholder="Ej. 2281234567" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
-          <span class="text-[11px] text-emerald-200/60">Nunca se publica en el muro. Solo lo ve el Administrador.</span>
-        </div>
-
-        <label class="flex items-center gap-2.5 text-xs text-emerald-200/85 cursor-pointer bg-black/25 p-2.5 rounded-lg border border-white/5">
-          <input type="checkbox" id="donAnonimo" class="rounded accent-amber-500 w-4 h-4">
-          <span>Prefiero aparecer como <strong>"Vecino Anónimo del Dique"</strong> en el muro público.</span>
-        </label>
-
-        <div>
-          <label class="block text-emerald-100 mb-1 font-medium">Mensaje navideño (opcional)</label>
-          <input type="text" id="donMensaje" maxlength="90" placeholder="¡Que viva la tradición de nuestro barrio!" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
-        </div>
-
-        <!-- AVISO CLARO Y GRANDE -->
-        <div class="bg-amber-500/15 border-2 border-amber-400/70 rounded-xl p-3.5 space-y-2 shadow-inner">
-          <p class="text-sm font-extrabold text-amber-300 flex items-center gap-1.5">
-            <span>💡 ¿Aún no haces tu transferencia? ¡No te preocupes!</span>
-          </p>
-          <p class="text-xs sm:text-sm text-white leading-relaxed">
-            Puedes darle <strong>"Continuar"</strong> ahorita mismo para generar tu ficha con PIN y mandarla por WhatsApp al Administrador. <strong>Más tarde, cuando tengas tiempo, realizas el depósito</strong> y nos mandas tu captura.
-          </p>
-          <p class="text-xs text-amber-200/90 border-t border-amber-400/25 pt-1.5">
-            🔒 <em>Nota: Tu donativo quedará en espera y no aparecerá en el muro público hasta que deposites y envíes tu comprobante por WhatsApp.</em>
-          </p>
-        </div>
-
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-          <span>Continuar y Generar mi Ficha + PIN ➡️</span>
-        </button>
-      </form>
-
-      <!-- Paso 2: Aviso de Pendiente + PIN Secreto + Envío por WhatsApp -->
-      <div id="pasoFichaGenerada" class="hidden space-y-3.5 text-xs">
-        <div class="bg-amber-950/75 border-2 border-amber-400 rounded-xl p-3.5 text-amber-100 space-y-2">
-          <p class="font-extrabold text-amber-300 text-sm">✅ ¡Listo! Tu ficha quedó apartada en espera</p>
-          <p class="text-xs sm:text-sm text-white leading-relaxed">
-            Envía esta ficha por WhatsApp al Administrador para avisarle. <strong>Si todavía no depositas, haz tu transferencia más tarde cuando tengas tiempo</strong> y vuelve a entrar con tu PIN para mandarnos la captura y activar tu lugar en el muro.
-          </p>
-          <div class="mt-2 pt-2 border-t border-amber-400/30 flex items-center justify-between bg-black/50 px-3 py-2.5 rounded-lg">
-            <div>
-              <span class="text-[10px] uppercase text-amber-300/80 block">Tu Pre-Folio:</span>
-              <strong id="displayPreFolio" class="font-mono text-base text-white">PRE-000</strong>
-            </div>
-            <div class="text-right">
-              <span class="text-[10px] uppercase text-amber-300/80 block">Tu PIN Secreto:</span>
-              <strong id="displayPinUsuario" class="font-mono text-xl text-amber-300 tracking-widest">0000</strong>
+          <div class="flex justify-between">
+            <span class="text-emerald-200/70">Beneficiario:</span>
+            <span id="infoTitular" class="font-bold text-white text-right">Comité Barrio El Dique</span>
+          </div>
+          <div class="pt-1.5 border-t border-white/10">
+            <span class="text-[11px] text-emerald-200/75 block">CLABE Interbancaria / Tarjeta:</span>
+            <div class="flex items-center justify-between gap-2 mt-1 bg-emerald-950/90 px-3 py-2 rounded-lg border border-emerald-400/40">
+              <code id="infoCuenta" class="text-amber-300 font-mono font-bold text-xs sm:text-sm break-all">0128 4001 5892 3410 92</code>
+              <button type="button" onclick="copiarCuenta()" id="btnCopiar" class="shrink-0 text-xs bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg hover:bg-amber-400">Copiar</button>
             </div>
           </div>
         </div>
 
-        <!-- Vista previa de la imagen PNG generada -->
-        <div class="rounded-xl overflow-hidden border-2 border-amber-400/60 shadow-lg bg-white">
-          <img id="imgFichaGenerada" alt="Ficha de Donativo Barrio El Dique" class="w-full h-auto block" />
+        <!-- Paso 1: Formulario -->
+        <form id="formDonar" onsubmit="registrarIntencionDonativo(event)" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-emerald-100 mb-1 font-medium text-xs sm:text-sm">Monto que deseas donar ($ MXN) *</label>
+            <input type="number" id="donMonto" min="10" step="1" required placeholder="Ej. 50, 100, 200..." class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-emerald-100 mb-1 font-medium text-xs sm:text-sm">Tu Nombre o Familia *</label>
+            <input type="text" id="donNombre" required placeholder="Ej. Familia Hernández López" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-emerald-100 mb-1 font-medium text-xs sm:text-sm">Tu WhatsApp (Privado, solo para aclaraciones) *</label>
+            <input type="tel" id="donTelefono" required placeholder="Ej. 2281234567" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
+            <span class="text-[11px] text-emerald-200/60">Nunca se publica en el muro. Solo lo ve el Administrador.</span>
+          </div>
+
+          <label class="flex items-center gap-2.5 text-xs text-emerald-200/85 cursor-pointer bg-black/25 p-2.5 rounded-lg border border-white/5">
+            <input type="checkbox" id="donAnonimo" class="rounded accent-amber-500 w-4 h-4 shrink-0">
+            <span>Prefiero aparecer como <strong>"Vecino Anónimo del Dique"</strong> en el muro público.</span>
+          </label>
+
+          <div>
+            <label class="block text-emerald-100 mb-1 font-medium text-xs sm:text-sm">Mensaje navideño (opcional)</label>
+            <input type="text" id="donMensaje" maxlength="90" placeholder="¡Que viva la tradición de nuestro barrio!" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
+          </div>
+
+          <!-- AVISO CLARO Y GRANDE -->
+          <div class="bg-amber-500/15 border-2 border-amber-400/70 rounded-xl p-3 space-y-1.5">
+            <p class="text-xs sm:text-sm font-extrabold text-amber-300">
+              💡 ¿Aún no haces tu transferencia? ¡No te preocupes!
+            </p>
+            <p class="text-xs text-white leading-relaxed">
+              Puedes darle <strong>"Continuar"</strong> ahorita mismo para generar tu ficha con PIN y mandarla por WhatsApp al Administrador. <strong>Más tarde, cuando tengas tiempo, realizas el depósito</strong> y nos mandas tu captura.
+            </p>
+            <p class="text-[11px] text-amber-200/90 border-t border-amber-400/25 pt-1">
+              🔒 <em>Tu donativo quedará en espera y no aparecerá en el muro público hasta que deposites y envíes tu comprobante por WhatsApp.</em>
+            </p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Continuar y Generar mi Ficha + PIN ➡️</span>
+          </button>
+        </form>
+
+        <!-- Paso 2: Aviso de Pendiente + PIN Secreto + Envío por WhatsApp -->
+        <div id="pasoFichaGenerada" class="hidden space-y-3 text-xs">
+          <div class="bg-amber-950/75 border-2 border-amber-400 rounded-xl p-3.5 text-amber-100 space-y-1.5">
+            <p class="font-extrabold text-amber-300 text-sm">✅ ¡Listo! Tu ficha quedó apartada en espera</p>
+            <p class="text-xs text-white leading-relaxed">
+              Envía esta ficha por WhatsApp al Administrador para avisarle. <strong>Si todavía no depositas, haz tu transferencia más tarde cuando tengas tiempo</strong> y vuelve a entrar con tu PIN para mandarnos la captura y activar tu lugar en el muro.
+            </p>
+            <div class="mt-2 pt-2 border-t border-amber-400/30 flex items-center justify-between bg-black/50 px-3 py-2 rounded-lg">
+              <div>
+                <span class="text-[10px] uppercase text-amber-300/80 block">Tu Pre-Folio:</span>
+                <strong id="displayPreFolio" class="font-mono text-base text-white">PRE-000</strong>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] uppercase text-amber-300/80 block">Tu PIN Secreto:</span>
+                <strong id="displayPinUsuario" class="font-mono text-xl text-amber-300 tracking-widest">0000</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vista previa de la imagen PNG generada -->
+          <div class="rounded-xl overflow-hidden border-2 border-amber-400/60 shadow-lg bg-white">
+            <img id="imgFichaGenerada" alt="Ficha de Donativo Barrio El Dique" class="w-full h-auto block" />
+          </div>
+
+          <!-- Botón directo para mandar ficha/comprobante al Administrador -->
+          <a id="btnAbrirWaTexto" href="#" target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg">
+            <span>📲 1. Mandar Ficha / Comprobante al Administrador</span>
+          </a>
+
+          <!-- Botón directo para mandar copia al Vigilante/Testigo -->
+          <a id="btnEnviarTestigo" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-md">
+            <span>🛡️ 2. Enviar Copia de Aviso al Vigilante del Comité</span>
+          </a>
+
+          <a id="btnDescargarFicha" download="Ficha_Nacimiento_Dique.png" href="#" class="block w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-center">
+            💾 Volver a Descargar Imagen de Ficha
+          </a>
+
+          <button onclick="cerrarModal('modalDonar')" class="w-full py-1.5 text-emerald-200/60 hover:text-white underline text-center block">
+            Listo, cerrar ventana
+          </button>
         </div>
-
-        <!-- Botón directo para mandar ficha/comprobante al Administrador -->
-        <a id="btnAbrirWaTexto" href="#" target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg">
-          <span>📲 1. Mandar Ficha / Comprobante al Administrador</span>
-        </a>
-
-        <!-- Botón directo para mandar copia al Vigilante/Testigo -->
-        <a id="btnEnviarTestigo" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-md">
-          <span>🛡️ 2. Enviar Copia de Aviso al Vigilante del Comité</span>
-        </a>
-
-        <a id="btnDescargarFicha" download="Ficha_Nacimiento_Dique.png" href="#" class="block w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-center">
-          💾 Volver a Descargar Imagen de Ficha
-        </a>
-
-        <button onclick="cerrarModal('modalDonar')" class="w-full py-1.5 text-emerald-200/60 hover:text-white underline text-center block">
-          Listo, cerrar ventana
-        </button>
       </div>
     </div>
   </div>
@@ -296,46 +298,48 @@
   <!-- ========================================================= -->
   <!-- MODAL 2: VOLVER A ENTRAR CON PIN PARA MANDAR COMPROBANTE -->
   <!-- ========================================================= -->
-  <div id="modalRecuperarPin" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#11261f] border border-amber-400/50 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex justify-between items-center border-b border-white/10 pb-3">
-        <h3 class="font-festive text-lg font-bold text-amber-300">🔑 Continuar mi Donativo con PIN</h3>
-        <button onclick="cerrarModal('modalRecuperarPin')" class="text-emerald-200/70 hover:text-white text-xl">&times;</button>
-      </div>
-
-      <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-        ¿Ya realizaste tu transferencia? Ingresa tu <strong>Pre-Folio</strong> y tu <strong>PIN secreto de 4 dígitos</strong> para recuperar tu ficha y mandar tu captura al Administrador:
-      </p>
-
-      <form onsubmit="buscarFichaConPin(event)" class="space-y-3 text-sm">
-        <div>
-          <label class="block text-xs text-emerald-200 mb-1">Pre-Folio (ej. PRE-412) *</label>
-          <input type="text" id="recPreFolio" required placeholder="PRE-000" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white font-mono uppercase focus:border-amber-400 focus:outline-none">
+  <div id="modalRecuperarPin" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-4 py-6">
+      <div class="bg-[#11261f] border border-amber-400/50 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+        <div class="flex justify-between items-center border-b border-white/10 pb-3">
+          <h3 class="font-festive text-lg font-bold text-amber-300">🔑 Continuar mi Donativo con PIN</h3>
+          <button onclick="cerrarModal('modalRecuperarPin')" class="w-8 h-8 rounded-lg bg-white/10 text-emerald-100 flex items-center justify-center text-lg">&times;</button>
         </div>
-        <div>
-          <label class="block text-xs text-emerald-200 mb-1">PIN Secreto de 4 dígitos *</label>
-          <input type="password" id="recPin" maxlength="4" required placeholder="••••" class="w-full bg-black/40 border border-amber-500/40 rounded-xl px-3.5 py-2.5 text-amber-300 font-mono text-lg tracking-widest focus:border-amber-400 focus:outline-none">
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
-          🔓 Validar PIN y Abrir mi Ficha
-        </button>
-      </form>
 
-      <!-- Resultado al validar el PIN -->
-      <div id="resultadoRecuperacion" class="hidden pt-3 border-t border-white/10 space-y-3 text-xs">
-        <div id="estadoFichaRecuperada" class="p-3 rounded-xl border"></div>
-        <div class="rounded-xl overflow-hidden border border-amber-400/50 bg-white">
-          <img id="imgFichaRecuperada" alt="Ficha Recuperada" class="w-full h-auto block" />
+        <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+          ¿Ya realizaste tu transferencia? Ingresa tu <strong>Pre-Folio</strong> y tu <strong>PIN secreto de 4 dígitos</strong> para recuperar tu ficha y mandar tu captura al Administrador:
+        </p>
+
+        <form onsubmit="buscarFichaConPin(event)" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Pre-Folio (ej. PRE-412) *</label>
+            <input type="text" id="recPreFolio" required placeholder="PRE-000" class="w-full bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-white font-mono uppercase focus:border-amber-400 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">PIN Secreto de 4 dígitos *</label>
+            <input type="password" id="recPin" maxlength="4" required placeholder="••••" class="w-full bg-black/40 border border-amber-500/40 rounded-xl px-3.5 py-2.5 text-amber-300 font-mono text-lg tracking-widest focus:border-amber-400 focus:outline-none">
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
+            🔓 Validar PIN y Abrir mi Ficha
+          </button>
+        </form>
+
+        <!-- Resultado al validar el PIN -->
+        <div id="resultadoRecuperacion" class="hidden pt-3 border-t border-white/10 space-y-3 text-xs">
+          <div id="estadoFichaRecuperada" class="p-3 rounded-xl border"></div>
+          <div class="rounded-xl overflow-hidden border border-amber-400/50 bg-white">
+            <img id="imgFichaRecuperada" alt="Ficha Recuperada" class="w-full h-auto block" />
+          </div>
+          <a id="btnReenviarWaAdmin" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2">
+            <span>📲 Enviar Captura de Transferencia al Administrador</span>
+          </a>
+          <a id="btnReenviarWaTestigo" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 font-bold text-xs flex items-center justify-center gap-2">
+            <span>🛡️ Enviar Copia de Aviso al Vigilante</span>
+          </a>
+          <a id="btnDescargarRecuperada" download="Ficha_ElDique.png" href="#" class="block w-full py-2 rounded-xl bg-white/10 text-white font-semibold text-center">
+            💾 Descargar Imagen de Ficha
+          </a>
         </div>
-        <a id="btnReenviarWaAdmin" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2">
-          <span>📲 Enviar Captura de Transferencia al Administrador</span>
-        </a>
-        <a id="btnReenviarWaTestigo" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 font-bold text-xs flex items-center justify-center gap-2">
-          <span>🛡️ Enviar Copia de Aviso al Vigilante</span>
-        </a>
-        <a id="btnDescargarRecuperada" download="Ficha_ElDique.png" href="#" class="block w-full py-2 rounded-xl bg-white/10 text-white font-semibold text-center">
-          💾 Descargar Imagen de Ficha
-        </a>
       </div>
     </div>
   </div>
@@ -343,275 +347,285 @@
   <!-- ========================================================= -->
   <!-- MODAL 3: BOLETO OFICIAL VERIFICADO (IMAGEN PNG DESCARGABLE) -->
   <!-- ========================================================= -->
-  <div id="modalBoleto" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-lg w-full space-y-3.5">
-      <div class="rounded-xl overflow-hidden border-2 border-amber-400 shadow-2xl bg-white">
-        <img id="imgBoletoOficial" alt="Boleto Oficial Foliado" class="w-full h-auto block" />
-      </div>
+  <div id="modalBoleto" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-4 py-6">
+      <div class="max-w-lg w-full space-y-3.5">
+        <div class="rounded-xl overflow-hidden border-2 border-amber-400 shadow-2xl bg-white">
+          <img id="imgBoletoOficial" alt="Boleto Oficial Foliado" class="w-full h-auto block" />
+        </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <a id="btnDescargarBoletoOficial" download="Boleto_Foliado_Dique.png" href="#" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center">
-          💾 Descargar Boleto PNG
-        </a>
-        <a id="btnAvisarTestigoBoleto" href="#" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs text-center">
-          🛡️ Notificar al Vigilante
-        </a>
-      </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a id="btnDescargarBoletoOficial" download="Boleto_Foliado_Dique.png" href="#" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center">
+            💾 Descargar Boleto PNG
+          </a>
+          <a id="btnAvisarTestigoBoleto" href="#" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs text-center">
+            🛡️ Notificar al Vigilante
+          </a>
+        </div>
 
-      <button onclick="cerrarModal('modalBoleto')" class="w-full py-2 px-5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs">
-        Cerrar Boleto
-      </button>
+        <button onclick="cerrarModal('modalBoleto')" class="w-full py-2 px-5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs">
+          Cerrar Boleto
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- ========================================================= -->
   <!-- MODAL 4: PROGRAMA Y CONVOCATORIA -->
   <!-- ========================================================= -->
-  <div id="modalPrograma" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#11261f] border border-amber-400/40 rounded-2xl max-w-2xl w-full p-6 shadow-2xl my-8 space-y-5 text-sm">
-      <div class="flex justify-between items-center border-b border-white/10 pb-3">
-        <h3 class="font-festive text-xl font-bold text-amber-300">Eventos Clave y Convocatoria</h3>
-        <button onclick="cerrarModal('modalPrograma')" class="text-emerald-200/70 hover:text-white text-xl">&times;</button>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-4">
-        <div class="bg-black/30 p-4 rounded-xl border border-amber-500/20 space-y-2">
-          <h4 class="font-bold text-amber-300">📅 Fechas Clave</h4>
-          <ul class="space-y-1.5 text-xs text-emerald-100/90">
-            <li>• <strong>5 y 6 Dic 2026:</strong> Donación masiva junto a la estatua de Venustiano Carranza (10:00 a.m. - 6:00 p.m.).</li>
-            <li>• <strong>19 Dic 2026:</strong> Inauguración del nacimiento y encendido del pino.</li>
-            <li>• <strong>22 Dic 2026:</strong> Posada Todos Unidos.</li>
-            <li>• <strong>24 Dic 2026:</strong> Acostamiento del Niño Dios.</li>
-            <li>• <strong>1 Ene 2027:</strong> Celebración de Año Nuevo.</li>
-            <li>• <strong>9 Ene 2027:</strong> Día de Reyes Magos y clausura.</li>
-          </ul>
+  <div id="modalPrograma" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-4 py-6">
+      <div class="bg-[#11261f] border border-amber-400/40 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-5 text-sm">
+        <div class="flex justify-between items-center border-b border-white/10 pb-3">
+          <h3 class="font-festive text-xl font-bold text-amber-300">Eventos Clave y Convocatoria</h3>
+          <button onclick="cerrarModal('modalPrograma')" class="w-8 h-8 rounded-lg bg-white/10 text-emerald-100 flex items-center justify-center text-lg">&times;</button>
         </div>
 
-        <div class="bg-black/30 p-4 rounded-xl border border-amber-500/20 space-y-2">
-          <h4 class="font-bold text-amber-300">👶 Convocatoria Cuidado del Niño Dios</h4>
-          <p class="text-xs text-emerald-100/85 leading-relaxed">
-            Se buscan <strong>10 familias voluntarias</strong> del barrio:
-          </p>
-          <ul class="space-y-1.5 text-xs text-emerald-100/90">
-            <li>1. Cada anfitrión cuidará 24 horas a nuestro Niño Dios.</li>
-            <li>2. Acompañamiento tradicional en peregrinación entre las 10 casas seleccionadas (en dos equipos para pedir posada).</li>
-            <li>3. En la medida de lo posible, ofrecer café con pan o ponche con buñuelos a los acompañantes.</li>
-            <li>4. La décima familia será la encargada de acostar al Niño Dios en el nacimiento del Dique.</li>
-          </ul>
-        </div>
-      </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-black/30 p-4 rounded-xl border border-amber-500/20 space-y-2">
+            <h4 class="font-bold text-amber-300">📅 Fechas Clave</h4>
+            <ul class="space-y-1.5 text-xs text-emerald-100/90">
+              <li>• <strong>5 y 6 Dic 2026:</strong> Donación masiva junto a la estatua de Venustiano Carranza (10:00 a.m. - 6:00 p.m.).</li>
+              <li>• <strong>19 Dic 2026:</strong> Inauguración del nacimiento y encendido del pino.</li>
+              <li>• <strong>22 Dic 2026:</strong> Posada Todos Unidos.</li>
+              <li>• <strong>24 Dic 2026:</strong> Acostamiento del Niño Dios.</li>
+              <li>• <strong>1 Ene 2027:</strong> Celebración de Año Nuevo.</li>
+              <li>• <strong>9 Ene 2027:</strong> Día de Reyes Magos y clausura.</li>
+            </ul>
+          </div>
 
-      <button onclick="cerrarModal('modalPrograma')" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Entendido</button>
+          <div class="bg-black/30 p-4 rounded-xl border border-amber-500/20 space-y-2">
+            <h4 class="font-bold text-amber-300">👶 Convocatoria Cuidado del Niño Dios</h4>
+            <p class="text-xs text-emerald-100/85 leading-relaxed">
+              Se buscan <strong>10 familias voluntarias</strong> del barrio:
+            </p>
+            <ul class="space-y-1.5 text-xs text-emerald-100/90">
+              <li>1. Cada anfitrión cuidará 24 horas a nuestro Niño Dios.</li>
+              <li>2. Acompañamiento tradicional en peregrinación entre las 10 casas seleccionadas (en dos equipos para pedir posada).</li>
+              <li>3. En la medida de lo posible, ofrecer café con pan o ponche con buñuelos a los acompañantes.</li>
+              <li>4. La décima familia será la encargada de acostar al Niño Dios en el nacimiento del Dique.</li>
+            </ul>
+          </div>
+        </div>
+
+        <button onclick="cerrarModal('modalPrograma')" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Entendido</button>
+      </div>
     </div>
   </div>
 
   <!-- ========================================================= -->
   <!-- MODAL 5: PANEL DE ADMINISTRADOR COMPLETO -->
   <!-- ========================================================= -->
-  <div id="modalAdmin" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-[#0e1f19] border border-amber-400/50 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl my-6 space-y-5">
-      <div class="flex flex-wrap justify-between items-center gap-3 border-b border-white/10 pb-3">
-        <div>
-          <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Panel de Control del Comité</span>
-          <h3 class="font-festive text-xl font-bold text-white">Administración y Transparencia</h3>
+  <div id="modalAdmin" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md overflow-y-auto">
+    <div class="min-h-full flex items-start justify-center p-3 sm:p-4 py-6">
+      <div class="bg-[#0e1f19] border border-amber-400/50 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl space-y-5">
+        <div class="flex flex-wrap justify-between items-center gap-3 border-b border-white/10 pb-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Panel de Control del Comité</span>
+            <h3 class="font-festive text-xl font-bold text-white">Administración y Transparencia</h3>
+          </div>
+          <button onclick="cerrarModal('modalAdmin')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white">Salir del Panel ✕</button>
         </div>
-        <button onclick="cerrarModal('modalAdmin')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white">Salir del Panel ✕</button>
-      </div>
 
-      <!-- Sub-navegación Admin -->
-      <div class="flex flex-wrap gap-2 text-xs">
-        <button onclick="cambiarAdminTab('pendientes')" id="atab-pendientes" class="px-3.5 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">
-          ⏳ Pendientes WhatsApp (<span id="countPendientesAdmin">0</span>)
-        </button>
-        <button onclick="cambiarAdminTab('fisico')" id="atab-fisico" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
-          🎟️ Registrar Boleto Físico
-        </button>
-        <button onclick="cambiarAdminTab('gestionar')" id="atab-gestionar" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
-          ✏️ Editar / Eliminar Donativos (<span id="countActivosAdmin">0</span>)
-        </button>
-        <button onclick="cambiarAdminTab('gastos')" id="atab-gastos" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
-          🧾 Registrar Gasto
-        </button>
-        <button onclick="cambiarAdminTab('config')" id="atab-config" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
-          ⚙️ Cuenta / 2 WhatsApps / Meta
-        </button>
-      </div>
-
-      <!-- ADMIN TAB 1: PENDIENTES POR VALIDAR -->
-      <div id="avista-pendientes" class="space-y-3">
-        <p class="text-xs text-emerald-200/80">
-          Aquí aparecen las solicitudes en espera. Verifica que hayas recibido el comprobante de depósito por WhatsApp (con su Pre-Folio y PIN) antes de activarlo.
-        </p>
-        <div id="listaPendientesAdmin" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
-      </div>
-
-      <!-- ADMIN TAB 2: REGISTRAR DONATIVO FÍSICO (EN MANO) -->
-      <div id="avista-fisico" class="hidden">
-        <form onsubmit="agregarDonativoFisico(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
-          <div>
-            <label class="block text-xs text-emerald-200 mb-1">Folio del Boleto Físico *</label>
-            <input type="text" id="fisFolio" required class="w-full bg-black/50 border border-amber-500/30 rounded-lg px-3 py-2 text-amber-300 font-mono font-bold">
-          </div>
-          <div>
-            <label class="block text-xs text-emerald-200 mb-1">Monto Recibido en Efectivo ($ MXN) *</label>
-            <input type="number" id="fisMonto" value="50" min="1" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div>
-            <label class="block text-xs text-emerald-200 mb-1">Nombre del Vecino / Donante *</label>
-            <input type="text" id="fisNombre" required placeholder="Ej. Sra. Rosa María Méndez" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div>
-            <label class="block text-xs text-emerald-200 mb-1">WhatsApp del Vecino (Opcional, privado)</label>
-            <input type="tel" id="fisTelefono" placeholder="2281234567" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs text-emerald-200 mb-1">Nota o Lugar de entrega</label>
-            <input type="text" id="fisMensaje" value="Donativo físico con recibo foliado" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div class="sm:col-span-2 flex items-center justify-between pt-2">
-            <label class="flex items-center gap-2 text-xs text-emerald-200">
-              <input type="checkbox" id="fisAnonimo" class="accent-amber-500"> Mostrar como Anónimo en el muro público
-            </label>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
-              + Activar Donativo Físico y Ver Boleto
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- ADMIN TAB 3: EDITAR O ELIMINAR DONATIVOS YA ACTIVOS -->
-      <div id="avista-gestionar" class="hidden space-y-3">
-        <p class="text-xs text-emerald-200/80">
-          Cualquier modificación o eliminación de un donativo activo queda registrada en la bitácora y te abrirá el aviso para notificar a <strong>ambos WhatsApp del comité</strong>.
-        </p>
-        <div id="listaGestionarAdmin" class="space-y-2 max-h-96 overflow-y-auto"></div>
-      </div>
-
-      <!-- ADMIN TAB 4: REGISTRAR GASTOS -->
-      <div id="avista-gastos" class="hidden space-y-4">
-        <form onsubmit="agregarGasto(event)" class="grid sm:grid-cols-3 gap-3 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
-          <div class="sm:col-span-2">
-            <label class="block text-xs text-emerald-200 mb-1">Concepto del Gasto (ej. 20 series LED cálidas) *</label>
-            <input type="text" id="gasConcepto" required placeholder="Descripción clara para los vecinos" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div>
-            <label class="block text-xs text-emerald-200 mb-1">Monto Gastado ($ MXN) *</label>
-            <input type="number" id="gasMonto" min="1" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div class="sm:col-span-3 flex justify-end">
-            <button type="submit" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs">
-              Registrar Gasto en Transparencia
-            </button>
-          </div>
-        </form>
-        <div id="listaGastosAdmin" class="space-y-2 max-h-60 overflow-y-auto"></div>
-      </div>
-
-      <!-- ADMIN TAB 5: CONFIGURACIÓN -->
-      <div id="avista-config" class="hidden space-y-4">
-        <form onsubmit="guardarConfig(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
-          <div>
-            <label class="block text-xs text-amber-300 font-semibold mb-1">📱 WhatsApp 1: Administrador (Quien activa pagos) *</label>
-            <input type="text" id="cfgWhatsapp" required placeholder="2281234567" class="w-full bg-black/50 border border-amber-500/40 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div>
-            <label class="block text-xs text-emerald-300 font-semibold mb-1">🛡️ WhatsApp 2: Vigilante / Testigo (Recibe avisos) *</label>
-            <input type="text" id="cfgWhatsappTestigo" placeholder="2287654321" class="w-full bg-black/50 border border-emerald-500/40 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div>
-            <label class="block text-xs text-emerald-200 mb-1">Banco Receptor *</label>
-            <input type="text" id="cfgBanco" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div>
-            <label class="block text-xs text-emerald-200 mb-1">Nombre de la Persona / Titular que recibe *</label>
-            <input type="text" id="cfgTitular" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs text-emerald-200 mb-1">CLABE Interbancaria o Número de Tarjeta *</label>
-            <input type="text" id="cfgCuenta" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-amber-300 font-mono">
-          </div>
-          <div>
-            <label class="block text-xs text-emerald-200 mb-1">Meta de Recaudación ($ MXN) *</label>
-            <input type="number" id="cfgMeta" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
-          </div>
-          <div>
-            <label class="block text-xs text-emerald-200 mb-1">PIN de Administrador (Solo tú lo sabes) *</label>
-            <input type="text" id="cfgPin" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white font-mono">
-          </div>
-          <div class="sm:col-span-2 flex justify-end pt-1">
-            <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
-              💾 Guardar Datos Bancarios y Teléfonos
-            </button>
-          </div>
-        </form>
-
-        <div class="flex flex-wrap gap-2 justify-between items-center bg-black/30 p-3 rounded-xl border border-white/10 text-xs">
-          <span class="text-emerald-200/80">Exportar corte de caja para grupos de WhatsApp / Facebook:</span>
-          <button onclick="copiarCorteRedes()" class="px-3.5 py-2 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 font-semibold hover:bg-amber-500/30">
-            📋 Copiar Reporte para Redes Sociales
+        <!-- Sub-navegación Admin -->
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button onclick="cambiarAdminTab('pendientes')" id="atab-pendientes" class="px-3.5 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">
+            ⏳ Pendientes WhatsApp (<span id="countPendientesAdmin">0</span>)
           </button>
+          <button onclick="cambiarAdminTab('fisico')" id="atab-fisico" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
+            🎟️ Registrar Boleto Físico
+          </button>
+          <button onclick="cambiarAdminTab('gestionar')" id="atab-gestionar" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
+            ✏️ Editar / Eliminar Donativos (<span id="countActivosAdmin">0</span>)
+          </button>
+          <button onclick="cambiarAdminTab('gastos')" id="atab-gastos" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
+            🧾 Registrar Gasto
+          </button>
+          <button onclick="cambiarAdminTab('config')" id="atab-config" class="px-3.5 py-2 rounded-lg bg-white/10 text-white font-semibold">
+            ⚙️ Cuenta / 2 WhatsApps / Meta
+          </button>
+        </div>
+
+        <!-- ADMIN TAB 1: PENDIENTES POR VALIDAR -->
+        <div id="avista-pendientes" class="space-y-3">
+          <p class="text-xs text-emerald-200/80">
+            Aquí aparecen las solicitudes en espera. Verifica que hayas recibido el comprobante de depósito por WhatsApp (con su Pre-Folio y PIN) antes de activarlo.
+          </p>
+          <div id="listaPendientesAdmin" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <!-- ADMIN TAB 2: REGISTRAR DONATIVO FÍSICO (EN MANO) -->
+        <div id="avista-fisico" class="hidden">
+          <form onsubmit="agregarDonativoFisico(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">Folio del Boleto Físico *</label>
+              <input type="text" id="fisFolio" required class="w-full bg-black/50 border border-amber-500/30 rounded-lg px-3 py-2 text-amber-300 font-mono font-bold">
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">Monto Recibido en Efectivo ($ MXN) *</label>
+              <input type="number" id="fisMonto" value="50" min="1" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">Nombre del Vecino / Donante *</label>
+              <input type="text" id="fisNombre" required placeholder="Ej. Sra. Rosa María Méndez" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">WhatsApp del Vecino (Opcional, privado)</label>
+              <input type="tel" id="fisTelefono" placeholder="2281234567" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-emerald-200 mb-1">Nota o Lugar de entrega</label>
+              <input type="text" id="fisMensaje" value="Donativo físico con recibo foliado" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div class="sm:col-span-2 flex items-center justify-between pt-2">
+              <label class="flex items-center gap-2 text-xs text-emerald-200">
+                <input type="checkbox" id="fisAnonimo" class="accent-amber-500"> Mostrar como Anónimo en el muro público
+              </label>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
+                + Activar Donativo Físico y Ver Boleto
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ADMIN TAB 3: EDITAR O ELIMINAR DONATIVOS YA ACTIVOS -->
+        <div id="avista-gestionar" class="hidden space-y-3">
+          <p class="text-xs text-emerald-200/80">
+            Cualquier modificación o eliminación de un donativo activo queda registrada en la bitácora y te abrirá el aviso para notificar a <strong>ambos WhatsApp del comité</strong>.
+          </p>
+          <div id="listaGestionarAdmin" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <!-- ADMIN TAB 4: REGISTRAR GASTOS -->
+        <div id="avista-gastos" class="hidden space-y-4">
+          <form onsubmit="agregarGasto(event)" class="grid sm:grid-cols-3 gap-3 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-emerald-200 mb-1">Concepto del Gasto (ej. 20 series LED cálidas) *</label>
+              <input type="text" id="gasConcepto" required placeholder="Descripción clara para los vecinos" class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">Monto Gastado ($ MXN) *</label>
+              <input type="number" id="gasMonto" min="1" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div class="sm:col-span-3 flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs">
+                Registrar Gasto en Transparencia
+              </button>
+            </div>
+          </form>
+          <div id="listaGastosAdmin" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+
+        <!-- ADMIN TAB 5: CONFIGURACIÓN -->
+        <div id="avista-config" class="hidden space-y-4">
+          <form onsubmit="guardarConfig(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-black/30 p-4 rounded-xl border border-white/10">
+            <div>
+              <label class="block text-xs text-amber-300 font-semibold mb-1">📱 WhatsApp 1: Administrador (Quien activa pagos) *</label>
+              <input type="text" id="cfgWhatsapp" required placeholder="2281234567" class="w-full bg-black/50 border border-amber-500/40 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-300 font-semibold mb-1">🛡️ WhatsApp 2: Vigilante / Testigo (Recibe avisos) *</label>
+              <input type="text" id="cfgWhatsappTestigo" placeholder="2287654321" class="w-full bg-black/50 border border-emerald-500/40 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">Banco Receptor *</label>
+              <input type="text" id="cfgBanco" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">Nombre de la Persona / Titular que recibe *</label>
+              <input type="text" id="cfgTitular" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-emerald-200 mb-1">CLABE Interbancaria o Número de Tarjeta *</label>
+              <input type="text" id="cfgCuenta" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-amber-300 font-mono">
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">Meta de Recaudación ($ MXN) *</label>
+              <input type="number" id="cfgMeta" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">PIN de Administrador (Solo tú lo sabes) *</label>
+              <input type="text" id="cfgPin" required class="w-full bg-black/50 border border-emerald-500/30 rounded-lg px-3 py-2 text-white font-mono">
+            </div>
+            <div class="sm:col-span-2 flex justify-end pt-1">
+              <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+                💾 Guardar Datos Bancarios y Teléfonos
+              </button>
+            </div>
+          </form>
+
+          <div class="flex flex-wrap gap-2 justify-between items-center bg-black/30 p-3 rounded-xl border border-white/10 text-xs">
+            <span class="text-emerald-200/80">Exportar corte de caja para grupos de WhatsApp / Facebook:</span>
+            <button onclick="copiarCorteRedes()" class="px-3.5 py-2 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 font-semibold hover:bg-amber-500/30">
+              📋 Copiar Reporte para Redes Sociales
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- MODAL 6: EDITAR DONATIVO -->
-  <div id="modalEditarItem" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4">
-    <div class="bg-[#11261f] border border-amber-400/50 rounded-2xl max-w-md w-full p-5 space-y-3 text-sm">
-      <h4 id="tituloModalEditar" class="font-bold text-amber-300 text-base">✏️ Corregir Registro de Donativo</h4>
-      <form onsubmit="guardarEdicionItem(event)" class="space-y-3">
-        <input type="hidden" id="editId">
-        <div>
-          <label class="block text-xs text-emerald-200 mb-1">Folio</label>
-          <input type="text" id="editFolio" class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-amber-300 font-mono">
-        </div>
-        <div>
-          <label class="block text-xs text-emerald-200 mb-1">Nombre del Donante</label>
-          <input type="text" id="editNombre" required class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
-        </div>
-        <div>
-          <label class="block text-xs text-emerald-200 mb-1">Monto Real Depositado ($ MXN)</label>
-          <input type="number" id="editMonto" min="1" step="1" required class="w-full bg-black/40 border border-amber-400/50 rounded-lg px-3 py-2 text-white font-bold">
-        </div>
-        <div>
-          <label class="block text-xs text-emerald-200 mb-1">Motivo del ajuste / Mensaje</label>
-          <input type="text" id="editMensaje" placeholder="Ej. Se ajustó de $1,000 a $500 según comprobante" class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
-        </div>
-        <label class="flex items-center gap-2 text-xs text-emerald-200">
-          <input type="checkbox" id="editAnonimo" class="accent-amber-500"> Ocultar nombre públicamente (Anónimo)
-        </label>
-        <div class="flex gap-2 pt-2">
-          <button type="button" onclick="cerrarModal('modalEditarItem')" class="flex-1 py-2 rounded-lg bg-white/10 text-white">Cancelar</button>
-          <button type="submit" id="btnGuardarEdicion" class="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">Guardar Cambios</button>
-        </div>
-      </form>
+  <div id="modalEditarItem" class="fixed inset-0 z-50 hidden bg-black/85 overflow-y-auto">
+    <div class="min-h-full flex items-start sm:items-center justify-center p-4 py-6">
+      <div class="bg-[#11261f] border border-amber-400/50 rounded-2xl max-w-md w-full p-5 space-y-3 text-sm">
+        <h4 id="tituloModalEditar" class="font-bold text-amber-300 text-base">✏️ Corregir Registro de Donativo</h4>
+        <form onsubmit="guardarEdicionItem(event)" class="space-y-3">
+          <input type="hidden" id="editId">
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Folio</label>
+            <input type="text" id="editFolio" class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-amber-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Nombre del Donante</label>
+            <input type="text" id="editNombre" required class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Monto Real Depositado ($ MXN)</label>
+            <input type="number" id="editMonto" min="1" step="1" required class="w-full bg-black/40 border border-amber-400/50 rounded-lg px-3 py-2 text-white font-bold">
+          </div>
+          <div>
+            <label class="block text-xs text-emerald-200 mb-1">Motivo del ajuste / Mensaje</label>
+            <input type="text" id="editMensaje" placeholder="Ej. Se ajustó de $1,000 a $500 según comprobante" class="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white">
+          </div>
+          <label class="flex items-center gap-2 text-xs text-emerald-200">
+            <input type="checkbox" id="editAnonimo" class="accent-amber-500"> Ocultar nombre públicamente (Anónimo)
+          </label>
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="cerrarModal('modalEditarItem')" class="flex-1 py-2 rounded-lg bg-white/10 text-white">Cancelar</button>
+            <button type="submit" id="btnGuardarEdicion" class="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">Guardar Cambios</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
   <!-- MODAL 7: ALERTA DE MODIFICACIÓN A AMBOS WHATSAPP -->
-  <div id="modalAlertaCambio" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#11261f] border-2 border-amber-400 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-sm">
-      <div class="flex items-center gap-2.5 text-amber-300">
-        <span class="text-2xl">🔔</span>
-        <h4 class="font-bold text-base">Notificar Cambio al Comité (Doble WhatsApp)</h4>
+  <div id="modalAlertaCambio" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-full flex items-start sm:items-center justify-center p-4 py-6">
+      <div class="bg-[#11261f] border-2 border-amber-400 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-sm">
+        <div class="flex items-center gap-2.5 text-amber-300">
+          <span class="text-2xl">🔔</span>
+          <h4 class="font-bold text-base">Notificar Cambio al Comité (Doble WhatsApp)</h4>
+        </div>
+        <p id="resumenAlertaCambio" class="text-xs text-emerald-100/90 bg-black/40 p-3.5 rounded-xl border border-white/10 leading-relaxed whitespace-pre-line"></p>
+        <div class="space-y-2.5">
+          <a id="btnAlertaWa1" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2">
+            <span>📱 1. Enviar aviso al WhatsApp del Administrador</span>
+          </a>
+          <a id="btnAlertaWa2" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2">
+            <span>🛡️ 2. Enviar aviso al WhatsApp del Vigilante</span>
+          </a>
+        </div>
+        <button onclick="cerrarModal('modalAlertaCambio')" class="w-full py-2 text-xs text-emerald-200/70 hover:text-white underline">
+          Listo, cerrar aviso
+        </button>
       </div>
-      <p id="resumenAlertaCambio" class="text-xs text-emerald-100/90 bg-black/40 p-3.5 rounded-xl border border-white/10 leading-relaxed whitespace-pre-line"></p>
-      <div class="space-y-2.5">
-        <a id="btnAlertaWa1" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2">
-          <span>📱 1. Enviar aviso al WhatsApp del Administrador</span>
-        </a>
-        <a id="btnAlertaWa2" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2">
-          <span>🛡️ 2. Enviar aviso al WhatsApp del Vigilante</span>
-        </a>
-      </div>
-      <button onclick="cerrarModal('modalAlertaCambio')" class="w-full py-2 text-xs text-emerald-200/70 hover:text-white underline">
-        Listo, cerrar aviso
-      </button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'nacimiento_dique_2026_v7';
+    const STORAGE_KEY = 'nacimiento_dique_2026_v8';
 
     const estadoInicial = {
       config: {
@@ -993,7 +1007,9 @@
       document.getElementById('bloqueDatosBancarios').classList.remove('hidden');
       document.getElementById('formDonar').classList.remove('hidden');
       document.getElementById('pasoFichaGenerada').classList.add('hidden');
-      document.getElementById('modalDonar').classList.remove('hidden');
+      const modal = document.getElementById('modalDonar');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
     }
 
     function copiarCuenta() {
@@ -1095,6 +1111,7 @@
       document.getElementById('bloqueDatosBancarios').classList.add('hidden');
       document.getElementById('formDonar').classList.add('hidden');
       document.getElementById('pasoFichaGenerada').classList.remove('hidden');
+      document.getElementById('modalDonar').scrollTop = 0;
       e.target.reset();
     }
 
@@ -1102,7 +1119,9 @@
       document.getElementById('recPreFolio').value = '';
       document.getElementById('recPin').value = '';
       document.getElementById('resultadoRecuperacion').classList.add('hidden');
-      document.getElementById('modalRecuperarPin').classList.remove('hidden');
+      const modal = document.getElementById('modalRecuperarPin');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
     }
 
     function buscarFichaConPin(e) {
@@ -1171,7 +1190,9 @@
         document.getElementById('cfgTitular').value = appData.config.titular;
         document.getElementById('cfgCuenta').value = appData.config.cuenta;
         document.getElementById('cfgPin').value = appData.config.pin;
-        document.getElementById('modalAdmin').classList.remove('hidden');
+        const modal = document.getElementById('modalAdmin');
+        modal.classList.remove('hidden');
+        modal.scrollTop = 0;
       } else {
         alert('PIN incorrecto.');
       }
@@ -1408,11 +1429,15 @@
         btnAviso.classList.add('hidden');
       }
 
-      document.getElementById('modalBoleto').classList.remove('hidden');
+      const modal = document.getElementById('modalBoleto');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
     }
 
     function mostrarPrograma() {
-      document.getElementById('modalPrograma').classList.remove('hidden');
+      const modal = document.getElementById('modalPrograma');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
     }
 
     function cerrarModal(id) {
