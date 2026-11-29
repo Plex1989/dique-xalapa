@@ -11,19 +11,27 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #faf8f5;
-      color: #1e293b;
+      background-color: #ebe3d3;
+      color: #292524;
       background-image:
-        radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.05) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.06) 0px, transparent 50%);
+        radial-gradient(at 0% 0%, rgba(153, 27, 27, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(180, 83, 9, 0.07) 0px, transparent 50%);
     }
     .font-editorial {
       font-family: 'Playfair Display', serif;
     }
-    .card-elevated {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    .card-warm {
+      background: #f6f1e6;
+      border: 1px solid #d6cbb8;
+      box-shadow: 0 10px 28px -8px rgba(41, 37, 36, 0.12), 0 2px 5px -1px rgba(41, 37, 36, 0.06);
+    }
+    .surface-inset {
+      background: #ece5d5;
+      border: 1px solid #d4c8b4;
+    }
+    .modal-warm {
+      background: #f5efe3;
+      border: 1px solid #cfc3ae;
     }
     @media print {
       body * {
@@ -50,109 +58,108 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-red-100 selection:text-red-900">
+<body class="min-h-screen antialiased selection:bg-red-200 selection:text-red-950">
 
-  <!-- Barra Superior Discreta -->
-  <div class="bg-[#881337] text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
-    <span class="inline-block bg-white/15 text-amber-200 font-bold px-2 py-0.5 rounded mr-1.5 text-[11px] uppercase">Evento Comunitario</span>
+  <!-- Barra Superior -->
+  <div class="bg-[#7f1d1d] text-[#f5efe3] text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide border-b border-[#991b1b]">
+    <span class="inline-block bg-black/20 text-amber-200 font-bold px-2 py-0.5 rounded mr-1.5 text-[11px] uppercase">Evento Comunitario</span>
     Donación Masiva: <strong>5 y 6 de diciembre</strong> (10:00 a.m. – 6:00 p.m.) junto a la estatua de Venustiano Carranza, El Dique, Xalapa.
   </div>
 
-  <!-- Encabezado Principal Limpio y Editorial -->
-  <header class="max-w-5xl mx-auto px-4 pt-12 pb-9 text-center">
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-red-800 text-xs font-bold tracking-wider uppercase mb-5 shadow-xs">
-      <span class="w-2 h-2 rounded-full bg-red-600"></span>
+  <!-- Encabezado Principal -->
+  <header class="max-w-5xl mx-auto px-4 pt-10 pb-8 text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e4dac6] border border-[#cbbda4] text-[#7f1d1d] text-xs font-bold tracking-wider uppercase mb-4">
+      <span class="w-2 h-2 rounded-full bg-[#991b1b]"></span>
       <span>Comité Conjunto del Barrio El Dique</span>
     </div>
-    <h1 class="font-editorial text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
-      Primer Nacimiento <span class="text-red-700 italic font-bold">Iluminado</span>
+    <h1 class="font-editorial text-4xl sm:text-6xl font-extrabold text-[#1c1917] tracking-tight leading-[1.1]">
+      Primer Nacimiento <span class="text-[#881337] italic font-bold">Iluminado</span>
     </h1>
-    <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-      Uniendo a las familias de Xalapa del <strong class="text-slate-900 font-semibold">19 de diciembre 2026 al 9 de enero 2027</strong>. Transparencia total en cada aportación vecinal.
+    <p class="mt-3.5 text-base sm:text-lg text-[#57534e] max-w-2xl mx-auto leading-relaxed">
+      Uniendo a las familias de Xalapa del <strong class="text-[#1c1917] font-semibold">19 de diciembre 2026 al 9 de enero 2027</strong>. Transparencia total en cada aportación vecinal.
     </p>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pb-24 space-y-10">
+  <main class="max-w-5xl mx-auto px-4 pb-24 space-y-9">
 
     <!-- Tarjeta Principal: Termómetro de Recaudación -->
-    <section class="card-elevated rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-      <!-- Acento decorativo superior rojo/dorado -->
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red-700 via-red-600 to-amber-500"></div>
+    <section class="card-warm rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#881337] via-[#b91c1c] to-[#b45309]"></div>
 
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-xs uppercase tracking-widest text-red-700 font-extrabold">Recaudación Verificada por el Comité</span>
+          <span class="text-xs uppercase tracking-widest text-[#881337] font-extrabold">Recaudación Verificada por el Comité</span>
           <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1.5">
-            <h2 id="totalRecaudado" class="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight">$0.00</h2>
-            <span class="text-sm sm:text-base text-slate-500 font-medium">de una meta de <strong id="metaTexto" class="text-slate-800">$15,000.00</strong> MXN</span>
+            <h2 id="totalRecaudado" class="text-4xl sm:text-6xl font-extrabold text-[#1c1917] tracking-tight">$0.00</h2>
+            <span class="text-sm sm:text-base text-[#57534e] font-medium">de una meta de <strong id="metaTexto" class="text-[#292524]">$15,000.00</strong> MXN</span>
           </div>
         </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-left md:text-right">
-          <span class="block text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Saldo libre en caja</span>
-          <strong id="saldoDisponible" class="text-lg sm:text-xl font-extrabold text-emerald-700">$0.00 MXN</strong>
+        <div class="surface-inset rounded-2xl px-4 py-2.5 text-left md:text-right">
+          <span class="block text-[11px] uppercase tracking-wider text-[#57534e] font-semibold">Saldo libre en caja</span>
+          <strong id="saldoDisponible" class="text-lg sm:text-xl font-extrabold text-[#15803d]">$0.00 MXN</strong>
         </div>
       </div>
 
-      <!-- Barra de Progreso Limpia -->
-      <div class="relative w-full h-5 bg-slate-100 rounded-full overflow-hidden border border-slate-200 p-0.5">
+      <!-- Barra de Progreso -->
+      <div class="relative w-full h-5 bg-[#dfd6c5] rounded-full overflow-hidden border border-[#c7bba6] p-0.5">
         <div class="h-full w-full rounded-full overflow-hidden flex">
-          <div id="barraVirtual" class="h-full bg-red-600 transition-all duration-700" style="width: 0%"></div>
-          <div id="barraFisico" class="h-full bg-amber-500 transition-all duration-700" style="width: 0%"></div>
+          <div id="barraVirtual" class="h-full bg-[#991b1b] transition-all duration-700" style="width: 0%"></div>
+          <div id="barraFisico" class="h-full bg-[#d97706] transition-all duration-700" style="width: 0%"></div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-xs text-slate-500">
-        <span id="porcentajeTexto" class="font-semibold text-slate-700">0% de la meta alcanzada</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-xs text-[#57534e]">
+        <span id="porcentajeTexto" class="font-semibold text-[#292524]">0% de la meta alcanzada</span>
         <span>Actualización automática en tiempo real</span>
       </div>
 
-      <!-- Desglose Informativo (Claramente solo lectura) -->
-      <div class="mt-7 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-5 select-none pointer-events-none">
+      <!-- Desglose Informativo (Solo lectura) -->
+      <div class="mt-7 pt-6 border-t border-[#dcd2c0] grid grid-cols-1 sm:grid-cols-3 gap-5 select-none pointer-events-none">
         <div class="flex items-start gap-3">
-          <span class="w-3 h-3 rounded-full bg-red-600 mt-1.5 shrink-0"></span>
+          <span class="w-3 h-3 rounded-full bg-[#991b1b] mt-1.5 shrink-0"></span>
           <div>
-            <span class="block text-xs font-semibold text-slate-500">Transferencias SPEI</span>
-            <span id="totalVirtual" class="text-xl font-extrabold text-slate-900">$0.00</span>
+            <span class="block text-xs font-semibold text-[#57534e]">Transferencias SPEI</span>
+            <span id="totalVirtual" class="text-xl font-extrabold text-[#1c1917]">$0.00</span>
           </div>
         </div>
 
-        <div class="flex items-start gap-3 sm:border-l sm:border-slate-200 sm:pl-5">
-          <span class="w-3 h-3 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+        <div class="flex items-start gap-3 sm:border-l sm:border-[#dcd2c0] sm:pl-5">
+          <span class="w-3 h-3 rounded-full bg-[#d97706] mt-1.5 shrink-0"></span>
           <div>
-            <span class="block text-xs font-semibold text-slate-500">Boletos Físicos (Efectivo)</span>
-            <span id="totalFisico" class="text-xl font-extrabold text-slate-900">$0.00</span>
+            <span class="block text-xs font-semibold text-[#57534e]">Boletos Físicos (Efectivo)</span>
+            <span id="totalFisico" class="text-xl font-extrabold text-[#1c1917]">$0.00</span>
           </div>
         </div>
 
-        <div class="flex items-start gap-3 sm:border-l sm:border-slate-200 sm:pl-5">
-          <span class="w-3 h-3 rounded-full bg-slate-400 mt-1.5 shrink-0"></span>
+        <div class="flex items-start gap-3 sm:border-l sm:border-[#dcd2c0] sm:pl-5">
+          <span class="w-3 h-3 rounded-full bg-[#78716c] mt-1.5 shrink-0"></span>
           <div>
-            <span class="block text-xs font-semibold text-slate-500">Gastos Comprobados</span>
-            <span id="totalGastos" class="text-xl font-extrabold text-red-700">$0.00</span>
+            <span class="block text-xs font-semibold text-[#57534e]">Gastos Comprobados</span>
+            <span id="totalGastos" class="text-xl font-extrabold text-[#991b1b]">$0.00</span>
           </div>
         </div>
       </div>
 
       <!-- Botones de Acción Principales -->
       <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <button onclick="abrirModalDonar()" class="flex-1 py-4 px-6 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-bold text-base shadow-lg shadow-red-700/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
+        <button onclick="abrirModalDonar()" class="flex-1 py-4 px-6 rounded-2xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold text-base shadow-lg shadow-[#881337]/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
           <span>🎁 Quiero Donar Ahora (Transferencia SPEI)</span>
         </button>
-        <button onclick="abrirRecuperarConPin()" class="py-4 px-5 rounded-2xl bg-white hover:bg-red-50 border-2 border-red-200 text-red-800 font-bold text-sm transition cursor-pointer">
+        <button onclick="abrirRecuperarConPin()" class="py-4 px-5 rounded-2xl bg-[#ece5d5] hover:bg-[#e2d9c5] border-2 border-[#b91c1c]/40 text-[#7f1d1d] font-bold text-sm transition cursor-pointer">
           🔑 Ya deposité / Enviar Comprobante (PIN)
         </button>
-        <button onclick="mostrarPrograma()" class="py-4 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold text-sm transition cursor-pointer">
+        <button onclick="mostrarPrograma()" class="py-4 px-5 rounded-2xl bg-[#e4dccb] hover:bg-[#d8ceba] text-[#292524] font-semibold text-sm transition cursor-pointer">
           📅 Programa
         </button>
       </div>
     </section>
 
     <!-- Navegación de Pestañas Públicas -->
-    <div class="flex border-b border-slate-200 gap-4 overflow-x-auto">
-      <button onclick="cambiarTab('muro')" id="tab-muro" class="pb-3 px-2 text-sm font-bold border-b-2 border-red-700 text-red-700 whitespace-nowrap transition">
+    <div class="flex border-b border-[#cfc4b0] gap-4 overflow-x-auto">
+      <button onclick="cambiarTab('muro')" id="tab-muro" class="pb-3 px-2 text-sm font-bold border-b-2 border-[#881337] text-[#881337] whitespace-nowrap transition">
         🌟 Muro de Donantes Verificados (<span id="countVerificados">0</span>)
       </button>
-      <button onclick="cambiarTab('auditoria')" id="tab-auditoria" class="pb-3 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap transition">
+      <button onclick="cambiarTab('auditoria')" id="tab-auditoria" class="pb-3 px-2 text-sm font-semibold border-b-2 border-transparent text-[#57534e] hover:text-[#1c1917] whitespace-nowrap transition">
         🔍 Gastos y Bitácora de Transparencia
       </button>
     </div>
@@ -160,11 +167,11 @@
     <!-- Vista 1: Muro Público de Donantes -->
     <section id="vista-muro" class="space-y-5">
       <div class="flex flex-col sm:flex-row gap-3 justify-between">
-        <input type="text" id="buscadorDonantes" oninput="renderizarTodo()" placeholder="Buscar por nombre o folio (ej. 0001)..." class="bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/10 sm:w-80 shadow-2xs">
+        <input type="text" id="buscadorDonantes" oninput="renderizarTodo()" placeholder="Buscar por nombre o folio (ej. 0001)..." class="bg-[#f6f1e6] border border-[#cbbda4] rounded-xl px-4 py-2.5 text-sm text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#881337] sm:w-80">
         <div class="flex gap-2 text-xs">
-          <button onclick="setFiltro('TODOS')" id="flt-TODOS" class="px-3.5 py-2 rounded-xl bg-red-700 text-white font-bold shadow-xs">Todos</button>
-          <button onclick="setFiltro('VIRTUAL')" id="flt-VIRTUAL" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold">💳 Virtuales</button>
-          <button onclick="setFiltro('FISICO')" id="flt-FISICO" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold">🎟️ Físicos</button>
+          <button onclick="setFiltro('TODOS')" id="flt-TODOS" class="px-3.5 py-2 rounded-xl bg-[#881337] text-[#faf6ee] font-bold">Todos</button>
+          <button onclick="setFiltro('VIRTUAL')" id="flt-VIRTUAL" class="px-3.5 py-2 rounded-xl bg-[#f6f1e6] border border-[#cbbda4] text-[#44403c] hover:bg-[#ece5d5] font-semibold">💳 Virtuales</button>
+          <button onclick="setFiltro('FISICO')" id="flt-FISICO" class="px-3.5 py-2 rounded-xl bg-[#f6f1e6] border border-[#cbbda4] text-[#44403c] hover:bg-[#ece5d5] font-semibold">🎟️ Físicos</button>
         </div>
       </div>
 
@@ -173,30 +180,30 @@
 
     <!-- Vista 2: Gastos y Bitácora Pública de Auditoría -->
     <section id="vista-auditoria" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="card-elevated rounded-2xl p-6">
-        <h3 class="font-editorial text-xl text-slate-900 font-bold mb-1">🧾 Desglose de Gastos del Nacimiento</h3>
-        <p class="text-xs text-slate-500 mb-5">En qué se invierte cada peso recaudado por el comité.</p>
+      <div class="card-warm rounded-2xl p-6">
+        <h3 class="font-editorial text-xl text-[#1c1917] font-bold mb-1">🧾 Desglose de Gastos del Nacimiento</h3>
+        <p class="text-xs text-[#57534e] mb-5">En qué se invierte cada peso recaudado por el comité.</p>
         <div id="listaGastosPublica" class="space-y-3 text-sm"></div>
       </div>
 
-      <div class="card-elevated rounded-2xl p-6">
-        <h3 class="font-editorial text-xl text-slate-900 font-bold mb-1">🛡️ Bitácora Pública Inborrable</h3>
-        <p class="text-xs text-slate-500 mb-5">Registro permanente de donadores admitidos, ediciones y eliminaciones con hora exacta.</p>
+      <div class="card-warm rounded-2xl p-6">
+        <h3 class="font-editorial text-xl text-[#1c1917] font-bold mb-1">🛡️ Bitácora Pública Inborrable</h3>
+        <p class="text-xs text-[#57534e] mb-5">Registro permanente de donadores admitidos, ediciones y eliminaciones con hora exacta.</p>
         <div id="listaBitacoraPublica" class="space-y-2.5 text-xs max-h-96 overflow-y-auto pr-1"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- Pie de página limpio -->
-  <footer class="border-t border-slate-200 bg-white py-10 px-4 text-center text-xs text-slate-500 space-y-3">
-    <p class="font-semibold text-slate-700">Barrio El Dique • Xalapa, Veracruz • Comité Organizador Primer Nacimiento 2026</p>
-    <p id="estadoNubeTexto" class="text-[11px] font-bold text-amber-700">⏳ Sincronizando datos en tiempo real...</p>
+  <!-- Pie de página -->
+  <footer class="border-t border-[#cfc4b0] bg-[#e5dccb] py-10 px-4 text-center text-xs text-[#57534e] space-y-3">
+    <p class="font-semibold text-[#292524]">Barrio El Dique • Xalapa, Veracruz • Comité Organizador Primer Nacimiento 2026</p>
+    <p id="estadoNubeTexto" class="text-[11px] font-bold text-[#92400e]">⏳ Sincronizando datos en tiempo real...</p>
     <div class="pt-3 flex justify-center gap-3">
-      <button onclick="cargarDesdeSupabase(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+      <button onclick="cargarDesdeSupabase(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f6f1e6] hover:bg-white border border-[#cbbda4] text-[#292524] font-semibold transition">
         🔄 Actualizar Datos
       </button>
-      <button onclick="abrirAdmin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold transition">
+      <button onclick="abrirAdmin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#292524] hover:bg-[#1c1917] text-[#f5efe3] font-semibold transition">
         🔐 Acceso Administrador / Vigilante <span id="badgePendientesFooter" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-red-600 text-white rounded-full">0</span>
       </button>
     </div>
@@ -205,37 +212,37 @@
   <!-- ========================================================= -->
   <!-- MODAL 1: DONAR + COPIAR BENEFICIARIO Y CUENTA -->
   <!-- ========================================================= -->
-  <div id="modalDonar" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
+  <div id="modalDonar" class="fixed inset-0 z-50 hidden bg-stone-950/70 backdrop-blur-xs overflow-y-auto">
     <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-4 py-6">
-      <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl">
-        <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
+      <div class="modal-warm rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl">
+        <div class="flex justify-between items-center mb-4 pb-3 border-b border-[#dcd2c0]">
           <div>
-            <span class="text-[10px] uppercase tracking-widest text-red-700 font-bold block">Aportación Vecinal</span>
-            <h3 class="font-editorial text-xl sm:text-2xl font-bold text-slate-900">Cooperación Digital</h3>
+            <span class="text-[10px] uppercase tracking-widest text-[#881337] font-bold block">Aportación Vecinal</span>
+            <h3 class="font-editorial text-xl sm:text-2xl font-bold text-[#1c1917]">Cooperación Digital</h3>
           </div>
-          <button onclick="cerrarModalConHistorial('modalDonar')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center text-xl">&times;</button>
+          <button onclick="cerrarModalConHistorial('modalDonar')" class="w-9 h-9 rounded-full bg-[#e5dccb] text-[#44403c] hover:bg-[#d8ceba] flex items-center justify-center text-xl">&times;</button>
         </div>
 
         <!-- Datos Bancarios con botón Copiar en Beneficiario y Cuenta -->
-        <div id="bloqueDatosBancarios" class="bg-red-50/70 border border-red-200 rounded-2xl p-4 mb-5 space-y-3 text-xs sm:text-sm">
+        <div id="bloqueDatosBancarios" class="bg-[#ece5d5] border border-[#cbbda4] rounded-2xl p-4 mb-5 space-y-3 text-xs sm:text-sm">
           <div class="flex justify-between items-center">
-            <span class="text-slate-600 font-medium">Banco receptor:</span>
-            <span id="infoBanco" class="font-bold text-slate-900">BBVA México</span>
+            <span class="text-[#57534e] font-medium">Banco receptor:</span>
+            <span id="infoBanco" class="font-bold text-[#1c1917]">BBVA México</span>
           </div>
 
-          <div class="pt-2 border-t border-red-200/70">
-            <span class="text-[11px] text-slate-600 font-medium block">Beneficiario (A nombre de):</span>
-            <div class="flex items-center justify-between gap-2 mt-1 bg-white px-3 py-2 rounded-xl border border-red-200">
-              <span id="infoTitular" class="font-bold text-slate-900 text-xs sm:text-sm">Comité Conjunto Barrio El Dique</span>
-              <button type="button" onclick="copiarTexto('titular', 'btnCopiarTitular')" id="btnCopiarTitular" class="shrink-0 text-xs bg-red-700 text-white font-bold px-3 py-1.5 rounded-lg hover:bg-red-800">Copiar</button>
+          <div class="pt-2 border-t border-[#d6cbb8]">
+            <span class="text-[11px] text-[#57534e] font-medium block">Beneficiario (A nombre de):</span>
+            <div class="flex items-center justify-between gap-2 mt-1 bg-[#f7f3ea] px-3 py-2 rounded-xl border border-[#cfc3ae]">
+              <span id="infoTitular" class="font-bold text-[#1c1917] text-xs sm:text-sm">Comité Conjunto Barrio El Dique</span>
+              <button type="button" onclick="copiarTexto('titular', 'btnCopiarTitular')" id="btnCopiarTitular" class="shrink-0 text-xs bg-[#881337] text-[#faf6ee] font-bold px-3 py-1.5 rounded-lg hover:bg-[#70102d]">Copiar</button>
             </div>
           </div>
 
-          <div class="pt-2 border-t border-red-200/70">
-            <span class="text-[11px] text-slate-600 font-medium block">CLABE Interbancaria / Tarjeta:</span>
-            <div class="flex items-center justify-between gap-2 mt-1 bg-white px-3 py-2 rounded-xl border border-red-200">
-              <code id="infoCuenta" class="text-red-800 font-mono font-bold text-xs sm:text-sm break-all">0128 4001 5892 3410 92</code>
-              <button type="button" onclick="copiarTexto('cuenta', 'btnCopiarCuenta')" id="btnCopiarCuenta" class="shrink-0 text-xs bg-red-700 text-white font-bold px-3 py-1.5 rounded-lg hover:bg-red-800">Copiar</button>
+          <div class="pt-2 border-t border-[#d6cbb8]">
+            <span class="text-[11px] text-[#57534e] font-medium block">CLABE Interbancaria / Tarjeta:</span>
+            <div class="flex items-center justify-between gap-2 mt-1 bg-[#f7f3ea] px-3 py-2 rounded-xl border border-[#cfc3ae]">
+              <code id="infoCuenta" class="text-[#881337] font-mono font-bold text-xs sm:text-sm break-all">0128 4001 5892 3410 92</code>
+              <button type="button" onclick="copiarTexto('cuenta', 'btnCopiarCuenta')" id="btnCopiarCuenta" class="shrink-0 text-xs bg-[#881337] text-[#faf6ee] font-bold px-3 py-1.5 rounded-lg hover:bg-[#70102d]">Copiar</button>
             </div>
           </div>
         </div>
@@ -243,85 +250,85 @@
         <!-- Paso 1: Formulario -->
         <form id="formDonar" onsubmit="registrarIntencionDonativo(event)" class="space-y-3.5 text-sm">
           <div>
-            <label class="block text-slate-700 mb-1 font-semibold text-xs sm:text-sm">Monto que deseas donar ($ MXN) *</label>
-            <input type="number" id="donMonto" min="10" step="1" required placeholder="Ej. 50, 100, 200..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 font-semibold focus:bg-white focus:border-red-600 focus:outline-none">
+            <label class="block text-[#292524] mb-1 font-semibold text-xs sm:text-sm">Monto que deseas donar ($ MXN) *</label>
+            <input type="number" id="donMonto" min="10" step="1" required placeholder="Ej. 50, 100, 200..." class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3.5 py-2.5 text-[#1c1917] font-semibold focus:border-[#881337] focus:outline-none">
           </div>
 
           <div>
-            <label class="block text-slate-700 mb-1 font-semibold text-xs sm:text-sm">Tu Nombre o Familia *</label>
-            <input type="text" id="donNombre" required placeholder="Ej. Familia Hernández López" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:bg-white focus:border-red-600 focus:outline-none">
+            <label class="block text-[#292524] mb-1 font-semibold text-xs sm:text-sm">Tu Nombre o Familia *</label>
+            <input type="text" id="donNombre" required placeholder="Ej. Familia Hernández López" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3.5 py-2.5 text-[#1c1917] focus:border-[#881337] focus:outline-none">
           </div>
 
           <div>
-            <label class="block text-slate-700 mb-1 font-semibold text-xs sm:text-sm">Tu WhatsApp (Privado, solo para aclaraciones) *</label>
-            <input type="tel" id="donTelefono" required placeholder="Ej. 2281234567" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:bg-white focus:border-red-600 focus:outline-none">
-            <span class="text-[11px] text-slate-500">Nunca se publica en el muro. Solo lo ve el Administrador.</span>
+            <label class="block text-[#292524] mb-1 font-semibold text-xs sm:text-sm">Tu WhatsApp (Privado, solo para aclaraciones) *</label>
+            <input type="tel" id="donTelefono" required placeholder="Ej. 2281234567" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3.5 py-2.5 text-[#1c1917] focus:border-[#881337] focus:outline-none">
+            <span class="text-[11px] text-[#57534e]">Nunca se publica en el muro. Solo lo ve el Administrador.</span>
           </div>
 
-          <label class="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <input type="checkbox" id="donAnonimo" class="rounded accent-red-700 w-4 h-4 shrink-0">
+          <label class="flex items-center gap-2.5 text-xs text-[#292524] cursor-pointer bg-[#ece5d5] p-3 rounded-xl border border-[#d6cbb8]">
+            <input type="checkbox" id="donAnonimo" class="rounded accent-[#881337] w-4 h-4 shrink-0">
             <span>Prefiero aparecer como <strong>"Vecino Anónimo del Dique"</strong> en el muro público.</span>
           </label>
 
           <div>
-            <label class="block text-slate-700 mb-1 font-semibold text-xs sm:text-sm">Mensaje navideño (opcional)</label>
-            <input type="text" id="donMensaje" maxlength="90" placeholder="¡Que viva la tradición de nuestro barrio!" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:bg-white focus:border-red-600 focus:outline-none">
+            <label class="block text-[#292524] mb-1 font-semibold text-xs sm:text-sm">Mensaje navideño (opcional)</label>
+            <input type="text" id="donMensaje" maxlength="90" placeholder="¡Que viva la tradición de nuestro barrio!" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3.5 py-2.5 text-[#1c1917] focus:border-[#881337] focus:outline-none">
           </div>
 
           <!-- AVISO CLARO Y GRANDE -->
-          <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 space-y-1.5">
-            <p class="text-xs sm:text-sm font-extrabold text-amber-900">
+          <div class="bg-[#efe4c8] border-2 border-[#d97706] rounded-2xl p-3.5 space-y-1.5">
+            <p class="text-xs sm:text-sm font-extrabold text-[#78350f]">
               💡 ¿Aún no haces tu transferencia? ¡No te preocupes!
             </p>
-            <p class="text-xs text-slate-700 leading-relaxed">
+            <p class="text-xs text-[#292524] leading-relaxed">
               Puedes darle <strong>"Continuar"</strong> ahorita mismo para generar tu ficha con PIN y mandarla por WhatsApp al Administrador. <strong>Más tarde, cuando tengas tiempo, realizas el depósito</strong> y nos mandas tu captura.
             </p>
-            <p class="text-[11px] text-amber-900/90 border-t border-amber-300/70 pt-1.5">
+            <p class="text-[11px] text-[#78350f] border-t border-[#d97706]/30 pt-1.5">
               🔒 <em>Tu donativo quedará en espera y no aparecerá en el muro público hasta que deposites y envíes tu comprobante por WhatsApp.</em>
             </p>
           </div>
 
-          <button type="submit" id="btnSubmitDonar" class="w-full py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-extrabold text-sm shadow-lg shadow-red-700/20 transition flex items-center justify-center gap-2 cursor-pointer">
+          <button type="submit" id="btnSubmitDonar" class="w-full py-3.5 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
             <span>Continuar y Generar mi Ficha + PIN ➡️</span>
           </button>
         </form>
 
         <!-- Paso 2 -->
         <div id="pasoFichaGenerada" class="hidden space-y-3.5 text-xs">
-          <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 text-slate-800 space-y-2">
-            <p class="font-extrabold text-red-800 text-sm">✅ ¡Listo! Tu ficha quedó apartada en la nube</p>
-            <p class="text-xs text-slate-700 leading-relaxed">
+          <div class="bg-[#efe4c8] border-2 border-[#d97706] rounded-2xl p-4 text-[#292524] space-y-2">
+            <p class="font-extrabold text-[#881337] text-sm">✅ ¡Listo! Tu ficha quedó apartada en la nube</p>
+            <p class="text-xs leading-relaxed">
               Envía este aviso por WhatsApp al Administrador para apartar tu lugar. <strong>Cuando hagas tu transferencia, vuelve a entrar con tu PIN</strong> para mandar la foto/captura de tu depósito y activarlo.
             </p>
-            <div class="mt-2 pt-2 border-t border-amber-300/70 flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-amber-200">
+            <div class="mt-2 pt-2 border-t border-[#d97706]/40 flex items-center justify-between bg-[#f7f3ea] px-3.5 py-2.5 rounded-xl border border-[#cfc3ae]">
               <div>
-                <span class="text-[10px] uppercase text-slate-500 font-bold block">Tu Pre-Folio:</span>
-                <strong id="displayPreFolio" class="font-mono text-base text-slate-900">PRE-000</strong>
+                <span class="text-[10px] uppercase text-[#57534e] font-bold block">Tu Pre-Folio:</span>
+                <strong id="displayPreFolio" class="font-mono text-base text-[#1c1917]">PRE-000</strong>
               </div>
               <div class="text-right">
-                <span class="text-[10px] uppercase text-slate-500 font-bold block">Tu PIN Secreto:</span>
-                <strong id="displayPinUsuario" class="font-mono text-xl text-red-700 tracking-widest">0000</strong>
+                <span class="text-[10px] uppercase text-[#57534e] font-bold block">Tu PIN Secreto:</span>
+                <strong id="displayPinUsuario" class="font-mono text-xl text-[#881337] tracking-widest">0000</strong>
               </div>
             </div>
           </div>
 
-          <div class="rounded-2xl overflow-hidden border border-slate-300 shadow-md bg-white">
+          <div class="rounded-2xl overflow-hidden border border-[#cbbda4] shadow-md bg-[#fdfcf8]">
             <img id="imgFichaGenerada" alt="Ficha de Donativo Barrio El Dique" class="w-full h-auto block" />
           </div>
 
-          <a id="btnAbrirWaTexto" href="#" target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
+          <a id="btnAbrirWaTexto" href="#" target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
             <span>📲 1. Avisar Apartado al Administrador por WhatsApp</span>
           </a>
 
-          <a id="btnEnviarTestigo" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm">
+          <a id="btnEnviarTestigo" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold text-xs flex items-center justify-center gap-2 shadow-sm">
             <span>🛡️ 2. Enviar Copia de Aviso al Vigilante del Comité</span>
           </a>
 
-          <a id="btnDescargarFicha" download="Ficha_Nacimiento_Dique.png" href="#" class="block w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-center">
+          <a id="btnDescargarFicha" download="Ficha_Nacimiento_Dique.png" href="#" class="block w-full py-2.5 px-3 rounded-xl bg-[#e5dccb] hover:bg-[#d8ceba] text-[#292524] font-semibold text-center">
             💾 Volver a Descargar Imagen de Ficha
           </a>
 
-          <button onclick="cerrarModalConHistorial('modalDonar')" class="w-full py-2 text-slate-500 hover:text-slate-900 font-semibold text-center block">
+          <button onclick="cerrarModalConHistorial('modalDonar')" class="w-full py-2 text-[#57534e] hover:text-[#1c1917] font-semibold text-center block">
             ← Regresar a Inicio (Home)
           </button>
         </div>
@@ -332,54 +339,54 @@
   <!-- ========================================================= -->
   <!-- MODAL 2: VOLVER A ENTRAR CON PIN (CON PREFIJO PRE- FIJO) -->
   <!-- ========================================================= -->
-  <div id="modalRecuperarPin" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
+  <div id="modalRecuperarPin" class="fixed inset-0 z-50 hidden bg-stone-950/70 backdrop-blur-xs overflow-y-auto">
     <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-4 py-6">
-      <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl space-y-4">
-        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-          <h3 class="font-editorial text-xl font-bold text-slate-900">🔑 Enviar Comprobante con PIN</h3>
-          <button onclick="cerrarModalConHistorial('modalRecuperarPin')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xl">&times;</button>
+      <div class="modal-warm rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl space-y-4">
+        <div class="flex justify-between items-center border-b border-[#dcd2c0] pb-3">
+          <h3 class="font-editorial text-xl font-bold text-[#1c1917]">🔑 Enviar Comprobante con PIN</h3>
+          <button onclick="cerrarModalConHistorial('modalRecuperarPin')" class="w-9 h-9 rounded-full bg-[#e5dccb] text-[#44403c] flex items-center justify-center text-xl">&times;</button>
         </div>
 
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p class="text-xs sm:text-sm text-[#44403c] leading-relaxed">
           ¿Ya realizaste tu transferencia? Escribe solo el <strong>número de tu Pre-Folio</strong> y tu <strong>PIN secreto de 4 dígitos</strong> para mandar la foto o captura de tu depósito:
         </p>
 
         <form onsubmit="buscarFichaConPin(event)" class="space-y-3.5 text-sm">
           <div>
-            <label class="block text-xs text-slate-700 font-semibold mb-1">Número de Pre-Folio (solo los 3 dígitos) *</label>
-            <div class="flex items-center bg-slate-50 border border-slate-300 rounded-xl overflow-hidden focus-within:border-red-600 focus-within:bg-white">
-              <span class="px-3.5 py-2.5 bg-red-50 text-red-800 font-mono font-extrabold text-base select-none border-r border-slate-200">
+            <label class="block text-xs text-[#292524] font-semibold mb-1">Número de Pre-Folio (solo los 3 dígitos) *</label>
+            <div class="flex items-center bg-[#faf6ee] border border-[#c7bba6] rounded-xl overflow-hidden focus-within:border-[#881337]">
+              <span class="px-3.5 py-2.5 bg-[#e5dccb] text-[#881337] font-mono font-extrabold text-base select-none border-r border-[#cfc3ae]">
                 PRE-
               </span>
-              <input type="text" id="recPreFolioNum" inputmode="numeric" pattern="[0-9]*" maxlength="4" required placeholder="Ej. 441" class="w-full bg-transparent px-3.5 py-2.5 text-slate-900 font-mono text-lg tracking-wider focus:outline-none">
+              <input type="text" id="recPreFolioNum" inputmode="numeric" pattern="[0-9]*" maxlength="4" required placeholder="Ej. 441" class="w-full bg-transparent px-3.5 py-2.5 text-[#1c1917] font-mono text-lg tracking-wider focus:outline-none">
             </div>
           </div>
           <div>
-            <label class="block text-xs text-slate-700 font-semibold mb-1">PIN Secreto de 4 dígitos *</label>
-            <input type="password" id="recPin" inputmode="numeric" maxlength="4" required placeholder="••••" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-red-700 font-mono text-lg tracking-widest focus:bg-white focus:border-red-600 focus:outline-none">
+            <label class="block text-xs text-[#292524] font-semibold mb-1">PIN Secreto de 4 dígitos *</label>
+            <input type="password" id="recPin" inputmode="numeric" maxlength="4" required placeholder="••••" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3.5 py-2.5 text-[#881337] font-mono text-lg tracking-widest focus:border-[#881337] focus:outline-none">
           </div>
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs sm:text-sm shadow-md">
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold text-xs sm:text-sm shadow-md">
             🔓 Validar PIN y Continuar
           </button>
         </form>
 
-        <div id="resultadoRecuperacion" class="hidden pt-4 border-t border-slate-100 space-y-3 text-xs">
+        <div id="resultadoRecuperacion" class="hidden pt-4 border-t border-[#dcd2c0] space-y-3 text-xs">
           <div id="estadoFichaRecuperada" class="p-3.5 rounded-xl border"></div>
-          <div class="rounded-xl overflow-hidden border border-slate-300 bg-white">
+          <div class="rounded-xl overflow-hidden border border-[#cbbda4] bg-[#fdfcf8]">
             <img id="imgFichaRecuperada" alt="Ficha Recuperada" class="w-full h-auto block" />
           </div>
-          <a id="btnReenviarWaAdmin" href="#" target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
+          <a id="btnReenviarWaAdmin" href="#" target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
             <span>📸 Mandar Captura / Foto del Depósito por WhatsApp</span>
           </a>
-          <a id="btnReenviarWaTestigo" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-red-50 border border-red-200 text-red-800 font-bold text-xs flex items-center justify-center gap-2">
+          <a id="btnReenviarWaTestigo" href="#" target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-[#ece5d5] border border-[#cbbda4] text-[#881337] font-bold text-xs flex items-center justify-center gap-2">
             <span>🛡️ Enviar Copia de Aviso al Vigilante</span>
           </a>
-          <a id="btnDescargarRecuperada" download="Ficha_ElDique.png" href="#" class="block w-full py-2.5 rounded-xl bg-slate-100 text-slate-800 font-semibold text-center">
+          <a id="btnDescargarRecuperada" download="Ficha_ElDique.png" href="#" class="block w-full py-2.5 rounded-xl bg-[#e5dccb] text-[#292524] font-semibold text-center">
             💾 Descargar Imagen de Ficha
           </a>
         </div>
 
-        <button onclick="cerrarModalConHistorial('modalRecuperarPin')" class="w-full py-2 text-slate-500 hover:text-slate-900 text-xs font-semibold">
+        <button onclick="cerrarModalConHistorial('modalRecuperarPin')" class="w-full py-2 text-[#57534e] hover:text-[#1c1917] text-xs font-semibold">
           ← Regresar a Inicio (Home)
         </button>
       </div>
@@ -389,23 +396,23 @@
   <!-- ========================================================= -->
   <!-- MODAL 3: BOLETO OFICIAL VERIFICADO (IMAGEN PNG DESCARGABLE) -->
   <!-- ========================================================= -->
-  <div id="modalBoleto" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
+  <div id="modalBoleto" class="fixed inset-0 z-50 hidden bg-stone-950/75 backdrop-blur-xs overflow-y-auto">
     <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-4 py-6">
-      <div class="max-w-lg w-full space-y-3.5 bg-white p-4 rounded-3xl shadow-2xl border border-slate-200">
-        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white">
+      <div class="max-w-lg w-full space-y-3.5 modal-warm p-4 rounded-3xl shadow-2xl">
+        <div class="rounded-2xl overflow-hidden border border-[#cbbda4] bg-[#fdfcf8]">
           <img id="imgBoletoOficial" alt="Boleto Oficial Foliado" class="w-full h-auto block" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <a id="btnDescargarBoletoOficial" download="Boleto_Foliado_Dique.png" href="#" class="py-3 px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs text-center">
+          <a id="btnDescargarBoletoOficial" download="Boleto_Foliado_Dique.png" href="#" class="py-3 px-4 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold text-xs text-center">
             💾 Descargar Boleto PNG
           </a>
-          <a id="btnAvisarTestigoBoleto" href="#" target="_blank" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center">
+          <a id="btnAvisarTestigoBoleto" href="#" target="_blank" class="py-3 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-bold text-xs text-center">
             🛡️ Notificar al Vigilante
           </a>
         </div>
 
-        <button onclick="cerrarModalConHistorial('modalBoleto')" class="w-full py-2.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs">
+        <button onclick="cerrarModalConHistorial('modalBoleto')" class="w-full py-2.5 px-5 rounded-xl bg-[#e5dccb] hover:bg-[#d8ceba] text-[#292524] font-semibold text-xs">
           ← Regresar a Inicio
         </button>
       </div>
@@ -415,18 +422,18 @@
   <!-- ========================================================= -->
   <!-- MODAL 4: PROGRAMA Y CONVOCATORIA -->
   <!-- ========================================================= -->
-  <div id="modalPrograma" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
+  <div id="modalPrograma" class="fixed inset-0 z-50 hidden bg-stone-950/70 backdrop-blur-xs overflow-y-auto">
     <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-4 py-6">
-      <div class="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl space-y-5 text-sm">
-        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-          <h3 class="font-editorial text-2xl font-bold text-slate-900">Eventos Clave y Convocatoria</h3>
-          <button onclick="cerrarModalConHistorial('modalPrograma')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xl">&times;</button>
+      <div class="modal-warm rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl space-y-5 text-sm">
+        <div class="flex justify-between items-center border-b border-[#dcd2c0] pb-3">
+          <h3 class="font-editorial text-2xl font-bold text-[#1c1917]">Eventos Clave y Convocatoria</h3>
+          <button onclick="cerrarModalConHistorial('modalPrograma')" class="w-9 h-9 rounded-full bg-[#e5dccb] text-[#44403c] flex items-center justify-center text-xl">&times;</button>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
-          <div class="bg-red-50/60 p-4 rounded-2xl border border-red-100 space-y-2">
-            <h4 class="font-bold text-red-800">📅 Fechas Clave</h4>
-            <ul class="space-y-1.5 text-xs text-slate-700">
+          <div class="bg-[#ece5d5] p-4 rounded-2xl border border-[#d6cbb8] space-y-2">
+            <h4 class="font-bold text-[#881337]">📅 Fechas Clave</h4>
+            <ul class="space-y-1.5 text-xs text-[#292524]">
               <li>• <strong>5 y 6 Dic 2026:</strong> Donación masiva junto a la estatua de Venustiano Carranza (10:00 a.m. - 6:00 p.m.).</li>
               <li>• <strong>19 Dic 2026:</strong> Inauguración del nacimiento y encendido del pino.</li>
               <li>• <strong>22 Dic 2026:</strong> Posada Todos Unidos.</li>
@@ -436,12 +443,12 @@
             </ul>
           </div>
 
-          <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100 space-y-2">
-            <h4 class="font-bold text-amber-900">👶 Convocatoria Cuidado del Niño Dios</h4>
-            <p class="text-xs text-slate-700 leading-relaxed">
+          <div class="bg-[#ece5d5] p-4 rounded-2xl border border-[#d6cbb8] space-y-2">
+            <h4 class="font-bold text-[#92400e]">👶 Convocatoria Cuidado del Niño Dios</h4>
+            <p class="text-xs text-[#292524] leading-relaxed">
               Se buscan <strong>10 familias voluntarias</strong> del barrio:
             </p>
-            <ul class="space-y-1.5 text-xs text-slate-700">
+            <ul class="space-y-1.5 text-xs text-[#292524]">
               <li>1. Cada anfitrión cuidará 24 horas a nuestro Niño Dios.</li>
               <li>2. Acompañamiento tradicional en peregrinación entre las 10 casas seleccionadas (en dos equipos para pedir posada).</li>
               <li>3. En la medida de lo posible, ofrecer café con pan o ponche con buñuelos a los acompañantes.</li>
@@ -450,7 +457,7 @@
           </div>
         </div>
 
-        <button onclick="cerrarModalConHistorial('modalPrograma')" class="w-full py-3 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold">← Regresar a Inicio</button>
+        <button onclick="cerrarModalConHistorial('modalPrograma')" class="w-full py-3 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold">← Regresar a Inicio</button>
       </div>
     </div>
   </div>
@@ -458,45 +465,45 @@
   <!-- ========================================================= -->
   <!-- MODAL 5: PANEL DE ADMINISTRADOR / VIGILANTE COMPLETO -->
   <!-- ========================================================= -->
-  <div id="modalAdmin" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+  <div id="modalAdmin" class="fixed inset-0 z-50 hidden bg-stone-950/80 backdrop-blur-sm overflow-y-auto">
     <div class="min-h-full flex items-start justify-center p-3 sm:p-4 py-6">
-      <div class="bg-white border border-slate-200 rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl space-y-5">
-        <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-100 pb-4">
+      <div class="modal-warm rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl space-y-5">
+        <div class="flex flex-wrap justify-between items-center gap-3 border-b border-[#dcd2c0] pb-4">
           <div>
-            <span class="text-[11px] uppercase tracking-wider text-red-700 font-extrabold">Panel de Control y Auditoría (Sincronizado en la Nube)</span>
-            <h3 class="font-editorial text-2xl font-bold text-slate-900">Administración y Transparencia</h3>
+            <span class="text-[11px] uppercase tracking-wider text-[#881337] font-extrabold">Panel de Control y Auditoría (Sincronizado en la Nube)</span>
+            <h3 class="font-editorial text-2xl font-bold text-[#1c1917]">Administración y Transparencia</h3>
           </div>
           <div class="flex gap-2">
-            <button onclick="cargarDesdeSupabase(true)" class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold">🔄 Sincronizar</button>
-            <button onclick="cerrarModalConHistorial('modalAdmin')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs text-slate-800 font-bold">← Salir ✕</button>
+            <button onclick="cargarDesdeSupabase(true)" class="px-3.5 py-2 rounded-xl bg-[#e0ece2] border border-[#b4d1ba] text-xs text-[#14532d] font-bold">🔄 Sincronizar</button>
+            <button onclick="cerrarModalConHistorial('modalAdmin')" class="px-3.5 py-2 rounded-xl bg-[#e5dccb] hover:bg-[#d8ceba] text-xs text-[#292524] font-bold">← Salir ✕</button>
           </div>
         </div>
 
         <!-- Sub-navegación Admin -->
         <div class="flex flex-wrap gap-2 text-xs">
-          <button onclick="cambiarAdminTab('pendientes')" id="atab-pendientes" class="px-3.5 py-2 rounded-xl bg-red-700 text-white font-bold">
+          <button onclick="cambiarAdminTab('pendientes')" id="atab-pendientes" class="px-3.5 py-2 rounded-xl bg-[#881337] text-[#faf6ee] font-bold">
             ⏳ Pendientes WhatsApp (<span id="countPendientesAdmin">0</span>)
           </button>
-          <button onclick="cambiarAdminTab('fisico')" id="atab-fisico" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold">
+          <button onclick="cambiarAdminTab('fisico')" id="atab-fisico" class="px-3.5 py-2 rounded-xl bg-[#e5dccb] text-[#292524] font-semibold">
             🎟️ Registrar Boleto Físico
           </button>
-          <button onclick="cambiarAdminTab('gestionar')" id="atab-gestionar" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold">
+          <button onclick="cambiarAdminTab('gestionar')" id="atab-gestionar" class="px-3.5 py-2 rounded-xl bg-[#e5dccb] text-[#292524] font-semibold">
             ✏️ Editar / Eliminar Donativos (<span id="countActivosAdmin">0</span>)
           </button>
-          <button onclick="cambiarAdminTab('historial')" id="atab-historial" class="px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 font-semibold">
+          <button onclick="cambiarAdminTab('historial')" id="atab-historial" class="px-3.5 py-2 rounded-xl bg-[#efe4c8] text-[#78350f] border border-[#d97706]/50 font-semibold">
             📜 Historial Inborrable (<span id="countHistorialAdmin">0</span>)
           </button>
-          <button onclick="cambiarAdminTab('gastos')" id="atab-gastos" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold">
+          <button onclick="cambiarAdminTab('gastos')" id="atab-gastos" class="px-3.5 py-2 rounded-xl bg-[#e5dccb] text-[#292524] font-semibold">
             🧾 Registrar Gasto
           </button>
-          <button onclick="cambiarAdminTab('config')" id="atab-config" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold">
+          <button onclick="cambiarAdminTab('config')" id="atab-config" class="px-3.5 py-2 rounded-xl bg-[#e5dccb] text-[#292524] font-semibold">
             ⚙️ Cuenta / 2 WhatsApps / Meta
           </button>
         </div>
 
         <!-- ADMIN TAB 1: PENDIENTES POR VALIDAR -->
         <div id="avista-pendientes" class="space-y-3">
-          <p class="text-xs text-slate-600">
+          <p class="text-xs text-[#57534e]">
             Aquí aparecen en tiempo real las solicitudes que envían los vecinos desde sus celulares. Verifica el depósito antes de activarlo.
           </p>
           <div id="listaPendientesAdmin" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
@@ -505,32 +512,32 @@
         <!-- ADMIN TAB 2: REGISTRAR DONATIVO FÍSICO (EN MANO) -->
         <div id="avista-fisico" class="hidden space-y-3">
           <div id="avisoPruebaDia1Fisico" class="p-3.5 rounded-xl border text-xs"></div>
-          <form onsubmit="agregarDonativoFisico(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <form onsubmit="agregarDonativoFisico(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-[#ece5d5] p-4 rounded-2xl border border-[#d6cbb8]">
             <div>
-              <label class="block text-xs text-slate-700 font-semibold mb-1">Folio del Boleto Físico *</label>
-              <input type="text" id="fisFolio" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-red-700 font-mono font-bold">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Folio del Boleto Físico *</label>
+              <input type="text" id="fisFolio" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#881337] font-mono font-bold">
             </div>
             <div>
-              <label class="block text-xs text-slate-700 font-semibold mb-1">Monto Recibido en Efectivo ($ MXN) *</label>
-              <input type="number" id="fisMonto" value="50" min="1" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Monto Recibido en Efectivo ($ MXN) *</label>
+              <input type="number" id="fisMonto" value="50" min="1" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div>
-              <label class="block text-xs text-slate-700 font-semibold mb-1">Nombre del Vecino / Donante *</label>
-              <input type="text" id="fisNombre" required placeholder="Ej. Sra. Rosa María Méndez" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Nombre del Vecino / Donante *</label>
+              <input type="text" id="fisNombre" required placeholder="Ej. Sra. Rosa María Méndez" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div>
-              <label class="block text-xs text-slate-700 font-semibold mb-1">WhatsApp del Vecino (Opcional, privado)</label>
-              <input type="tel" id="fisTelefono" placeholder="2281234567" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">WhatsApp del Vecino (Opcional, privado)</label>
+              <input type="tel" id="fisTelefono" placeholder="2281234567" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs text-slate-700 font-semibold mb-1">Nota o Lugar de entrega</label>
-              <input type="text" id="fisMensaje" value="Donativo físico con recibo foliado" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Nota o Lugar de entrega</label>
+              <input type="text" id="fisMensaje" value="Donativo físico con recibo foliado" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div class="sm:col-span-2 flex items-center justify-between pt-2">
-              <label class="flex items-center gap-2 text-xs text-slate-700">
-                <input type="checkbox" id="fisAnonimo" class="accent-red-700"> Mostrar como Anónimo en el muro público
+              <label class="flex items-center gap-2 text-xs text-[#292524]">
+                <input type="checkbox" id="fisAnonimo" class="accent-[#881337]"> Mostrar como Anónimo en el muro público
               </label>
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold text-xs">
                 + Activar Donativo Físico y Ver Boleto
               </button>
             </div>
@@ -539,7 +546,7 @@
 
         <!-- ADMIN TAB 3: EDITAR O ELIMINAR DONATIVOS YA ACTIVOS -->
         <div id="avista-gestionar" class="hidden space-y-3">
-          <p class="text-xs text-slate-600">
+          <p class="text-xs text-[#57534e]">
             Cualquier modificación o eliminación queda guardada permanentemente en la nube dentro del <strong>Historial Inborrable</strong>.
           </p>
           <div id="listaGestionarAdmin" class="space-y-2 max-h-96 overflow-y-auto"></div>
@@ -547,20 +554,20 @@
 
         <!-- ADMIN TAB 4: HISTORIAL INBORRABLE DE AUDITORÍA E IMPRESIÓN -->
         <div id="avista-historial" class="hidden space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50 border border-amber-300 p-3.5 rounded-2xl">
-            <div class="text-xs text-slate-800">
-              <strong class="text-amber-900 block text-sm">🔒 Registro Permanente de Transparencia (Solo Lectura)</strong>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#efe4c8] border border-[#d97706] p-3.5 rounded-2xl">
+            <div class="text-xs text-[#292524]">
+              <strong class="text-[#78350f] block text-sm">🔒 Registro Permanente de Transparencia (Solo Lectura)</strong>
               Muestra detalladamente <strong>quién donó, cuándo se admitió y a qué hora fue editado o borrado</strong>. Las pruebas solo tienen validez el <strong>Primer Día de Arranque (<span id="fechaArranqueTexto"></span>)</strong>.
             </div>
-            <button type="button" onclick="imprimirHistorialAuditoria()" class="shrink-0 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+            <button type="button" onclick="imprimirHistorialAuditoria()" class="shrink-0 px-4 py-2.5 rounded-xl bg-[#292524] hover:bg-[#1c1917] text-[#faf6ee] font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
               <span>🖨️ Imprimir / Guardar PDF</span>
             </button>
           </div>
 
-          <div id="areaImpresionAuditoria" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 max-h-[30rem] overflow-y-auto">
-            <div class="border-b border-slate-200 pb-2">
-              <h4 class="font-bold text-slate-900 print-dark-text text-sm">AUDITORÍA OFICIAL DE MOVIMIENTOS — PRIMER NACIMIENTO BARRIO EL DIQUE (2026)</h4>
-              <p id="resumenImpresionCabecera" class="text-[11px] text-slate-600 print-dark-text mt-0.5"></p>
+          <div id="areaImpresionAuditoria" class="bg-[#ece5d5] border border-[#d6cbb8] rounded-2xl p-4 space-y-3 max-h-[30rem] overflow-y-auto">
+            <div class="border-b border-[#cfc3ae] pb-2">
+              <h4 class="font-bold text-[#1c1917] print-dark-text text-sm">AUDITORÍA OFICIAL DE MOVIMIENTOS — PRIMER NACIMIENTO BARRIO EL DIQUE (2026)</h4>
+              <p id="resumenImpresionCabecera" class="text-[11px] text-[#57534e] print-dark-text mt-0.5"></p>
             </div>
             <div id="listaHistorialInborrableAdmin" class="space-y-2.5 text-xs"></div>
           </div>
@@ -568,17 +575,17 @@
 
         <!-- ADMIN TAB 5: REGISTRAR GASTOS -->
         <div id="avista-gastos" class="hidden space-y-4">
-          <form onsubmit="agregarGasto(event)" class="grid sm:grid-cols-3 gap-3 text-sm bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <form onsubmit="agregarGasto(event)" class="grid sm:grid-cols-3 gap-3 text-sm bg-[#ece5d5] p-4 rounded-2xl border border-[#d6cbb8]">
             <div class="sm:col-span-2">
-              <label class="block text-xs text-slate-700 font-semibold mb-1">Concepto del Gasto (ej. 20 series LED cálidas) *</label>
-              <input type="text" id="gasConcepto" required placeholder="Descripción clara para los vecinos" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Concepto del Gasto (ej. 20 series LED cálidas) *</label>
+              <input type="text" id="gasConcepto" required placeholder="Descripción clara para los vecinos" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div>
-              <label class="block text-xs text-slate-700 font-semibold mb-1">Monto Gastado ($ MXN) *</label>
-              <input type="number" id="gasMonto" min="1" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Monto Gastado ($ MXN) *</label>
+              <input type="number" id="gasMonto" min="1" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div class="sm:col-span-3 flex justify-end">
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs">
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold text-xs">
                 Registrar Gasto en Transparencia
               </button>
             </div>
@@ -588,45 +595,45 @@
 
         <!-- ADMIN TAB 6: CONFIGURACIÓN -->
         <div id="avista-config" class="hidden space-y-4">
-          <form onsubmit="guardarConfig(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <form onsubmit="guardarConfig(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-[#ece5d5] p-4 rounded-2xl border border-[#d6cbb8]">
             <div>
-              <label class="block text-xs text-red-800 font-bold mb-1">📱 WhatsApp 1: Administrador (Quien activa pagos) *</label>
-              <input type="text" id="cfgWhatsapp" required placeholder="2281234567" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#881337] font-bold mb-1">📱 WhatsApp 1: Administrador (Quien activa pagos) *</label>
+              <input type="text" id="cfgWhatsapp" required placeholder="2281234567" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div>
-              <label class="block text-xs text-slate-700 font-bold mb-1">🛡️ WhatsApp 2: Vigilante / Testigo (Recibe avisos) *</label>
-              <input type="text" id="cfgWhatsappTestigo" placeholder="2287654321" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-bold mb-1">🛡️ WhatsApp 2: Vigilante / Testigo (Recibe avisos) *</label>
+              <input type="text" id="cfgWhatsappTestigo" placeholder="2287654321" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div>
-              <label class="block text-xs text-slate-700 font-semibold mb-1">Banco Receptor *</label>
-              <input type="text" id="cfgBanco" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Banco Receptor *</label>
+              <input type="text" id="cfgBanco" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div>
-              <label class="block text-xs text-slate-700 font-semibold mb-1">Nombre de la Persona / Titular que recibe *</label>
-              <input type="text" id="cfgTitular" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Nombre de la Persona / Titular que recibe *</label>
+              <input type="text" id="cfgTitular" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs text-slate-700 font-semibold mb-1">CLABE Interbancaria o Número de Tarjeta *</label>
-              <input type="text" id="cfgCuenta" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-red-800 font-mono font-bold">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">CLABE Interbancaria o Número de Tarjeta *</label>
+              <input type="text" id="cfgCuenta" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#881337] font-mono font-bold">
             </div>
             <div>
-              <label class="block text-xs text-slate-700 font-semibold mb-1">Meta de Recaudación ($ MXN) *</label>
-              <input type="number" id="cfgMeta" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Meta de Recaudación ($ MXN) *</label>
+              <input type="number" id="cfgMeta" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div>
-              <label class="block text-xs text-slate-700 font-semibold mb-1">PIN de Acceso Panel (Admin y Vigilante) *</label>
-              <input type="text" id="cfgPin" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">PIN de Acceso Panel (Admin y Vigilante) *</label>
+              <input type="text" id="cfgPin" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917] font-mono">
             </div>
             <div class="sm:col-span-2 flex justify-end pt-1">
-              <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs">
+              <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold text-xs">
                 💾 Guardar en la Nube para Todos los Celulares
               </button>
             </div>
           </form>
 
-          <div class="flex flex-wrap gap-2 justify-between items-center bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-xs">
-            <span class="text-slate-600 font-medium">Exportar corte de caja para grupos de WhatsApp / Facebook:</span>
-            <button onclick="copiarCorteRedes()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 font-bold hover:bg-slate-100">
+          <div class="flex flex-wrap gap-2 justify-between items-center bg-[#ece5d5] p-3.5 rounded-2xl border border-[#d6cbb8] text-xs">
+            <span class="text-[#44403c] font-medium">Exportar corte de caja para grupos de WhatsApp / Facebook:</span>
+            <button onclick="copiarCorteRedes()" class="px-3.5 py-2 rounded-xl bg-[#f6f1e6] border border-[#cbbda4] text-[#292524] font-bold hover:bg-white">
               📋 Copiar Reporte para Redes Sociales
             </button>
           </div>
@@ -636,34 +643,34 @@
   </div>
 
   <!-- MODAL 6: EDITAR DONATIVO -->
-  <div id="modalEditarItem" class="fixed inset-0 z-50 hidden bg-slate-950/70 overflow-y-auto">
+  <div id="modalEditarItem" class="fixed inset-0 z-50 hidden bg-stone-950/75 overflow-y-auto">
     <div class="min-h-full flex items-start sm:items-center justify-center p-4 py-6">
-      <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 space-y-3.5 text-sm shadow-2xl">
-        <h4 id="tituloModalEditar" class="font-bold text-slate-900 text-base">✏️ Corregir Registro de Donativo</h4>
+      <div class="modal-warm rounded-3xl max-w-md w-full p-6 space-y-3.5 text-sm shadow-2xl">
+        <h4 id="tituloModalEditar" class="font-bold text-[#1c1917] text-base">✏️ Corregir Registro de Donativo</h4>
         <form onsubmit="guardarEdicionItem(event)" class="space-y-3">
           <input type="hidden" id="editId">
           <div>
-            <label class="block text-xs text-slate-700 font-semibold mb-1">Folio</label>
-            <input type="text" id="editFolio" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-red-700 font-mono font-bold">
+            <label class="block text-xs text-[#292524] font-semibold mb-1">Folio</label>
+            <input type="text" id="editFolio" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#881337] font-mono font-bold">
           </div>
           <div>
-            <label class="block text-xs text-slate-700 font-semibold mb-1">Nombre del Donante</label>
-            <input type="text" id="editNombre" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+            <label class="block text-xs text-[#292524] font-semibold mb-1">Nombre del Donante</label>
+            <input type="text" id="editNombre" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
           </div>
           <div>
-            <label class="block text-xs text-slate-700 font-semibold mb-1">Monto Real Depositado ($ MXN)</label>
-            <input type="number" id="editMonto" min="1" step="1" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold">
+            <label class="block text-xs text-[#292524] font-semibold mb-1">Monto Real Depositado ($ MXN)</label>
+            <input type="number" id="editMonto" min="1" step="1" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917] font-bold">
           </div>
           <div>
-            <label class="block text-xs text-slate-700 font-semibold mb-1">Motivo del ajuste / Mensaje</label>
-            <input type="text" id="editMensaje" placeholder="Ej. Se ajustó de $1,000 a $500 según comprobante" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900">
+            <label class="block text-xs text-[#292524] font-semibold mb-1">Motivo del ajuste / Mensaje</label>
+            <input type="text" id="editMensaje" placeholder="Ej. Se ajustó de $1,000 a $500 según comprobante" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
           </div>
-          <label class="flex items-center gap-2 text-xs text-slate-700">
-            <input type="checkbox" id="editAnonimo" class="accent-red-700"> Ocultar nombre públicamente (Anónimo)
+          <label class="flex items-center gap-2 text-xs text-[#292524]">
+            <input type="checkbox" id="editAnonimo" class="accent-[#881337]"> Ocultar nombre públicamente (Anónimo)
           </label>
           <div class="flex gap-2 pt-2">
-            <button type="button" onclick="cerrarModalConHistorial('modalEditarItem')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold">Cancelar</button>
-            <button type="submit" id="btnGuardarEdicion" class="flex-1 py-2.5 rounded-xl bg-red-700 text-white font-bold">Guardar Cambios</button>
+            <button type="button" onclick="cerrarModalConHistorial('modalEditarItem')" class="flex-1 py-2.5 rounded-xl bg-[#e5dccb] text-[#292524] font-semibold">Cancelar</button>
+            <button type="submit" id="btnGuardarEdicion" class="flex-1 py-2.5 rounded-xl bg-[#881337] text-[#faf6ee] font-bold">Guardar Cambios</button>
           </div>
         </form>
       </div>
@@ -671,23 +678,23 @@
   </div>
 
   <!-- MODAL 7: ALERTA DE MODIFICACIÓN A AMBOS WHATSAPP -->
-  <div id="modalAlertaCambio" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs overflow-y-auto">
+  <div id="modalAlertaCambio" class="fixed inset-0 z-50 hidden bg-stone-950/80 backdrop-blur-xs overflow-y-auto">
     <div class="min-h-full flex items-start sm:items-center justify-center p-4 py-6">
-      <div class="bg-white border-2 border-red-600 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-sm">
-        <div class="flex items-center gap-2.5 text-red-700">
+      <div class="modal-warm border-2 border-[#881337] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-sm">
+        <div class="flex items-center gap-2.5 text-[#881337]">
           <span class="text-2xl">🔔</span>
           <h4 class="font-bold text-base">Notificar Cambio al Comité (Doble WhatsApp)</h4>
         </div>
-        <p id="resumenAlertaCambio" class="text-xs text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 leading-relaxed whitespace-pre-line"></p>
+        <p id="resumenAlertaCambio" class="text-xs text-[#292524] bg-[#ece5d5] p-3.5 rounded-2xl border border-[#d6cbb8] leading-relaxed whitespace-pre-line"></p>
         <div class="space-y-2.5">
-          <a id="btnAlertaWa1" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2">
+          <a id="btnAlertaWa1" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-bold text-xs flex items-center justify-center gap-2">
             <span>📱 1. Enviar aviso al WhatsApp del Administrador</span>
           </a>
-          <a id="btnAlertaWa2" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs flex items-center justify-center gap-2">
+          <a id="btnAlertaWa2" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold text-xs flex items-center justify-center gap-2">
             <span>🛡️ 2. Enviar aviso al WhatsApp del Vigilante</span>
           </a>
         </div>
-        <button onclick="cerrarModalConHistorial('modalAlertaCambio')" class="w-full py-2 text-xs text-slate-500 hover:text-slate-900 font-semibold">
+        <button onclick="cerrarModalConHistorial('modalAlertaCambio')" class="w-full py-2 text-xs text-[#57534e] hover:text-[#1c1917] font-semibold">
           Listo, cerrar aviso
         </button>
       </div>
@@ -754,13 +761,13 @@
       const el = document.getElementById('estadoNubeTexto');
       if (!el) return;
       if (estado === 'ok') {
-        el.className = 'text-[11px] font-bold text-emerald-700';
+        el.className = 'text-[11px] font-bold text-[#15803d]';
         el.textContent = mensaje || '🟢 Conectado en tiempo real (Supabase)';
       } else if (estado === 'sync') {
-        el.className = 'text-[11px] font-bold text-amber-700';
+        el.className = 'text-[11px] font-bold text-[#92400e]';
         el.textContent = mensaje || '⏳ Guardando en la nube...';
       } else {
-        el.className = 'text-[11px] font-bold text-red-700';
+        el.className = 'text-[11px] font-bold text-[#991b1b]';
         el.textContent = mensaje || '⚠️ Error de conexión con Supabase';
       }
     }
@@ -776,7 +783,7 @@
         });
 
         if (!res.ok) {
-          actualizarIndicadorNube('err', '⚠️ Falta crear la tabla dique_estado en Supabase');
+          actualizarIndicadorNube('err', '⚠️ Falta otorgar permisos GRANT a la tabla en Supabase');
           return;
         }
 
@@ -979,10 +986,10 @@
       canvas.height = 480;
       const ctx = canvas.getContext('2d');
 
-      ctx.fillStyle = '#fdfcf8';
+      ctx.fillStyle = '#f8f4ea';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = '#991b1b';
+      ctx.strokeStyle = '#881337';
       ctx.lineWidth = 8;
       ctx.strokeRect(20, 20, 860, 440);
       ctx.lineWidth = 2.5;
@@ -990,7 +997,7 @@
 
       ctx.save();
       ctx.setLineDash([8, 8]);
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = '#a8a29e';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(270, 32);
@@ -999,49 +1006,49 @@
       ctx.restore();
 
       // Talón izquierdo
-      ctx.fillStyle = '#b91c1c';
+      ctx.fillStyle = '#991b1b';
       ctx.font = 'bold 24px monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`FOLIO: ${folio}`, 150, 85);
 
       if (esPendiente && pinUsuario) {
-        ctx.fillStyle = '#b45309';
+        ctx.fillStyle = '#92400e';
         ctx.font = 'bold 16px monospace';
         ctx.fillText(`PIN: ${pinUsuario}`, 150, 112);
       }
 
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = '#1c1917';
       ctx.font = 'bold 24px Georgia, serif';
       ctx.fillText('Barrio del Dique', 150, 155);
 
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#57534e';
       ctx.font = 'bold 18px sans-serif';
       ctx.fillText('Cooperación:', 150, 205);
-      ctx.fillStyle = '#b91c1c';
+      ctx.fillStyle = '#991b1b';
       ctx.font = 'bold 24px sans-serif';
       ctx.fillText(`${formatoMoneda(monto)}`, 150, 238);
 
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#57534e';
       ctx.font = '15px sans-serif';
       ctx.fillText('Donante:', 150, 295);
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#1c1917';
       ctx.font = 'bold 16px sans-serif';
       const nombreCorto = nombre.length > 22 ? nombre.slice(0, 20) + '...' : nombre;
       ctx.fillText(nombreCorto, 150, 320);
 
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#57534e';
       ctx.font = '14px sans-serif';
       ctx.fillText(`Fecha: ${fecha}`, 150, 375);
       ctx.fillText('Xalapa, Ver. 2026', 150, 405);
 
       // Cuerpo derecho
-      ctx.fillStyle = '#b91c1c';
+      ctx.fillStyle = '#991b1b';
       ctx.font = 'bold 26px monospace';
       ctx.textAlign = 'right';
       ctx.fillText(`FOLIO: ${folio}`, 840, 82);
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = esPendiente ? '#d97706' : '#15803d';
+      ctx.fillStyle = esPendiente ? '#b45309' : '#15803d';
       ctx.fillRect(300, 56, 355, 34);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 13px sans-serif';
@@ -1051,7 +1058,7 @@
         78
       );
 
-      ctx.strokeStyle = '#991b1b';
+      ctx.strokeStyle = '#881337';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(490, 155);
@@ -1059,22 +1066,22 @@
       ctx.lineTo(650, 155);
       ctx.stroke();
 
-      ctx.fillStyle = '#d97706';
+      ctx.fillStyle = '#b45309';
       ctx.beginPath();
       ctx.arc(570, 96, 9, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = '#292524';
       ctx.font = '19px Georgia, serif';
       ctx.textAlign = 'center';
       ctx.fillText('Gracias por tu cooperación, con tu apoyo nuestro', 570, 195);
       ctx.fillText('barrio del Dique tendrá su primer nacimiento iluminado.', 570, 222);
 
-      ctx.fillStyle = '#991b1b';
+      ctx.fillStyle = '#881337';
       ctx.font = 'bold 25px sans-serif';
       ctx.fillText(`Cooperación: ${formatoMoneda(monto)} pesos`, 570, 268);
 
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#57534e';
       ctx.font = 'italic 16px Georgia, serif';
       ctx.fillText(
         esPendiente
@@ -1085,17 +1092,17 @@
       );
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#1c1917';
       ctx.font = 'bold 18px sans-serif';
       ctx.fillText(`Nombre: ${nombre}`, 310, 365);
-      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeStyle = '#a8a29e';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(395, 372);
       ctx.lineTo(835, 372);
       ctx.stroke();
 
-      ctx.fillStyle = '#991b1b';
+      ctx.fillStyle = '#881337';
       ctx.font = 'bold 15px sans-serif';
       ctx.fillText(
         esPendiente && pinUsuario
@@ -1157,10 +1164,10 @@
       const esHoyPrimerDia = obtenerFechaSoloDia() === appData.fechaPrimerDiaUso;
       const avisoFisico = document.getElementById('avisoPruebaDia1Fisico');
       if (esHoyPrimerDia) {
-        avisoFisico.className = 'p-3.5 rounded-xl border bg-red-50 border-red-300 text-red-900 text-xs';
-        avisoFisico.innerHTML = `<strong class="text-red-800">🚨 MODO ARRANQUE (SOLO HOY ${appData.fechaPrimerDiaUso}):</strong> Si vas a registrar un donativo físico de prueba, escribe la palabra <strong>"PRUEBA"</strong> en el nombre o nota para que quede encabezado en el Historial Inborrable. A partir de mañana esta opción se bloquea automáticamente.`;
+        avisoFisico.className = 'p-3.5 rounded-xl border bg-[#f3dede] border-[#c88a8a] text-[#7f1d1d] text-xs';
+        avisoFisico.innerHTML = `<strong>🚨 MODO ARRANQUE (SOLO HOY ${appData.fechaPrimerDiaUso}):</strong> Si vas a registrar un donativo físico de prueba, escribe la palabra <strong>"PRUEBA"</strong> en el nombre o nota para que quede encabezado en el Historial Inborrable. A partir de mañana esta opción se bloquea automáticamente.`;
       } else {
-        avisoFisico.className = 'p-3.5 rounded-xl border bg-slate-100 border-slate-200 text-slate-700 text-xs';
+        avisoFisico.className = 'p-3.5 rounded-xl border bg-[#ece5d5] border-[#d6cbb8] text-[#44403c] text-xs';
         avisoFisico.innerHTML = `🔒 <strong>Periodo de pruebas cerrado:</strong> El día de arranque fue el ${appData.fechaPrimerDiaUso}. Todo donativo físico registrado o borrado a partir de ahora cuenta como movimiento real en auditoría.`;
       }
 
@@ -1175,29 +1182,29 @@
 
       const contPublico = document.getElementById('listaDonantesPublica');
       if (filtrados.length === 0) {
-        contPublico.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500 bg-white rounded-2xl border border-slate-200/80">Aún no hay donativos verificados registrados. ¡Sé el primero en apoyar!</div>`;
+        contPublico.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-[#57534e] card-warm rounded-2xl">Aún no hay donativos verificados registrados. ¡Sé el primero en apoyar!</div>`;
       } else {
         contPublico.innerHTML = filtrados.map(d => {
           const nombrePublico = d.anonimo ? 'Vecino Anónimo del Dique' : escaparHTML(d.nombre);
           const esFisico = d.tipo === 'FISICO';
           return `
-            <div class="card-elevated rounded-2xl p-5 flex flex-col justify-between gap-3 hover:border-red-200 transition">
+            <div class="card-warm rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
               <div class="flex justify-between items-start gap-2">
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200">Folio #${escaparHTML(d.folio)}</span>
-                    <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${esFisico ? 'bg-amber-100 text-amber-900' : 'bg-red-50 text-red-800'}">
+                    <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-[#ece5d5] text-[#292524] border border-[#d6cbb8]">Folio #${escaparHTML(d.folio)}</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${esFisico ? 'bg-[#efe4c8] text-[#78350f]' : 'bg-[#f2dede] text-[#7f1d1d]'}">
                       ${esFisico ? '🎟️ Donativo Físico' : '💳 Transferencia SPEI'}
                     </span>
                   </div>
-                  <h4 class="font-bold text-slate-900 text-base mt-2">${nombrePublico}</h4>
+                  <h4 class="font-bold text-[#1c1917] text-base mt-2">${nombrePublico}</h4>
                 </div>
-                <span class="text-xl font-extrabold text-red-700">${formatoMoneda(d.monto)}</span>
+                <span class="text-xl font-extrabold text-[#881337]">${formatoMoneda(d.monto)}</span>
               </div>
-              <p class="text-xs text-slate-600 italic">"${escaparHTML(d.mensaje || 'Apoyo para el Primer Nacimiento del Dique')}"</p>
-              <div class="flex justify-between items-center pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+              <p class="text-xs text-[#44403c] italic">"${escaparHTML(d.mensaje || 'Apoyo para el Primer Nacimiento del Dique')}"</p>
+              <div class="flex justify-between items-center pt-3 border-t border-[#dcd2c0] text-[11px] text-[#57534e]">
                 <span>Admitido: ${escaparHTML(d.fechaHoraAdmitido || d.fecha)}</span>
-                <button onclick="verBoleto('${d.id}')" class="text-red-700 hover:text-red-900 font-bold cursor-pointer">Ver / Descargar Boleto →</button>
+                <button onclick="verBoleto('${d.id}')" class="text-[#881337] hover:underline font-bold cursor-pointer">Ver / Descargar Boleto →</button>
               </div>
             </div>
           `;
@@ -1206,31 +1213,31 @@
 
       // Gastos y Bitácora Pública
       document.getElementById('listaGastosPublica').innerHTML = appData.gastos.length === 0
-        ? '<p class="text-xs text-slate-500">Aún no se registran gastos.</p>'
+        ? '<p class="text-xs text-[#57534e]">Aún no se registran gastos.</p>'
         : appData.gastos.map(g => `
-          <div class="flex justify-between items-center bg-slate-50 px-4 py-3 rounded-xl border border-slate-200/80">
+          <div class="flex justify-between items-center surface-inset px-4 py-3 rounded-xl">
             <div>
-              <p class="text-slate-900 font-semibold text-xs sm:text-sm">${escaparHTML(g.concepto)}</p>
-              <span class="text-[11px] text-slate-500">${escaparHTML(g.fecha)}</span>
+              <p class="text-[#1c1917] font-semibold text-xs sm:text-sm">${escaparHTML(g.concepto)}</p>
+              <span class="text-[11px] text-[#57534e]">${escaparHTML(g.fecha)}</span>
             </div>
-            <span class="font-extrabold text-red-700 text-sm">-${formatoMoneda(g.monto)}</span>
+            <span class="font-extrabold text-[#991b1b] text-sm">-${formatoMoneda(g.monto)}</span>
           </div>
         `).join('');
 
       document.getElementById('listaBitacoraPublica').innerHTML = appData.historialInborrable.map(h => {
         const esEliminado = h.tipoEvento === 'ELIMINADO';
         return `
-          <div class="bg-slate-50 px-3.5 py-3 rounded-xl border border-slate-200/80 border-l-4 ${h.esPruebaValida ? 'border-l-amber-500' : (esEliminado ? 'border-l-red-600' : 'border-l-emerald-600')} space-y-1">
-            ${h.esPruebaValida ? `<div class="text-[10px] font-extrabold uppercase tracking-wider text-red-800 bg-red-100 px-2 py-0.5 rounded inline-block">🧪 PRUEBA DEL PRIMER DÍA (ANTES DE ARRANCAR)</div>` : ''}
-            ${h.intentoPruebaFueraDeTiempo ? `<div class="text-[10px] font-extrabold uppercase tracking-wider text-white bg-red-700 px-2 py-0.5 rounded inline-block">⚠️ NO ES PRUEBA VÁLIDA (FUERA DEL PRIMER DÍA)</div>` : ''}
+          <div class="surface-inset px-3.5 py-3 rounded-xl border-l-4 ${h.esPruebaValida ? 'border-l-[#d97706]' : (esEliminado ? 'border-l-[#991b1b]' : 'border-l-[#15803d]')} space-y-1">
+            ${h.esPruebaValida ? `<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#7f1d1d] bg-[#f3dede] px-2 py-0.5 rounded inline-block">🧪 PRUEBA DEL PRIMER DÍA (ANTES DE ARRANCAR)</div>` : ''}
+            ${h.intentoPruebaFueraDeTiempo ? `<div class="text-[10px] font-extrabold uppercase tracking-wider text-white bg-[#991b1b] px-2 py-0.5 rounded inline-block">⚠️ NO ES PRUEBA VÁLIDA (FUERA DEL PRIMER DÍA)</div>` : ''}
             <div class="flex justify-between text-[10px] font-mono">
-              <span class="${esEliminado ? 'text-red-700 font-bold' : 'text-slate-700 font-bold'}">[${escaparHTML(h.tipoEvento)}]</span>
-              <span class="text-slate-500">${escaparHTML(h.fechaHoraEvento)}</span>
+              <span class="${esEliminado ? 'text-[#991b1b] font-bold' : 'text-[#292524] font-bold'}">[${escaparHTML(h.tipoEvento)}]</span>
+              <span class="text-[#57534e]">${escaparHTML(h.fechaHoraEvento)}</span>
             </div>
-            <p class="text-slate-900 font-semibold">Donador: ${escaparHTML(h.donanteNombre)} (${escaparHTML(h.folioRef)}) — ${formatoMoneda(h.montoRef)}</p>
-            ${h.fechaHoraAdmitido ? `<p class="text-[11px] text-emerald-800">✅ Admitido: ${escaparHTML(h.fechaHoraAdmitido)}</p>` : ''}
-            ${h.fechaHoraBorrado ? `<p class="text-[11px] text-red-700 font-bold">🗑️ Borrado: ${escaparHTML(h.fechaHoraBorrado)}</p>` : ''}
-            ${h.motivo ? `<p class="text-[11px] text-slate-600 italic">${escaparHTML(h.motivo)}</p>` : ''}
+            <p class="text-[#1c1917] font-semibold">Donador: ${escaparHTML(h.donanteNombre)} (${escaparHTML(h.folioRef)}) — ${formatoMoneda(h.montoRef)}</p>
+            ${h.fechaHoraAdmitido ? `<p class="text-[11px] text-[#14532d]">✅ Admitido: ${escaparHTML(h.fechaHoraAdmitido)}</p>` : ''}
+            ${h.fechaHoraBorrado ? `<p class="text-[11px] text-[#991b1b] font-bold">🗑️ Borrado: ${escaparHTML(h.fechaHoraBorrado)}</p>` : ''}
+            ${h.motivo ? `<p class="text-[11px] text-[#44403c] italic">${escaparHTML(h.motivo)}</p>` : ''}
           </div>
         `;
       }).join('');
@@ -1241,30 +1248,30 @@
     function renderizarPanelAdmin(pendientes, verificados, totalRecaudado, totalGastos, saldoDisponible) {
       const contPend = document.getElementById('listaPendientesAdmin');
       if (pendientes.length === 0) {
-        contPend.innerHTML = `<div class="text-center py-6 text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">No hay transferencias pendientes por verificar.</div>`;
+        contPend.innerHTML = `<div class="text-center py-6 text-xs text-[#57534e] surface-inset rounded-2xl">No hay transferencias pendientes por verificar.</div>`;
       } else {
         contPend.innerHTML = pendientes.map(p => {
           const telLimpio = limpiarTelefono(p.telefono);
           return `
-            <div class="bg-amber-50/60 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="bg-[#efe4c8] border border-[#d97706] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-200 text-amber-950">${escaparHTML(p.preFolio || 'PEND')}</span>
-                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-white border border-slate-200 text-slate-800">PIN: ${escaparHTML(p.pinUsuario || '----')}</span>
-                  <span class="text-xs text-slate-500">Solicitado: ${escaparHTML(p.fechaHoraSolicitud || p.fecha)}</span>
-                  ${p.telefono ? `<a href="https://api.whatsapp.com/send?phone=${telLimpio}" target="_blank" class="text-[11px] text-emerald-700 font-bold underline">📞 WhatsApp: ${escaparHTML(p.telefono)}</a>` : ''}
+                  <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-[#d97706] text-white">${escaparHTML(p.preFolio || 'PEND')}</span>
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-[#f7f3ea] border border-[#cfc3ae] text-[#1c1917]">PIN: ${escaparHTML(p.pinUsuario || '----')}</span>
+                  <span class="text-xs text-[#57534e]">Solicitado: ${escaparHTML(p.fechaHoraSolicitud || p.fecha)}</span>
+                  ${p.telefono ? `<a href="https://api.whatsapp.com/send?phone=${telLimpio}" target="_blank" class="text-[11px] text-[#15803d] font-bold underline">📞 WhatsApp: ${escaparHTML(p.telefono)}</a>` : ''}
                 </div>
-                <p class="text-sm font-bold text-slate-900">${escaparHTML(p.nombre)} — <span class="text-red-700">${formatoMoneda(p.monto)}</span></p>
-                <p class="text-xs text-slate-600">Mensaje: "${escaparHTML(p.mensaje || 'Sin mensaje')}" ${p.anonimo ? '(Pidió ser anónimo)' : ''}</p>
+                <p class="text-sm font-bold text-[#1c1917]">${escaparHTML(p.nombre)} — <span class="text-[#881337]">${formatoMoneda(p.monto)}</span></p>
+                <p class="text-xs text-[#44403c]">Mensaje: "${escaparHTML(p.mensaje || 'Sin mensaje')}" ${p.anonimo ? '(Pidió ser anónimo)' : ''}</p>
               </div>
               <div class="flex flex-wrap gap-2 shrink-0">
-                <button onclick="aprobarPendiente('${p.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+                <button onclick="aprobarPendiente('${p.id}')" class="px-3.5 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-bold text-xs">
                   ✅ Admitir y Activar
                 </button>
-                <button onclick="abrirEditarItem('${p.id}')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 font-semibold text-xs">
+                <button onclick="abrirEditarItem('${p.id}')" class="px-3.5 py-2 rounded-xl bg-[#f7f3ea] border border-[#cbbda4] text-[#1c1917] hover:bg-white font-semibold text-xs">
                   ✏️ Corregir / Admitir
                 </button>
-                <button onclick="eliminarDonativo('${p.id}', true)" class="px-3 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-800 font-semibold text-xs">
+                <button onclick="eliminarDonativo('${p.id}', true)" class="px-3 py-2 rounded-xl bg-[#f3dede] hover:bg-[#e8c6c6] text-[#7f1d1d] font-semibold text-xs">
                   🗑️ Borrar
                 </button>
               </div>
@@ -1275,19 +1282,19 @@
 
       const contGest = document.getElementById('listaGestionarAdmin');
       if (verificados.length === 0) {
-        contGest.innerHTML = `<div class="text-center py-6 text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">Aún no hay donativos activos registrados.</div>`;
+        contGest.innerHTML = `<div class="text-center py-6 text-xs text-[#57534e] surface-inset rounded-2xl">Aún no hay donativos activos registrados.</div>`;
       } else {
         contGest.innerHTML = verificados.map(v => `
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="surface-inset rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div>
-              <span class="font-mono font-bold text-red-700">#${escaparHTML(v.folio)}</span> •
-              <strong class="text-slate-900">${escaparHTML(v.nombre)}</strong> (${v.tipo}) —
-              <span class="text-emerald-700 font-bold">${formatoMoneda(v.monto)}</span>
-              <span class="block text-[11px] text-slate-500 mt-0.5">Admitido: ${escaparHTML(v.fechaHoraAdmitido || v.fecha)}</span>
+              <span class="font-mono font-bold text-[#881337]">#${escaparHTML(v.folio)}</span> •
+              <strong class="text-[#1c1917]">${escaparHTML(v.nombre)}</strong> (${v.tipo}) —
+              <span class="text-[#15803d] font-bold">${formatoMoneda(v.monto)}</span>
+              <span class="block text-[11px] text-[#57534e] mt-0.5">Admitido: ${escaparHTML(v.fechaHoraAdmitido || v.fecha)}</span>
             </div>
             <div class="flex gap-2">
-              <button onclick="abrirEditarItem('${v.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 font-semibold">✏️ Editar</button>
-              <button onclick="eliminarDonativo('${v.id}', false)" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-800 hover:bg-red-200 font-semibold">🗑️ Borrar</button>
+              <button onclick="abrirEditarItem('${v.id}')" class="px-3 py-1.5 rounded-lg bg-[#f7f3ea] border border-[#cbbda4] text-[#1c1917] hover:bg-white font-semibold">✏️ Editar</button>
+              <button onclick="eliminarDonativo('${v.id}', false)" class="px-3 py-1.5 rounded-lg bg-[#f3dede] text-[#7f1d1d] hover:bg-[#e8c6c6] font-semibold">🗑️ Borrar</button>
             </div>
           </div>
         `).join('');
@@ -1300,44 +1307,44 @@
         const esEliminado = h.tipoEvento === 'ELIMINADO';
         const esEditado = h.tipoEvento === 'EDITADO';
         return `
-          <div class="print-card p-3.5 rounded-xl border ${h.esPruebaValida ? 'bg-red-50 border-red-300' : (esEliminado ? 'bg-red-50/80 border-red-300' : (esEditado ? 'bg-amber-50/80 border-amber-300' : 'bg-white border-slate-200'))}">
+          <div class="print-card p-3.5 rounded-xl border ${h.esPruebaValida ? 'bg-[#f5e3e3] border-[#c88a8a]' : (esEliminado ? 'bg-[#f5e3e3] border-[#c88a8a]' : (esEditado ? 'bg-[#efe4c8] border-[#d97706]' : 'bg-[#f7f3ea] border-[#d6cbb8]'))}">
             
             ${h.esPruebaValida ? `
-              <div class="mb-2 px-2.5 py-1 rounded bg-red-700 text-white print-dark-text font-extrabold text-[11px] uppercase tracking-wider">
+              <div class="mb-2 px-2.5 py-1 rounded bg-[#881337] text-white print-dark-text font-extrabold text-[11px] uppercase tracking-wider">
                 🧪 REGISTRO DE PRUEBA (PRIMER DÍA DE ARRANQUE: ${escaparHTML(appData.fechaPrimerDiaUso)}) — NO ES DONATIVO REAL
               </div>
             ` : ''}
 
             ${h.intentoPruebaFueraDeTiempo ? `
-              <div class="mb-2 px-2.5 py-1 rounded bg-red-800 text-white print-dark-text font-extrabold text-[11px] uppercase tracking-wider">
+              <div class="mb-2 px-2.5 py-1 rounded bg-[#991b1b] text-white print-dark-text font-extrabold text-[11px] uppercase tracking-wider">
                 ⚠️ ADVERTENCIA DE AUDITORÍA: SE ESCRIBIÓ "PRUEBA", PERO YA PASÓ EL PRIMER DÍA (${escaparHTML(appData.fechaPrimerDiaUso)}). CUENTA COMO MOVIMIENTO REAL.
               </div>
             ` : ''}
 
-            <div class="flex flex-wrap justify-between items-center gap-2 pb-1.5 mb-2 border-b border-slate-200">
-              <span class="font-mono text-xs font-extrabold ${esEliminado ? 'text-red-700' : 'text-slate-900'} print-dark-text">
+            <div class="flex flex-wrap justify-between items-center gap-2 pb-1.5 mb-2 border-b border-[#d6cbb8]">
+              <span class="font-mono text-xs font-extrabold ${esEliminado ? 'text-[#991b1b]' : 'text-[#1c1917]'} print-dark-text">
                 [${escaparHTML(h.tipoEvento)}] • Folio/Ref: ${escaparHTML(h.folioRef)}
               </span>
-              <span class="font-mono text-[11px] text-slate-500 print-dark-text">
+              <span class="font-mono text-[11px] text-[#57534e] print-dark-text">
                 Registro del evento: ${escaparHTML(h.fechaHoraEvento)}
               </span>
             </div>
 
-            <div class="grid sm:grid-cols-2 gap-1.5 text-xs text-slate-800 print-dark-text">
-              <p><span class="text-slate-500">👤 Donador:</span> <strong>${escaparHTML(h.donanteNombre)}</strong></p>
-              <p><span class="text-slate-500">💰 Monto:</span> <strong>${formatoMoneda(h.montoRef)}</strong></p>
-              <p class="text-emerald-800 print-dark-text">
+            <div class="grid sm:grid-cols-2 gap-1.5 text-xs text-[#292524] print-dark-text">
+              <p><span class="text-[#57534e]">👤 Donador:</span> <strong>${escaparHTML(h.donanteNombre)}</strong></p>
+              <p><span class="text-[#57534e]">💰 Monto:</span> <strong>${formatoMoneda(h.montoRef)}</strong></p>
+              <p class="text-[#14532d] print-dark-text">
                 <span>✅ Hora en que se admitió:</span> <strong>${escaparHTML(h.fechaHoraAdmitido || 'No admitido (era solicitud pendiente)')}</strong>
               </p>
               ${h.fechaHoraBorrado ? `
-                <p class="text-red-700 print-dark-text">
+                <p class="text-[#991b1b] print-dark-text">
                   <span>🗑️ Hora en que fue borrado:</span> <strong>${escaparHTML(h.fechaHoraBorrado)}</strong>
                 </p>
               ` : ''}
             </div>
 
             ${h.motivo ? `
-              <p class="mt-2 pt-1.5 border-t border-slate-200 text-[11px] text-slate-600 print-dark-text">
+              <p class="mt-2 pt-1.5 border-t border-[#d6cbb8] text-[11px] text-[#44403c] print-dark-text">
                 <strong>Detalle / Motivo:</strong> ${escaparHTML(h.motivo)} ${h.telefonoRef ? `| Tel. Donante: ${escaparHTML(h.telefonoRef)}` : ''}
               </p>
             ` : ''}
@@ -1346,9 +1353,9 @@
       }).join('');
 
       document.getElementById('listaGastosAdmin').innerHTML = appData.gastos.map(g => `
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex justify-between items-center text-xs">
-          <span class="text-slate-800 font-medium">${escaparHTML(g.concepto)} — <strong class="text-red-700">${formatoMoneda(g.monto)}</strong></span>
-          <button onclick="eliminarGasto('${g.id}')" class="text-red-700 font-bold hover:underline">Eliminar</button>
+        <div class="surface-inset rounded-xl p-3 flex justify-between items-center text-xs">
+          <span class="text-[#1c1917] font-medium">${escaparHTML(g.concepto)} — <strong class="text-[#991b1b]">${formatoMoneda(g.monto)}</strong></span>
+          <button onclick="eliminarGasto('${g.id}')" class="text-[#991b1b] font-bold hover:underline">Eliminar</button>
         </div>
       `).join('');
     }
@@ -1528,10 +1535,10 @@
       const esVerificado = encontrado.estado === 'VERIFICADO';
       const estadoBox = document.getElementById('estadoFichaRecuperada');
       if (esVerificado) {
-        estadoBox.className = 'p-3.5 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-950';
-        estadoBox.innerHTML = `<strong>✅ ¡Tu donativo ya está ACTIVO y VERIFICADO!</strong><br>Folio Oficial asignado: <strong class="text-red-700">#${escaparHTML(encontrado.folio)}</strong> (Admitido: ${escaparHTML(encontrado.fechaHoraAdmitido || encontrado.fecha)}).`;
+        estadoBox.className = 'p-3.5 rounded-xl border bg-[#e0ece2] border-[#9ec5a6] text-[#14532d]';
+        estadoBox.innerHTML = `<strong>✅ ¡Tu donativo ya está ACTIVO y VERIFICADO!</strong><br>Folio Oficial asignado: <strong class="text-[#881337]">#${escaparHTML(encontrado.folio)}</strong> (Admitido: ${escaparHTML(encontrado.fechaHoraAdmitido || encontrado.fecha)}).`;
       } else {
-        estadoBox.className = 'p-3.5 rounded-xl border bg-amber-50 border-amber-300 text-amber-950';
+        estadoBox.className = 'p-3.5 rounded-xl border bg-[#efe4c8] border-[#d97706] text-[#78350f]';
         estadoBox.innerHTML = `<strong>⏳ En espera de tu captura de depósito:</strong><br>Toca el botón verde de abajo para abrir WhatsApp y <strong>adjuntar la imagen o foto de tu transferencia</strong> por <strong>${formatoMoneda(encontrado.monto)}</strong>:`;
       }
 
@@ -1958,11 +1965,11 @@
       document.getElementById('vista-muro').classList.toggle('hidden', tab !== 'muro');
       document.getElementById('vista-auditoria').classList.toggle('hidden', tab !== 'auditoria');
       document.getElementById('tab-muro').className = tab === 'muro'
-        ? 'pb-3 px-2 text-sm font-bold border-b-2 border-red-700 text-red-700 whitespace-nowrap transition'
-        : 'pb-3 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap transition';
+        ? 'pb-3 px-2 text-sm font-bold border-b-2 border-[#881337] text-[#881337] whitespace-nowrap transition'
+        : 'pb-3 px-2 text-sm font-semibold border-b-2 border-transparent text-[#57534e] hover:text-[#1c1917] whitespace-nowrap transition';
       document.getElementById('tab-auditoria').className = tab === 'auditoria'
-        ? 'pb-3 px-2 text-sm font-bold border-b-2 border-red-700 text-red-700 whitespace-nowrap transition'
-        : 'pb-3 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap transition';
+        ? 'pb-3 px-2 text-sm font-bold border-b-2 border-[#881337] text-[#881337] whitespace-nowrap transition'
+        : 'pb-3 px-2 text-sm font-semibold border-b-2 border-transparent text-[#57534e] hover:text-[#1c1917] whitespace-nowrap transition';
     }
 
     function cambiarAdminTab(tab) {
@@ -1970,11 +1977,11 @@
         document.getElementById('avista-' + t).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById('atab-' + t);
         if (t === tab) {
-          btn.className = 'px-3.5 py-2 rounded-xl bg-red-700 text-white font-bold';
+          btn.className = 'px-3.5 py-2 rounded-xl bg-[#881337] text-[#faf6ee] font-bold';
         } else {
           btn.className = t === 'historial'
-            ? 'px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 font-semibold'
-            : 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold';
+            ? 'px-3.5 py-2 rounded-xl bg-[#efe4c8] text-[#78350f] border border-[#d97706]/50 font-semibold'
+            : 'px-3.5 py-2 rounded-xl bg-[#e5dccb] text-[#292524] font-semibold';
         }
       });
     }
@@ -1983,8 +1990,8 @@
       filtroActual = f;
       ['TODOS', 'VIRTUAL', 'FISICO'].forEach(x => {
         document.getElementById('flt-' + x).className = x === f
-          ? 'px-3.5 py-2 rounded-xl bg-red-700 text-white font-bold shadow-xs'
-          : 'px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold';
+          ? 'px-3.5 py-2 rounded-xl bg-[#881337] text-[#faf6ee] font-bold'
+          : 'px-3.5 py-2 rounded-xl bg-[#f6f1e6] border border-[#cbbda4] text-[#44403c] hover:bg-[#ece5d5] font-semibold';
       });
       renderizarTodo();
     }
