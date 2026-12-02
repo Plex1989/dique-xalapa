@@ -126,7 +126,7 @@
         <div class="flex items-start gap-2.5 sm:border-l sm:border-[#dcd2c0] sm:pl-4">
           <span class="w-3 h-3 rounded-full bg-[#d97706] mt-1.5 shrink-0"></span>
           <div>
-            <span class="block text-[11px] font-semibold text-[#57534e]">Boletos Físicos</span>
+            <span class="block text-[11px] font-semibold text-[#57534e]">Comprobantes Físicos</span>
             <span id="totalFisico" class="text-lg sm:text-xl font-extrabold text-[#1c1917]">$0.00</span>
           </div>
         </div>
@@ -185,7 +185,7 @@
         <div class="flex flex-wrap gap-2 text-xs">
           <button onclick="setFiltro('TODOS')" id="flt-TODOS" class="px-3.5 py-2 rounded-xl bg-[#881337] text-[#faf6ee] font-bold">Todos</button>
           <button onclick="setFiltro('VIRTUAL')" id="flt-VIRTUAL" class="px-3.5 py-2 rounded-xl bg-[#f6f1e6] border border-[#cbbda4] text-[#44403c] hover:bg-[#ece5d5] font-semibold">💳 SPEI</button>
-          <button onclick="setFiltro('FISICO')" id="flt-FISICO" class="px-3.5 py-2 rounded-xl bg-[#f6f1e6] border border-[#cbbda4] text-[#44403c] hover:bg-[#ece5d5] font-semibold">🎟️ Efectivo</button>
+          <button onclick="setFiltro('FISICO')" id="flt-FISICO" class="px-3.5 py-2 rounded-xl bg-[#f6f1e6] border border-[#cbbda4] text-[#44403c] hover:bg-[#ece5d5] font-semibold">🎟️ Comprobante Físico</button>
           <button onclick="setFiltro('ESPECIE')" id="flt-ESPECIE" class="px-3.5 py-2 rounded-xl bg-[#f6f1e6] border border-[#cbbda4] text-[#44403c] hover:bg-[#ece5d5] font-semibold">🪑 En Especie</button>
         </div>
       </div>
@@ -203,7 +203,7 @@
 
       <div class="card-warm rounded-2xl p-6">
         <h3 class="font-editorial text-xl text-[#1c1917] font-bold mb-1">🛡️ Bitácora Pública Inborrable</h3>
-        <p class="text-xs text-[#57534e] mb-5">Registro permanente de donadores admitidos, aportaciones en especie, ediciones y eliminaciones.</p>
+        <p class="text-xs text-[#57534e] mb-5">Registro permanente de donadores admitidos, comprobantes físicos, ediciones y eliminaciones.</p>
         <div id="listaBitacoraPublica" class="space-y-2.5 text-xs max-h-96 overflow-y-auto pr-1"></div>
       </div>
     </section>
@@ -238,7 +238,6 @@
           <button onclick="cerrarModalConHistorial('modalDonar')" class="w-9 h-9 rounded-full bg-[#e5dccb] text-[#44403c] hover:bg-[#d8ceba] flex items-center justify-center text-xl">&times;</button>
         </div>
 
-        <!-- Selector rápido de modalidad dentro del modal -->
         <div id="selectorTipoDonacion" class="grid grid-cols-2 gap-2 mb-4 bg-[#e5dccb] p-1.5 rounded-2xl border border-[#cfc3ae]">
           <button type="button" onclick="cambiarModoFormularioDonar('VIRTUAL')" id="btnModoVirtual" class="py-2 px-3 rounded-xl bg-[#881337] text-[#faf6ee] font-bold text-xs transition">
             💳 Dinero (SPEI)
@@ -248,7 +247,6 @@
           </button>
         </div>
 
-        <!-- Datos Bancarios (Solo visibles cuando es Dinero SPEI) -->
         <div id="bloqueDatosBancarios" class="bg-[#ece5d5] border border-[#cbbda4] rounded-2xl p-4 mb-5 space-y-3 text-xs sm:text-sm">
           <div class="flex justify-between items-center">
             <span class="text-[#57534e] font-medium">Banco receptor:</span>
@@ -272,23 +270,19 @@
           </div>
         </div>
 
-        <!-- Banner informativo cuando elige En Especie -->
         <div id="bloqueInfoEspecie" class="hidden bg-[#e0ece2] border border-[#9ec5a6] rounded-2xl p-3.5 mb-4 text-xs text-[#14532d] space-y-1">
           <p class="font-bold text-sm">🪑 Aportación de Artículos, Mobiliario o Materiales</p>
           <p>Puedes donar sillas, mesas, extensiones, series de luces, madera o adornos. Registra qué deseas aportar y coordina la entrega por WhatsApp con el Administrador.</p>
         </div>
 
-        <!-- Paso 1: Formulario -->
         <form id="formDonar" onsubmit="registrarIntencionDonativo(event)" class="space-y-3.5 text-sm">
           <input type="hidden" id="donTipoModalidad" value="VIRTUAL">
 
-          <!-- Campo Monto (para SPEI) -->
           <div id="grupoCampoMonto">
             <label class="block text-[#292524] mb-1 font-semibold text-xs sm:text-sm">Monto que deseas donar ($ MXN) *</label>
             <input type="number" id="donMonto" min="10" step="1" placeholder="Ej. 50, 100, 200..." class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3.5 py-2.5 text-[#1c1917] font-semibold focus:border-[#881337] focus:outline-none">
           </div>
 
-          <!-- Campo Descripción de Artículos (para En Especie) -->
           <div id="grupoCampoEspecie" class="hidden">
             <label class="block text-[#292524] mb-1 font-semibold text-xs sm:text-sm">¿Qué artículos vas a donar? (Cantidad y descripción) *</label>
             <input type="text" id="donDescripcionEspecie" maxlength="95" placeholder="Ej. 1 mesa plegable y 5 sillas de plástico" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3.5 py-2.5 text-[#1c1917] font-semibold focus:border-[#14532d] focus:outline-none">
@@ -315,7 +309,6 @@
             <input type="text" id="donMensaje" maxlength="90" placeholder="¡Que viva la tradición de nuestro barrio!" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3.5 py-2.5 text-[#1c1917] focus:border-[#881337] focus:outline-none">
           </div>
 
-          <!-- AVISO CLARO Y GRANDE -->
           <div id="avisoAntesDeContinuar" class="bg-[#efe4c8] border-2 border-[#d97706] rounded-2xl p-3.5 space-y-1.5">
             <p class="text-xs sm:text-sm font-extrabold text-[#78350f]">
               💡 ¿Aún no haces tu transferencia o entrega? ¡No te preocupes!
@@ -522,7 +515,7 @@
             ⏳ Pendientes (<span id="countPendientesAdmin">0</span>)
           </button>
           <button onclick="cambiarAdminTab('fisico')" id="atab-fisico" class="px-3.5 py-2 rounded-xl bg-[#e5dccb] text-[#292524] font-semibold">
-            🎟️ Boleto Efectivo
+            🎟️ Boleto Físico (Talón)
           </button>
           <button onclick="cambiarAdminTab('especie')" id="atab-especie" class="px-3.5 py-2 rounded-xl bg-[#e0ece2] text-[#14532d] border border-[#b4d1ba] font-semibold">
             🪑 Registrar Especie
@@ -549,17 +542,21 @@
           <div id="listaPendientesAdmin" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
         </div>
 
-        <!-- ADMIN TAB 2: REGISTRAR DONATIVO FÍSICO EN EFECTIVO -->
+        <!-- ADMIN TAB 2: REGISTRAR DONATIVO FÍSICO CON FOLIO PREGRABADO -->
         <div id="avista-fisico" class="hidden space-y-3">
+          <div class="p-3.5 rounded-xl border bg-[#efe4c8] border-[#d97706] text-[#78350f] text-xs space-y-1">
+            <strong class="block text-sm">🎟️ Registro de Talón Físico Pre-Foliado</strong>
+            <p>Escribe el <strong>número exacto de folio impreso</strong> que viene en el boleto físico que se le entregó al vecino (ej. <code>0001</code>, <code>0045</code>). En la página aparecerá especificado que fue donación con comprobante físico.</p>
+          </div>
           <div id="avisoPruebaDia1Fisico" class="p-3.5 rounded-xl border text-xs"></div>
           <form onsubmit="agregarDonativoFisico(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-[#ece5d5] p-4 rounded-2xl border border-[#d6cbb8]">
             <div>
-              <label class="block text-xs text-[#292524] font-semibold mb-1">Folio del Boleto Físico *</label>
-              <input type="text" id="fisFolio" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#881337] font-mono font-bold">
+              <label class="block text-xs text-[#881337] font-bold mb-1">Folio Real del Boleto Físico Impreso *</label>
+              <input type="text" id="fisFolio" required placeholder="Escribe el folio del talón (ej. 0001)" class="w-full bg-[#faf6ee] border-2 border-[#881337]/60 rounded-xl px-3 py-2 text-[#881337] font-mono text-base font-extrabold uppercase focus:border-[#881337] focus:outline-none">
             </div>
             <div>
               <label class="block text-xs text-[#292524] font-semibold mb-1">Monto Recibido en Efectivo ($ MXN) *</label>
-              <input type="number" id="fisMonto" value="50" min="1" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
+              <input type="number" id="fisMonto" value="50" min="1" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917] font-bold">
             </div>
             <div>
               <label class="block text-xs text-[#292524] font-semibold mb-1">Nombre del Vecino / Donante *</label>
@@ -570,15 +567,15 @@
               <input type="tel" id="fisTelefono" placeholder="2281234567" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs text-[#292524] font-semibold mb-1">Nota o Lugar de entrega</label>
-              <input type="text" id="fisMensaje" value="Donativo físico con recibo foliado" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
+              <label class="block text-xs text-[#292524] font-semibold mb-1">Observación / Lugar de entrega</label>
+              <input type="text" id="fisMensaje" value="Donación física entregada con comprobante físico foliado" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#1c1917]">
             </div>
             <div class="sm:col-span-2 flex items-center justify-between pt-2">
               <label class="flex items-center gap-2 text-xs text-[#292524]">
                 <input type="checkbox" id="fisAnonimo" class="accent-[#881337]"> Mostrar como Anónimo en el muro público
               </label>
               <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#881337] hover:bg-[#70102d] text-[#faf6ee] font-bold text-xs">
-                + Activar Donativo Físico y Ver Boleto
+                + Registrar Comprobante Físico y Ver Boleto
               </button>
             </div>
           </form>
@@ -592,7 +589,7 @@
           <form onsubmit="agregarDonativoEspecieAdmin(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm bg-[#ece5d5] p-4 rounded-2xl border border-[#d6cbb8]">
             <div>
               <label class="block text-xs text-[#292524] font-semibold mb-1">Folio de Agradecimiento *</label>
-              <input type="text" id="espFolio" required class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#14532d] font-mono font-bold">
+              <input type="text" id="espFolio" required placeholder="Ej. ESP-01" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#14532d] font-mono font-bold uppercase">
             </div>
             <div>
               <label class="block text-xs text-[#292524] font-semibold mb-1">Nombre del Vecino / Familia que dona *</label>
@@ -634,7 +631,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#efe4c8] border border-[#d97706] p-3.5 rounded-2xl">
             <div class="text-xs text-[#292524]">
               <strong class="text-[#78350f] block text-sm">🔒 Registro Permanente de Transparencia (Solo Lectura)</strong>
-              Muestra detalladamente <strong>quién donó (dinero o especie), cuándo se admitió y a qué hora fue editado o borrado</strong>. Las pruebas solo tienen validez el <strong>Primer Día de Arranque (<span id="fechaArranqueTexto"></span>)</strong>.
+              Muestra detalladamente <strong>quién donó (dinero, comprobante físico o especie), cuándo se admitió y a qué hora fue editado o borrado</strong>. Las pruebas solo tienen validez el <strong>Primer Día de Arranque (<span id="fechaArranqueTexto"></span>)</strong>.
             </div>
             <button type="button" onclick="imprimirHistorialAuditoria()" class="shrink-0 px-4 py-2.5 rounded-xl bg-[#292524] hover:bg-[#1c1917] text-[#faf6ee] font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
               <span>🖨️ Imprimir / Guardar PDF</span>
@@ -729,7 +726,7 @@
           <input type="hidden" id="editTipoItem">
           <div>
             <label class="block text-xs text-[#292524] font-semibold mb-1">Folio</label>
-            <input type="text" id="editFolio" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#881337] font-mono font-bold">
+            <input type="text" id="editFolio" class="w-full bg-[#faf6ee] border border-[#c7bba6] rounded-xl px-3 py-2 text-[#881337] font-mono font-bold uppercase">
           </div>
           <div>
             <label class="block text-xs text-[#292524] font-semibold mb-1">Nombre del Donante</label>
@@ -1031,14 +1028,16 @@
       return '$' + Number(num || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function obtenerSiguienteFolio() {
-      const verificados = appData.donativos.filter(d => d.estado === 'VERIFICADO' && d.folio);
+    // Genera folios automáticos con prefijo DIG- o ESP- para no chocar con los folios físicos pregrabados
+    function obtenerSiguienteFolioAutomatico(prefijo = 'DIG-') {
+      const verificados = appData.donativos.filter(d => d.estado === 'VERIFICADO' && d.folio && d.folio.startsWith(prefijo));
       let maxNum = 0;
       verificados.forEach(d => {
-        const n = parseInt(d.folio, 10);
+        const numStr = d.folio.replace(prefijo, '');
+        const n = parseInt(numStr, 10);
         if (!isNaN(n) && n > maxNum) maxNum = n;
       });
-      return String(maxNum + 1).padStart(4, '0');
+      return prefijo + String(maxNum + 1).padStart(4, '0');
     }
 
     function limpiarTelefono(tel) {
@@ -1063,7 +1062,7 @@
     }
 
     // =========================================================================
-    // GENERADOR DE IMAGEN PNG DEL TICKET / BOLETO (DINERO O ESPECIE)
+    // GENERADOR DE IMAGEN PNG DEL TICKET / BOLETO (SPEI, FÍSICO TALÓN O ESPECIE)
     // =========================================================================
     function generarImagenTicket({ folio, pinUsuario, nombre, monto, descripcionEspecie, fecha, tipo, esPendiente }) {
       const canvas = document.createElement('canvas');
@@ -1071,11 +1070,12 @@
       canvas.height = 480;
       const ctx = canvas.getContext('2d');
       const esEspecie = tipo === 'ESPECIE';
+      const esFisico = tipo === 'FISICO';
 
       ctx.fillStyle = '#f8f4ea';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = esEspecie ? '#14532d' : '#881337';
+      ctx.strokeStyle = esEspecie ? '#14532d' : (esFisico ? '#92400e' : '#881337');
       ctx.lineWidth = 8;
       ctx.strokeRect(20, 20, 860, 440);
       ctx.lineWidth = 2.5;
@@ -1093,7 +1093,7 @@
 
       // Talón izquierdo
       ctx.fillStyle = esEspecie ? '#14532d' : '#991b1b';
-      ctx.font = 'bold 24px monospace';
+      ctx.font = 'bold 23px monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`FOLIO: ${folio}`, 150, 85);
 
@@ -1101,6 +1101,10 @@
         ctx.fillStyle = '#92400e';
         ctx.font = 'bold 16px monospace';
         ctx.fillText(`PIN: ${pinUsuario}`, 150, 112);
+      } else if (esFisico) {
+        ctx.fillStyle = '#92400e';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('TALÓN FÍSICO', 150, 112);
       }
 
       ctx.fillStyle = '#1c1917';
@@ -1135,18 +1139,18 @@
 
       // Cuerpo derecho
       ctx.fillStyle = esEspecie ? '#14532d' : '#991b1b';
-      ctx.font = 'bold 26px monospace';
+      ctx.font = 'bold 25px monospace';
       ctx.textAlign = 'right';
       ctx.fillText(`FOLIO: ${folio}`, 840, 82);
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = esPendiente ? '#b45309' : '#15803d';
-      ctx.fillRect(300, 56, 375, 34);
+      ctx.fillStyle = esPendiente ? '#b45309' : (esFisico ? '#92400e' : '#15803d');
+      ctx.fillRect(300, 56, 390, 34);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 13px sans-serif';
-      let badgeTxt = '✅ SPEI VERIFICADO POR COMITÉ';
+      let badgeTxt = '✅ TRANSFERENCIA SPEI VERIFICADA';
       if (esPendiente) badgeTxt = esEspecie ? '⏳ EN ESPERA DE ENTREGA EN ESPECIE' : '⏳ EN ESPERA DE COMPROBANTE SPEI';
-      else if (tipo === 'FISICO') badgeTxt = '✅ DONATIVO FÍSICO VERIFICADO';
+      else if (esFisico) badgeTxt = '🎟️ COMPROBANTE FÍSICO VERIFICADO';
       else if (esEspecie) badgeTxt = '✅ APORTACIÓN EN ESPECIE RECIBIDA';
       ctx.fillText(badgeTxt, 312, 78);
 
@@ -1184,7 +1188,9 @@
       ctx.fillText(
         esPendiente
           ? '*Este registro aparecerá en el muro al confirmar el comité*'
-          : '"Que esta navidad esté llena de felicidad, fraternidad y amor"',
+          : (esFisico
+              ? `Respaldo digital de boleto físico foliado #${folio} entregado en mano`
+              : '"Que esta navidad esté llena de felicidad, fraternidad y amor"'),
         570,
         305
       );
@@ -1277,7 +1283,7 @@
         const pasaTipo = filtroActual === 'TODOS' || d.tipo === filtroActual;
         const nombreMostrar = d.anonimo ? 'vecino anónimo del dique' : d.nombre.toLowerCase();
         const descEspecie = (d.descripcionEspecie || '').toLowerCase();
-        const pasaTexto = nombreMostrar.includes(query) || (d.folio || '').includes(query) || descEspecie.includes(query);
+        const pasaTexto = nombreMostrar.includes(query) || (d.folio || '').toLowerCase().includes(query) || descEspecie.includes(query);
         return pasaTipo && pasaTexto;
       });
 
@@ -1291,7 +1297,7 @@
           const esEspecie = d.tipo === 'ESPECIE';
 
           let badgeTipo = `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-[#f2dede] text-[#7f1d1d]">💳 Transferencia SPEI</span>`;
-          if (esFisico) badgeTipo = `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-[#efe4c8] text-[#78350f]">🎟️ Donativo Físico</span>`;
+          if (esFisico) badgeTipo = `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-[#efe4c8] text-[#78350f] border border-[#d97706]/40">🎟️ Donación Física (Comprobante Físico)</span>`;
           if (esEspecie) badgeTipo = `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-[#e0ece2] text-[#14532d]">🪑 Donación en Especie</span>`;
 
           return `
@@ -1299,7 +1305,9 @@
               <div class="flex justify-between items-start gap-2">
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-[#ece5d5] text-[#292524] border border-[#d6cbb8]">Folio #${escaparHTML(d.folio)}</span>
+                    <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-[#ece5d5] text-[#292524] border border-[#d6cbb8]">
+                      ${esFisico ? `Folio Físico #${escaparHTML(d.folio)}` : `Folio #${escaparHTML(d.folio)}`}
+                    </span>
                     ${badgeTipo}
                   </div>
                   <h4 class="font-bold text-[#1c1917] text-base mt-2">${nombrePublico}</h4>
@@ -1309,6 +1317,12 @@
                   : `<span class="text-xl font-extrabold text-[#881337]">${formatoMoneda(d.monto)}</span>`
                 }
               </div>
+
+              ${esFisico ? `
+                <div class="bg-[#efe4c8]/70 border border-[#d97706]/30 rounded-xl px-3 py-1.5 text-[11px] text-[#78350f] font-medium">
+                  📄 <strong>Aportación con recibo físico foliado:</strong> Entregado en efectivo contra talón impreso <strong>#${escaparHTML(d.folio)}</strong>.
+                </div>
+              ` : ''}
 
               ${esEspecie ? `
                 <div class="bg-[#e0ece2]/70 border border-[#b4d1ba] rounded-xl px-3.5 py-2.5 text-xs text-[#14532d]">
@@ -1412,9 +1426,10 @@
           <div class="surface-inset rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div>
               <span class="font-mono font-bold text-[#881337]">#${escaparHTML(v.folio)}</span> •
-              <strong class="text-[#1c1917]">${escaparHTML(v.nombre)}</strong> (${v.tipo}) —
+              <strong class="text-[#1c1917]">${escaparHTML(v.nombre)}</strong>
+              <span class="px-1.5 py-0.5 rounded bg-white/70 text-[10px] font-bold ml-1">${v.tipo === 'FISICO' ? '🎟️ FÍSICO' : (v.tipo === 'ESPECIE' ? '🪑 ESPECIE' : '💳 SPEI')}</span> —
               ${v.tipo === 'ESPECIE'
-                ? `<span class="text-[#14532d] font-bold">🪑 ${escaparHTML(v.descripcionEspecie)}</span>`
+                ? `<span class="text-[#14532d] font-bold">${escaparHTML(v.descripcionEspecie)}</span>`
                 : `<span class="text-[#15803d] font-bold">${formatoMoneda(v.monto)}</span>`
               }
               <span class="block text-[11px] text-[#57534e] mt-0.5">Admitido: ${escaparHTML(v.fechaHoraAdmitido || v.fecha)}</span>
@@ -1752,9 +1767,9 @@
       const pinIngresado = prompt('Ingresa el PIN de Acceso (Administrador / Vigilante):');
       if (pinIngresado === null) return;
       if (pinIngresado === appData.config.pin) {
-        const sigFolio = obtenerSiguienteFolio();
-        document.getElementById('fisFolio').value = sigFolio;
-        document.getElementById('espFolio').value = sigFolio;
+        // El folio físico queda en blanco para escribir el folio pregrabado del talón
+        document.getElementById('fisFolio').value = '';
+        document.getElementById('espFolio').value = obtenerSiguienteFolioAutomatico('ESP-');
         document.getElementById('cfgWhatsapp').value = appData.config.whatsapp;
         document.getElementById('cfgWhatsappTestigo').value = appData.config.whatsappTestigo || '';
         document.getElementById('cfgMeta').value = appData.config.meta;
@@ -1772,9 +1787,9 @@
       await cargarDesdeSupabase(false);
       const item = appData.donativos.find(d => d.id === id);
       if (!item) return;
-      const folioAsignado = obtenerSiguienteFolio();
-      const momentoAdmision = obtenerFechaHoraExacta();
       const esEspecie = item.tipo === 'ESPECIE';
+      const folioAsignado = obtenerSiguienteFolioAutomatico(esEspecie ? 'ESP-' : 'DIG-');
+      const momentoAdmision = obtenerFechaHoraExacta();
       const evalPrueba = evaluarReglaPrueba(`${item.nombre} ${item.descripcionEspecie || ''}`, item.mensaje);
 
       item.estado = 'VERIFICADO';
@@ -1798,21 +1813,34 @@
       });
 
       await guardarEstado();
-      document.getElementById('fisFolio').value = obtenerSiguienteFolio();
-      document.getElementById('espFolio').value = obtenerSiguienteFolio();
+      document.getElementById('espFolio').value = obtenerSiguienteFolioAutomatico('ESP-');
       verBoleto(item.id);
     }
 
     async function agregarDonativoFisico(e) {
       e.preventDefault();
       await cargarDesdeSupabase(false);
-      const folio = document.getElementById('fisFolio').value.trim();
+      const folio = document.getElementById('fisFolio').value.trim().toUpperCase();
       const monto = parseFloat(document.getElementById('fisMonto').value);
       const nombre = document.getElementById('fisNombre').value.trim();
       const telefono = document.getElementById('fisTelefono').value.trim();
       const mensaje = document.getElementById('fisMensaje').value.trim();
       const anonimo = document.getElementById('fisAnonimo').checked;
       const momentoAdmision = obtenerFechaHoraExacta();
+
+      if (!folio) {
+        alert('Por favor escribe el número de folio impreso en el talón físico.');
+        return;
+      }
+
+      // Evitar duplicar exactamente el mismo folio físico
+      const folioYaExiste = appData.donativos.some(
+        d => d.estado === 'VERIFICADO' && (d.folio || '').toUpperCase() === folio
+      );
+      if (folioYaExiste) {
+        alert(`⚠️ El folio físico #${folio} ya está registrado en el sistema. Verifica el número de talón.`);
+        return;
+      }
 
       const evalPrueba = evaluarReglaPrueba(nombre, mensaje);
       if (evalPrueba.intentoPruebaFueraDeTiempo) {
@@ -1830,7 +1858,7 @@
         tipo: 'FISICO',
         estado: 'VERIFICADO',
         anonimo,
-        mensaje: mensaje || 'Donativo físico con recibo foliado',
+        mensaje: mensaje || 'Donación física entregada con comprobante físico foliado',
         fecha: new Date().toLocaleDateString('es-MX'),
         fechaHoraAdmitido: momentoAdmision
       };
@@ -1840,10 +1868,10 @@
       registrarHistorialInborrable({
         tipoEvento: 'ADMITIDO',
         donanteNombre: nombre,
-        folioRef: `#${folio} (Físico en efectivo)`,
+        folioRef: `Folio Físico #${folio} (Comprobante impreso)`,
         montoRef: monto,
         fechaHoraAdmitido: momentoAdmision,
-        motivo: evalPrueba.esPruebaValida ? `PRUEBA DEL PRIMER DÍA (Físico). Nota: ${nuevoFisico.mensaje}` : nuevoFisico.mensaje,
+        motivo: evalPrueba.esPruebaValida ? `PRUEBA DEL PRIMER DÍA (Comprobante Físico #${folio}). Nota: ${nuevoFisico.mensaje}` : `Donación con comprobante físico #${folio}. ${nuevoFisico.mensaje}`,
         telefonoRef: telefono,
         esPruebaValida: evalPrueba.esPruebaValida,
         intentoPruebaFueraDeTiempo: evalPrueba.intentoPruebaFueraDeTiempo
@@ -1851,9 +1879,7 @@
 
       await guardarEstado();
       e.target.reset();
-      const sig = obtenerSiguienteFolio();
-      document.getElementById('fisFolio').value = sig;
-      document.getElementById('espFolio').value = sig;
+      document.getElementById('fisFolio').value = '';
       document.getElementById('fisMonto').value = 50;
       verBoleto(nuevoFisico.id);
     }
@@ -1861,7 +1887,7 @@
     async function agregarDonativoEspecieAdmin(e) {
       e.preventDefault();
       await cargarDesdeSupabase(false);
-      const folio = document.getElementById('espFolio').value.trim();
+      const folio = document.getElementById('espFolio').value.trim().toUpperCase();
       const nombre = document.getElementById('espNombre').value.trim();
       const descripcionEspecie = document.getElementById('espDescripcion').value.trim();
       const telefono = document.getElementById('espTelefono').value.trim();
@@ -1903,9 +1929,7 @@
 
       await guardarEstado();
       e.target.reset();
-      const sig = obtenerSiguienteFolio();
-      document.getElementById('fisFolio').value = sig;
-      document.getElementById('espFolio').value = sig;
+      document.getElementById('espFolio').value = obtenerSiguienteFolioAutomatico('ESP-');
       verBoleto(nuevoEspecie.id);
     }
 
@@ -1917,7 +1941,9 @@
 
       document.getElementById('editId').value = item.id;
       document.getElementById('editTipoItem').value = item.tipo;
-      document.getElementById('editFolio').value = esPendiente ? obtenerSiguienteFolio() : item.folio;
+      document.getElementById('editFolio').value = esPendiente
+        ? obtenerSiguienteFolioAutomatico(esEspecie ? 'ESP-' : 'DIG-')
+        : item.folio;
       document.getElementById('editNombre').value = item.nombre;
       document.getElementById('editMonto').value = item.monto || 0;
       document.getElementById('editDescripcionEspecie').value = item.descripcionEspecie || '';
@@ -1951,7 +1977,7 @@
       const nombreAnterior = item.nombre;
       const momentoActual = obtenerFechaHoraExacta();
 
-      item.folio = document.getElementById('editFolio').value.trim() || obtenerSiguienteFolio();
+      item.folio = document.getElementById('editFolio').value.trim().toUpperCase() || obtenerSiguienteFolioAutomatico(esEspecie ? 'ESP-' : 'DIG-');
       item.nombre = document.getElementById('editNombre').value.trim();
       if (esEspecie) {
         item.descripcionEspecie = document.getElementById('editDescripcionEspecie').value.trim();
@@ -2198,7 +2224,7 @@
         const msg = `🛡️ *COMITÉ EL DIQUE - FOLIO ACTIVADO #${d.folio}*\n` +
           `Se acaba de verificar y activar la siguiente aportación:\n` +
           `• *Donador:* ${d.nombre}\n` +
-          `• *Detalle:* ${d.tipo === 'ESPECIE' ? `En Especie (${d.descripcionEspecie})` : `${formatoMoneda(d.monto)} (${d.tipo})`}\n` +
+          `• *Detalle:* ${d.tipo === 'ESPECIE' ? `En Especie (${d.descripcionEspecie})` : `${formatoMoneda(d.monto)} (${d.tipo === 'FISICO' ? 'Comprobante Físico #' + d.folio : 'SPEI'})`}\n` +
           `• *Hora de admisión:* ${d.fechaHoraAdmitido || d.fecha}`;
         btnAviso.href = `https://api.whatsapp.com/send?phone=${telTestigo}&text=${encodeURIComponent(msg)}`;
         btnAviso.classList.remove('hidden');
